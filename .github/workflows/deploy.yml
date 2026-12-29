@@ -1,0 +1,64 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm run build
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    # Pull requests are built and tested. Only main goes live.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    outputs:
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
+
+  lighthouse:
+    # Measures the live site and writes the scores to the run summary. It never blocks a release.
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo '| Page | Performance | Accessibility | Best practices | SEO |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| --- | --- | --- | --- | --- |' >> "$GITHUB_STEP_SUMMARY"
+          for page in "" case-studies/fabric-data-platform/ quantum-ai/ contact/; do
+            npx --yes lighthouse@13 "$SITE$page" --quiet --chrome-flags=--headless=new --output=json --output-path=report.json
+            jq -r --arg page "/$page" '.categories | "| \($page) | \([.performance, .accessibility, ."best-practices", .seo] | map(.score * 100 | round | tostring) | join(" | ")) |"' report.json >> "$GITHUB_STEP_SUMMARY"
+          done
+        env:
+          SITE: ${{ needs.deploy.outputs.url }}
