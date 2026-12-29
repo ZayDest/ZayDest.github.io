@@ -16,7 +16,7 @@ import { caseStudies } from '../../lib/content.ts';
     lead="Each one shows the route data takes when everything works, and the route it takes when something breaks. The second is the one to read first."
     caption="Raw, cleaned and ready-to-use tables, with one record set aside for review."
   />
-  <Window shape="layers" labelledby="list">
+  <Window kind="flat" shape="layers" labelledby="list">
     <h2 id="list" class="sr-only">All case studies</h2>
     <CaseList items={await caseStudies()} />
   </Window>
