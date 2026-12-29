@@ -32,8 +32,22 @@ void main() {
   color = vec4(vec3(grey, grey * 1.006, grey * 1.018) * alpha, alpha);
 }`;
 
+/** Lets the buttons choose a view, with or without the 3D. */
+export function connectViews(viewer: HTMLElement) {
+  const caption = viewer.querySelector('[data-caption]');
+  const buttons = viewer.querySelectorAll<HTMLButtonElement>('button[data-shape]');
+  const stills = viewer.querySelectorAll<HTMLElement>('.still');
+  buttons.forEach((button, chosen) => button.addEventListener('click', () => {
+    viewer.dataset.viewer = button.dataset.shape;
+    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    if (caption) caption.textContent = button.dataset.text ?? '';
+    // The 3D covers the still pictures, so once it runs there is no point in downloading them.
+    if (viewer.dataset.live === undefined) stills.forEach((still, i) => { still.hidden = i !== chosen; });
+  }));
+}
+
 /** Brings a viewer to life. Without hardware graphics the still picture underneath simply stays. */
-export function startScene(viewer: HTMLElement) {
+export async function startScene(viewer: HTMLElement) {
   const canvas = viewer.querySelector('canvas')!;
   const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   if (!gl) return;
@@ -51,6 +65,9 @@ export function startScene(viewer: HTMLElement) {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
+  // The browser prepares the program in the background. Asking for the result too early would freeze the page until it is done.
+  const background = gl.getExtension('KHR_parallel_shader_compile');
+  while (background && !gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR)) await new Promise(requestAnimationFrame);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   gl.enable(gl.BLEND);
@@ -123,21 +140,15 @@ export function startScene(viewer: HTMLElement) {
   };
   const queue = () => { frame ||= requestAnimationFrame(draw); };
 
-  const caption = viewer.querySelector('[data-caption]');
-  const buttons = [...viewer.querySelectorAll<HTMLButtonElement>('button[data-shape]')];
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      const name = button.dataset.shape as ShapeName;
-      if (name === shape) return;
-      attribute('from', 4, form(shape));
-      attribute('to', 4, form(name));
-      shape = name;
-      morph = 0;
-      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-      if (caption) caption.textContent = button.dataset.text ?? '';
-      queue();
-    });
-  }
+  new MutationObserver(() => {
+    const name = viewer.dataset.viewer as ShapeName;
+    if (name === shape) return;
+    attribute('from', 4, form(shape));
+    attribute('to', 4, form(name));
+    shape = name;
+    morph = 0;
+    queue();
+  }).observe(viewer, { attributeFilter: ['data-viewer'] });
 
   canvas.addEventListener('pointerdown', (event) => {
     drag.held = true;
