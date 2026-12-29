@@ -19,9 +19,8 @@ void main() {
   heat = k < 0.5 ? from.w : to.w;
   near = mix(0.14, 1.0, smoothstep(-1.1, 1.1, p.z));
   gl_Position = vec4(p.xy * scale * zoom + shift, 0.0, 1.0);
-  // Fade towards the text, which sits left of the form on wide screens and below it on narrow ones.
-  vec2 clear = smoothstep(shift - 0.78, shift - 0.38, gl_Position.xy);
-  near *= shift.x > 0.0 ? clear.x : clear.y;
+  // On wide screens the text sits to the left of the form, so fade towards it.
+  if (shift.x > 0.0) near *= smoothstep(shift.x - 0.78, shift.x - 0.38, gl_Position.x);
   gl_PointSize = size * (0.7 + seed * seed * 1.5) * zoom * (heat > 1.5 ? 1.7 : 1.0);
 }`;
 
@@ -116,6 +115,17 @@ export function startScene(canvas: HTMLCanvasElement) {
   let frame = 0;
   const pointer = { x: 0, y: 0 };
   const drag = { x: 0, y: 0, held: false };
+  let stage: Element | null = null;
+  let jump = 0;
+
+  // Where the form sits: in the box its section keeps for it, or mid-screen for the tall sections on wide screens.
+  const place = () => {
+    const high = innerHeight;
+    const box = stage?.querySelector('.grab')?.getBoundingClientRect();
+    if (!box || (wide.matches && !stage!.classList.contains('head'))) return { middle: 0.5, radius: 0.74 };
+    const limit = wide.matches ? 0.74 : (0.62 * innerWidth) / high + 0.12;
+    return { middle: (box.top + box.height / 2) / high, radius: Math.min(limit, box.height / high) };
+  };
 
   const draw = (now: number) => {
     frame = 0;
@@ -141,8 +151,8 @@ export function startScene(canvas: HTMLCanvasElement) {
 
     const { width, height } = canvas;
     const ratio = width / height;
-    // Beside the text on wide screens, above it on narrow ones.
-    const radius = wide.matches ? 0.74 : 0.62 * ratio + 0.12;
+    const { middle, radius } = place();
+    jump *= 1 - ease;
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(at.morph, morph);
@@ -150,7 +160,7 @@ export function startScene(canvas: HTMLCanvasElement) {
     gl.uniform1f(at.size, Math.max(1.6, Math.min(width, height) * (wide.matches ? 0.0034 : 0.0052)));
     gl.uniform2f(at.turn, yaw + drag.x + pointer.x * 0.12, pitch + drag.y + pointer.y * 0.08);
     gl.uniform2f(at.scale, radius / ratio, radius);
-    gl.uniform2f(at.shift, wide.matches ? 0.46 : 0, wide.matches ? 0 : 0.46);
+    gl.uniform2f(at.shift, wide.matches ? 0.46 : 0, 1 - 2 * (middle + jump));
     gl.drawArrays(gl.POINTS, 0, count);
     if (seen.size && (moving || drag.held)) queue();
   };
@@ -174,22 +184,30 @@ export function startScene(canvas: HTMLCanvasElement) {
   });
   document.querySelectorAll('.window').forEach((section) => visible.observe(section));
 
-  // The element across the middle of the screen chooses the form. Pointing at one chooses it straight away.
-  const middle = new IntersectionObserver(
+  const enter = (target: HTMLElement) => {
+    const section = target.closest('.window')!;
+    if (section !== stage) {
+      const before = place().middle;
+      stage?.removeAttribute('data-active');
+      stage = section;
+      stage.setAttribute('data-active', '');
+      jump = before - place().middle;
+    }
+    show(target.dataset.shape as ShapeName);
+  };
+
+  // The section across the middle of the screen takes the stage. On phones that happens lower down, because the form comes first.
+  const line = new IntersectionObserver(
     (entries) => {
       const hit = entries.filter((entry) => entry.isIntersecting).pop();
-      if (!hit) return;
-      const target = hit.target as HTMLElement;
-      show(target.dataset.shape as ShapeName);
-      document.querySelector('.window[data-active]')?.removeAttribute('data-active');
-      target.closest('.window')?.setAttribute('data-active', '');
+      if (hit) enter(hit.target as HTMLElement);
     },
-    { rootMargin: '-50% 0px -50% 0px' },
+    { rootMargin: wide.matches ? '-50% 0px -50% 0px' : '-72% 0px -28% 0px' },
   );
-  for (const target of document.querySelectorAll<HTMLElement>('[data-shape]')) {
-    middle.observe(target);
+  for (const target of document.querySelectorAll<HTMLElement>(wide.matches ? '[data-shape]' : '.window:not(.flat)')) {
+    line.observe(target);
     if (!target.classList.contains('window')) {
-      for (const event of ['pointerenter', 'focusin']) target.addEventListener(event, () => show(target.dataset.shape as ShapeName));
+      for (const event of ['pointerenter', 'focusin']) target.addEventListener(event, () => enter(target));
     }
   }
 
@@ -214,6 +232,7 @@ export function startScene(canvas: HTMLCanvasElement) {
   }).observe(canvas);
   new MutationObserver(() => { paint(); queue(); }).observe(root, { attributeFilter: ['data-theme', 'data-motion'] });
   calm.addEventListener('change', queue);
+  addEventListener('scroll', () => { if (seen.size) queue(); }, { passive: true });
 
   // Arriving from another page, the cloud starts in the form it had there.
   try {
@@ -223,6 +242,9 @@ export function startScene(canvas: HTMLCanvasElement) {
   attribute('from', 4, form(shape));
   attribute('to', 4, form(shape));
   paint();
+  const first = document.querySelector<HTMLElement>('.window');
+  if (first) enter(first);
+  jump = 0;
   canvas.dataset.ready = '';
   queue();
 }
