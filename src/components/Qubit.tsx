@@ -47,7 +47,7 @@ export default function Qubit() {
           className="mt-1 w-full"
         />
         <p className="mt-1 text-[1.375rem] font-semibold tracking-tight">
-          Theory says it reads 1 <strong>{percent(chance)}</strong> of the time.
+          Theory says <strong>{percent(chance)}</strong> of measurements read 1.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2.5">
