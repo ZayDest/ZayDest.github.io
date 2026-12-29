@@ -119,7 +119,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     </footer>
 
     <script>
-      import { startScene } from '../lib/scene.ts';
+      import { connectViews, startScene } from '../lib/scene.ts';
 
       const root = document.documentElement;
       const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -142,10 +142,12 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
       for (const button of pauseButtons) button.addEventListener('click', () => choose('motion', paused() ? 'on' : 'off'));
       show();
 
-      // Text and pictures come first. The 3D starts once the browser has nothing better to do.
-      const begin = () => document.querySelectorAll<HTMLElement>('[data-viewer]').forEach(startScene);
-      if ('requestIdleCallback' in window) requestIdleCallback(begin, { timeout: 1000 });
-      else setTimeout(begin, 200);
+      // Text and pictures come first. Starting the 3D can hold up the browser, so it waits until the page has loaded and been drawn.
+      const viewers = document.querySelectorAll<HTMLElement>('[data-viewer]');
+      viewers.forEach(connectViews);
+      const begin = () => requestAnimationFrame(() => setTimeout(() => viewers.forEach(startScene), 200));
+      if (document.readyState === 'complete') begin();
+      else addEventListener('load', begin, { once: true });
     </script>
   </body>
 </html>

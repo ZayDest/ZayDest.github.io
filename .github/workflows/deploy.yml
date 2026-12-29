@@ -56,6 +56,8 @@ jobs:
       - run: |
           echo '| Page | Performance | Accessibility | Best practices | SEO |' >> "$GITHUB_STEP_SUMMARY"
           echo '| --- | --- | --- | --- | --- |' >> "$GITHUB_STEP_SUMMARY"
+          # The first run on a fresh machine is slow and erratic (72 to 100 for the same page), so it isn't counted.
+          npx --yes lighthouse@13 "$SITE" --quiet --chrome-flags=--headless=new --output=json --output-path=report.json
           for page in "" case-studies/fabric-data-platform/ quantum-ai/ contact/; do
             npx --yes lighthouse@13 "$SITE$page" --quiet --chrome-flags=--headless=new --output=json --output-path=report.json
             jq -r --arg page "/$page" '.categories | "| \($page) | \([.performance, .accessibility, ."best-practices", .seo] | map(.score * 100 | round | tostring) | join(" | ")) |"' report.json >> "$GITHUB_STEP_SUMMARY"
