@@ -1,0 +1,20 @@
+name: Unpack the first upload
+on:
+  push:
+    paths: [site.tar.gz]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          echo "20bfbf5be6d5c4ecd59be400d16ba4812a426ca65bd09fa24c8b1a546ca56d50  site.tar.gz" | sha256sum --check
+          tar -xzf site.tar.gz
+          rm site.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the portfolio site" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+          git push
