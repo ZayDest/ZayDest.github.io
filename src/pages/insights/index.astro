@@ -1,10 +1,14 @@
 ---
 import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
-import { profile } from '../../data/profile.ts';
 import { articles, formatDate, readingTime } from '../../lib/content.ts';
 
 const all = await articles();
+const reads = [
+  ['Quantum AI: where it could matter and what stands in the way', '/quantum-ai/'],
+  ['Why a 240 out of 241 result deserves some doubt', '/lab/gene-selection/'],
+  ['Why last year\'s report changed overnight', '/case-studies/data-governance-history/'],
+];
 const topics = [
   'Enterprise AI', 'Generative AI', 'Agentic AI', 'Data science', 'Data engineering', 'Quantum AI',
   'AI governance', 'Production machine learning', 'Technology strategy', 'Business applications of AI',
@@ -43,8 +47,11 @@ const topics = [
         </ul>
       ) : (
         <div class="border-t border-line pt-8">
-          <p class="lead">The first article is being checked before it goes up. Until then, you can find me on <a class="link" href={profile.linkedin} rel="noopener me" target="_blank">LinkedIn</a>.</p>
-          <p class="mt-9 text-soft">What I'll write about</p>
+          <p class="lead">The first article is being checked before it goes up. These are ready to read now:</p>
+          <ul class="mt-5 text-2xl font-bold">
+            {reads.map(([label, href]) => <li><a class="link inline-block" href={href}>{label}</a></li>)}
+          </ul>
+          <p class="mt-10 text-soft">What I'll write about</p>
           <ul class="mt-3 grid gap-x-12 text-2xl font-semibold sm:grid-cols-2">
             {topics.map((topic) => <li class="border-b border-line py-3">{topic}</li>)}
           </ul>
