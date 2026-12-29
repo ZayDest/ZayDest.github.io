@@ -1,0 +1,66 @@
+---
+import PageHead from '../components/PageHead.astro';
+import Base from '../layouts/Base.astro';
+
+// The four steps are quoted from your GitHub profile.
+const steps = [
+  ['Start with the problem', 'Before choosing a model, I want to know which decision changes if it works.'],
+  ['Establish a baseline', "A rule of thumb or last year's number is the thing to beat. Sometimes it wins."],
+  ['Measure the result', 'On data the model has never seen, and then in use, with a metric the business already tracks.'],
+  ['Document the limitations', 'Where it fails, who it fails for, and when a person should step in.'],
+];
+---
+
+<Base
+  title="About Abdul Zaid, Lead Data Scientist"
+  description="How Abdul Zaid works: enterprise data architecture, generative and agentic AI, production machine learning, and turning business requirements into measurable results."
+>
+  <PageHead
+    shape="web"
+    headline="about"
+    lead="That's the first thing I ask. It decides what gets built, what gets measured, and sometimes whether to build anything at all. I'm Abdul Zaid, a Lead Data Scientist working across data engineering, analytics and applied AI."
+    caption="Business records and the links between them."
+  />
+
+  <section class="plate band py-16" aria-labelledby="steps">
+    <h2 id="steps" class="text-4xl wide:text-5xl">How I work</h2>
+    <ol class="mt-9 grid gap-x-12 gap-y-8 sm:grid-cols-2 wide:grid-cols-4">
+      {
+        steps.map(([title, text]) => (
+          <li>
+            <h3 class="text-2xl">{title}</h3>
+            <p class="mt-3">{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <div class="band py-16">
+    <div class="prose">
+      <h2>Leading the work</h2>
+      <p>Leading data science is mostly a matter of choices: which problem to take on, what to leave out, and when to stop. I set the approach, review the work, and keep the people who asked the question involved until it's answered.</p>
+
+      <h2>Enterprise data architecture</h2>
+      <p>Most of the AI problems I worry about are data problems first. So I design the platform layer too: lakehouse structure, incremental pipelines, history, quality checks and access rules, mainly on Microsoft Fabric and Azure.</p>
+
+      <h2>From reports to decisions</h2>
+      <p>A dashboard earns its place when somebody does something differently after reading it. I work on KPI frameworks, profitability, utilization and automated management reporting, where one shared definition is often worth more than another chart.</p>
+
+      <h2>Generative and agentic AI</h2>
+      <p>I build with language models for retrieval, assistants and workflows with several steps. They're useful, and they can be wrong in a confident voice. That's why I design the evidence, the limits and the handover to a person at the same time as the prompt.</p>
+
+      <h2>Production machine learning</h2>
+      <p>A model in production needs scheduling, monitoring, retraining and someone to call when its results drift. I plan for those from the first version.</p>
+
+      <h2>From prototype to product</h2>
+      <p>A prototype shows that something can work. A product also has to answer what each use costs, who supports it, and why anyone would choose it. I ask those questions early because the answers change the design.</p>
+
+      <h2>Mentoring</h2>
+      <p>I share what I learn through reviews, written notes and public experiments. Explaining a design to someone new to it is the quickest way I know to find its weak points.</p>
+
+      <h2>Requirements that can be checked</h2>
+      <p>A requirement usually arrives as one sentence. I turn it into a metric, a description of the data it needs and a test for acceptance, so both sides can see when the work is done.</p>
+    </div>
+  </div>
+</Base>

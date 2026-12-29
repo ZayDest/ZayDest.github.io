@@ -1,0 +1,17 @@
+---
+import type { ShapeName } from '../lib/shapes.ts';
+interface Props {
+  shape: ShapeName;
+  /** Says what the 3D form shows. Appears on wide screens. */
+  caption?: string;
+  labelledby?: string;
+  short?: boolean;
+}
+const { shape, caption, labelledby, short } = Astro.props;
+---
+
+<section class:list={['window', { short }]} data-shape={shape} aria-labelledby={labelledby}>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="copy band"><slot /></div>
+  {caption && <p class="caption">{caption}</p>}
+</section>

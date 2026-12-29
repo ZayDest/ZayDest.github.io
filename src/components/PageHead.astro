@@ -1,0 +1,21 @@
+---
+import type { headlines } from '../data/headlines.ts';
+import type { ShapeName } from '../lib/shapes.ts';
+import Fit from './Fit.astro';
+import Window from './Window.astro';
+interface Props {
+  /** A measured headline from src/data/headlines.ts, or plain text. */
+  headline?: keyof typeof headlines;
+  title?: string;
+  lead: string;
+  shape: ShapeName;
+  caption?: string;
+}
+const { headline, title, lead, shape, caption } = Astro.props;
+---
+
+<Window shape={shape} caption={caption} labelledby="title">
+  {headline ? <Fit name={headline} as="h1" id="title" /> : <h1 id="title" class="title">{title}</h1>}
+  <p class="lead mt-6">{lead}</p>
+  <slot />
+</Window>

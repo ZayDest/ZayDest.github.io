@@ -1,0 +1,45 @@
+---
+import PageHead from '../components/PageHead.astro';
+import { expertise, interests } from '../data/expertise.ts';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Expertise in enterprise AI, machine learning and Microsoft Fabric | Abdul Zaid"
+  description="Abdul Zaid's expertise: agentic and generative AI, machine learning, Microsoft Fabric data engineering and decision intelligence, with research interests listed separately."
+>
+  <PageHead
+    shape="orbits4"
+    headline="expertise"
+    lead="Four areas I work in, and one list I'm still studying. Keeping them apart saves everyone an awkward meeting."
+    caption="Four fields around one job."
+  />
+
+  <div class="band pb-20">
+    {
+      expertise.map(({ id, name, line, skills }) => (
+        <section id={id} class="grid gap-x-16 gap-y-6 border-t border-line py-12 wide:grid-cols-[1fr_1.4fr]" aria-labelledby={`${id}-title`}>
+          <div>
+            <h2 id={`${id}-title`} class="text-4xl">{name}</h2>
+            <p class="lead mt-4 max-w-[34ch]">{line}</p>
+          </div>
+          <ul class="grid content-start gap-x-10 sm:grid-cols-2">
+            {skills.map((skill) => <li class="border-b border-line py-2.5 text-xl">{skill}</li>)}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <section id="research" class="plate band py-16" aria-labelledby="research-title">
+    <h2 id="research-title" class="text-4xl wide:text-5xl">Research interests</h2>
+    <p class="lead mt-4">I read about these and experiment with them. They aren't claims of client experience.</p>
+    <ul class="mt-9 grid gap-x-12 gap-y-1 text-2xl font-semibold sm:grid-cols-2 wide:grid-cols-3">
+      {interests.map((item) => <li class="border-b border-line py-2.5">{item}</li>)}
+    </ul>
+    <p class="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+      <a class="link" href="/quantum-ai/">What I'm looking at in quantum AI</a>
+      <a class="link" href="/lab/">Experiments in the AI Lab</a>
+    </p>
+  </section>
+</Base>

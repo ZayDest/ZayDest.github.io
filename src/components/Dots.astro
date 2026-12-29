@@ -1,0 +1,19 @@
+---
+/** One dot per test sample. Filled dots are correct, rings are mistakes, so the size of the test set is visible too. */
+interface Props { right: number; total: number }
+const { right, total } = Astro.props;
+const columns = Math.min(total, 31);
+const rows = Math.ceil(total / columns);
+---
+
+<figure class="max-w-[46rem]">
+  <svg viewBox={`0 0 ${columns * 20} ${rows * 20}`} role="img" aria-label={`${right} of ${total} test samples were classified correctly`} class="w-full">
+    {
+      Array.from({ length: total }, (_, i) => {
+        const [cx, cy] = [(i % columns) * 20 + 10, Math.floor(i / columns) * 20 + 10];
+        return i < right ? <circle cx={cx} cy={cy} r="7" class="fill-ink" /> : <circle cx={cx} cy={cy} r="6" class="fill-ground stroke-ink" stroke-width="2.5" />;
+      })
+    }
+  </svg>
+  <figcaption class="mt-4">Each dot is one test sample. {right} were classified correctly, and {total - right === 1 ? 'the ring marks the one that was' : `the ${total - right} rings mark the ones that were`} wrong.</figcaption>
+</figure>

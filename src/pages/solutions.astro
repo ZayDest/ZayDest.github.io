@@ -1,0 +1,61 @@
+---
+import PageHead from '../components/PageHead.astro';
+import { profile } from '../data/profile.ts';
+import { services } from '../data/services.ts';
+import Base from '../layouts/Base.astro';
+
+const markets = ['India', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'United Kingdom', 'Germany', 'Netherlands', 'Europe'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': services.map(({ id, name, solution }) => ({
+    '@type': 'Service',
+    name,
+    description: solution,
+    url: new URL(`/solutions/#${id}`, Astro.site).href,
+    provider: { '@type': 'Person', name: profile.name, jobTitle: profile.title, url: Astro.site },
+    areaServed: markets,
+  })),
+};
+---
+
+<Base
+  title="Enterprise AI consulting, agentic AI and Microsoft Fabric solutions | Abdul Zaid"
+  description="Consulting on enterprise AI strategy, agentic automation, RAG assistants, Microsoft Fabric data platforms, predictive analytics and computer vision, for India, the Gulf and Europe."
+  schema={schema}
+>
+  <PageHead
+    shape="orbits8"
+    headline="solutions"
+    lead="Eight problems companies bring to a data team, and what I'd do about each. I take enquiries from India, the UAE, Saudi Arabia, Qatar, the UK, Germany, the Netherlands and the rest of Europe."
+    caption="Eight services around one problem."
+  />
+
+  <div class="band pb-10">
+    <nav aria-label="Services" class="border-t border-line py-6">
+      <ul class="flex flex-wrap gap-x-7">
+        {services.map(({ id, name }) => <li><a class="link inline-flex min-h-11 items-center" href={`#${id}`}>{name}</a></li>)}
+      </ul>
+    </nav>
+    {
+      services.map((service) => (
+        <section id={service.id} class="grid gap-x-16 gap-y-8 border-t border-line py-14 wide:grid-cols-[1fr_1.5fr]" aria-labelledby={`${service.id}-title`}>
+          <div class="wide:sticky wide:top-8 wide:self-start">
+            <h2 id={`${service.id}-title`} class="text-4xl">{service.name}</h2>
+            <p class="lead mt-4 max-w-[26ch]">{service.when}</p>
+            <a class="button mt-7" href={`/contact/?type=${encodeURIComponent(service.engagement)}`}>
+              Ask about this<span class="sr-only">: {service.name}</span>
+            </a>
+          </div>
+          <dl class="grid gap-x-12 gap-y-7 sm:grid-cols-2 [&_dt]:font-bold [&_dd]:mt-1.5">
+            <div class="sm:col-span-2"><dt>The problem</dt><dd class="text-xl leading-snug">{service.problem}</dd></div>
+            <div class="sm:col-span-2"><dt>What I'd do</dt><dd class="text-xl leading-snug">{service.solution}</dd></div>
+            <div class="sm:col-span-2"><dt>What it could be worth</dt><dd class="text-xl leading-snug">{service.value}</dd></div>
+            <div class="sm:row-span-2"><dt>What you'd receive</dt><dd><ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul></dd></div>
+            <div><dt>Typical industries</dt><dd>{service.industries}</dd></div>
+            <div><dt>Technology</dt><dd>{service.stack}</dd></div>
+          </dl>
+        </section>
+      ))
+    }
+  </div>
+</Base>

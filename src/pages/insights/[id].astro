@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import Trace from '../../components/Trace.tsx';
+import { profile } from '../../data/profile.ts';
+import Base from '../../layouts/Base.astro';
+import { articles, formatDate, readingTime } from '../../lib/content.ts';
+
+export async function getStaticPaths() {
+  return (await articles()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { title, summary, topic, published, draft, references, diagram } = entry.data;
+const { Content } = await render(entry);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: summary,
+  datePublished: published.toISOString().slice(0, 10),
+  articleSection: topic,
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: profile.name, url: Astro.site },
+};
+---
+
+<Base title={`${title} | Abdul Zaid`} description={summary} type="article" schema={schema} noindex={draft}>
+  <article class="band pt-14 pb-16">
+    {draft && <p class="plate mb-8 inline-block px-4 py-2 font-semibold">Draft. Visitors can't see this until you set draft to false.</p>}
+    <h1 class="title max-w-[20ch]!">{title}</h1>
+    <p class="mt-5 flex flex-wrap gap-x-6 text-soft">
+      <span>{profile.name}</span><time datetime={published.toISOString().slice(0, 10)}>{formatDate(published)}</time><span>{topic}</span><span>{readingTime(entry.body)}</span>
+    </p>
+    <p class="lead mt-8 max-w-[56ch]">{summary}</p>
+    {diagram && <div class="plate -mx-[4vw] mt-10 px-[4vw] py-10"><Trace client:visible legend="Choose a route." {...diagram} /></div>}
+    <div class="prose mt-12">
+      <Content />
+      <h2>References</h2>
+      <ol>
+        {references.map(({ title, source, url }) => <li><a href={url} rel="noopener" target="_blank">{title}</a>. {source}.</li>)}
+      </ol>
+    </div>
+    <p class="mt-14 flex flex-wrap gap-x-7 gap-y-2 border-t border-line pt-6">
+      <a class="link" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} rel="noopener" target="_blank">Share on LinkedIn</a>
+      <a class="link" href="/insights/">All articles</a>
+    </p>
+  </article>
+</Base>

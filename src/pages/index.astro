@@ -1,0 +1,147 @@
+---
+import Fit from '../components/Fit.astro';
+import Trace from '../components/Trace.tsx';
+import Window from '../components/Window.astro';
+import Base from '../layouts/Base.astro';
+import { platform } from '../data/platform.ts';
+import { profile } from '../data/profile.ts';
+import { services } from '../data/services.ts';
+import { caseStudies, statuses } from '../lib/content.ts';
+
+const featured = (await caseStudies()).slice(0, 4);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: Astro.site,
+  sameAs: [profile.linkedin, profile.github],
+  knowsAbout: [...profile.focus, 'Microsoft Fabric', 'Retrieval-augmented generation', 'Enterprise data architecture', 'Quantum machine learning'],
+};
+
+// One panel for each sentence of the headline.
+const panels = [
+  {
+    shape: 'network',
+    text: "I build models, assistants and agents with one clear job each. They're tested on real cases, and when a case falls outside their limits, they hand it to a person.",
+    links: [['AI and machine learning', '/expertise/#artificial-intelligence']],
+    caption: 'A model with one output left for a person to confirm.',
+  },
+  {
+    shape: 'layers',
+    text: 'A model repeats whatever its tables tell it, with a straight face. I design lakehouses on Microsoft Fabric that keep history, check quality at the door, and give every report the same definitions.',
+    links: [['Data engineering', '/expertise/#data-engineering']],
+    caption: 'Raw, cleaned and ready-to-use tables, with one record set aside for review.',
+  },
+  {
+    shape: 'decision',
+    text: 'Value shows up when somebody decides better, or sooner. So I start with that decision and the number that will prove it improved. The technology comes after.',
+    links: [['Solutions', '/solutions/'], ['Business and decision intelligence', '/expertise/#decision-intelligence']],
+    caption: 'Many inputs, one decision.',
+  },
+] as const;
+
+// Each figure can be checked on this site.
+const figures = [
+  ['240 of 241', 'test samples classified correctly in a gene-expression experiment', '/lab/gene-selection/', 'See the method and its limits'],
+  ['8', 'architectures drawn end to end, including what happens when a check fails', '/case-studies/', 'Follow one'],
+  ['1', 'qubit you can turn and measure in your browser', '/quantum-ai/', 'Try it'],
+  ['0', 'cookies, trackers or requests to other companies on this site', '/about/', 'How I work'],
+];
+---
+
+<Base
+  title="Abdul Zaid | Lead Data Scientist, Enterprise AI and Data Platforms"
+  description="Abdul Zaid is a Lead Data Scientist working on enterprise AI, agentic automation and Microsoft Fabric data platforms, with research in quantum machine learning."
+  schema={person}
+>
+  <Window shape="web" caption="Business records and the links between them. Drag to turn." labelledby="name">
+    <div class="[&_.fit]:max-w-[52rem]"><Fit name="name" as="h1" id="name" /></div>
+    <p class="mt-3 text-xl font-semibold wide:text-2xl">{profile.title}</p>
+    <div class="mt-6 max-w-[33rem]"><Fit name="hero" as="p" /></div>
+    <p class="lead mt-6 max-w-[38ch]">{profile.intro}</p>
+    <div class="mt-7 flex max-w-[44rem] flex-wrap items-center gap-x-5 gap-y-2">
+      <a class="button" href="/contact/">Discuss an AI project</a>
+      <a class="link inline-flex min-h-11 items-center" href="/case-studies/">Explore my work</a>
+      <a class="link inline-flex min-h-11 items-center" href={profile.linkedin} rel="noopener me" target="_blank">Connect on LinkedIn</a>
+      <a class="link inline-flex min-h-11 items-center" href={profile.github} rel="noopener me" target="_blank">View GitHub</a>
+    </div>
+  </Window>
+
+  <section class="plate band py-12" aria-label="In numbers">
+    <ul class="grid gap-x-12 gap-y-9 sm:grid-cols-2 wide:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      {
+        figures.map(([figure, text, href, label]) => (
+          <li>
+            <p class="text-6xl leading-none font-bold tracking-tight">{figure}</p>
+            <p class="mt-3 max-w-[30ch]">{text}</p>
+            <p class="mt-2"><a class="link" href={href}>{label}</a></p>
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-1 border-t border-line pt-5">
+      {profile.focus.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  {
+    featured.map(({ id, data }, i) => (
+      <Window shape={data.shape} short labelledby={id}>
+        <div class="settle max-w-[38rem]">
+          {i === 0 && <h2 class="sr-only">Case studies</h2>}
+          <h3 id={id} class="text-4xl wide:text-6xl"><a class="decoration-4 underline-offset-8 hover:underline" href={`/case-studies/${id}/`}>{data.hook}</a></h3>
+          <p class="lead mt-5">{data.summary}</p>
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+            <a class="link" href={`/case-studies/${id}/`} aria-label={`See how it works: ${data.title}`}>See how it works</a>
+            <span class="text-soft">{statuses[data.status][0]}</span>
+          </p>
+        </div>
+      </Window>
+    ))
+  }
+  <p class="band pt-6 pb-20 text-2xl"><a class="link" href="/case-studies/">All eight case studies</a></p>
+
+  {
+    panels.map(({ shape, text, links, caption }) => (
+      <Window shape={shape} caption={caption} labelledby={shape}>
+        <div class="settle max-w-[43rem]">
+          <Fit name={shape} id={shape} />
+          <p class="lead mt-6">{text}</p>
+          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            {links.map(([label, href]) => <a class="link" href={href}>{label}</a>)}
+          </p>
+        </div>
+      </Window>
+    ))
+  }
+
+  <section class="plate band overflow-x-clip py-14" aria-labelledby="trace">
+    <div class="mb-7 max-w-[34rem]"><Fit name="trace" id="trace" /></div>
+    <Trace client:visible legend="Pick a question. White marks the point where a person has the final say." {...platform} />
+  </section>
+
+  <Window shape="orbital" caption="An electron orbital. Each dot is a place a measurement could find it." labelledby="quantum">
+    <div class="settle max-w-[43rem]">
+      <Fit name="quantum" id="quantum" />
+      <p class="lead mt-6">
+        I study where quantum models could help with real learning problems. My one rule: the classical model gets tuned just as hard before anyone declares a winner.
+      </p>
+      <p class="mt-6"><a class="link" href="/quantum-ai/">Quantum AI, and a qubit you can measure</a></p>
+    </div>
+  </Window>
+
+  <section class="band py-20" aria-labelledby="help">
+    <h2 id="help" class="text-5xl wide:text-6xl">Sound familiar?</h2>
+    <ul class="mt-9 grid gap-x-12 gap-y-9 sm:grid-cols-2 wide:grid-cols-4">
+      {
+        services.map(({ id, when, name }) => (
+          <li>
+            <p class="text-2xl leading-tight font-semibold">{when}</p>
+            <p class="mt-3"><a class="link" href={`/solutions/#${id}`}>{name}</a></p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

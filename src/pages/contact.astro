@@ -1,0 +1,21 @@
+---
+import EnquiryForm from '../components/EnquiryForm.tsx';
+import PageHead from '../components/PageHead.astro';
+import { profile } from '../data/profile.ts';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Contact Abdul Zaid about an AI or data project"
+  description="Discuss an enterprise AI, data platform or advisory project with Abdul Zaid. Enquiries welcome from India, the UAE, Saudi Arabia, Qatar, the UK, Germany, the Netherlands and Europe."
+>
+  <PageHead
+    shape="decision"
+    headline="contact"
+    lead="The project that stalled, the numbers that never match, the idea nobody can cost. Tell me about it in a few lines."
+    caption="Many inputs, one decision."
+  />
+  <section class="band pt-4 pb-20" aria-label="Enquiry form">
+    <EnquiryForm client:load email={profile.email} linkedin={profile.linkedin} />
+  </section>
+</Base>

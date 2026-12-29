@@ -1,0 +1,46 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import { plans } from '../../data/plans.ts';
+import { profile } from '../../data/profile.ts';
+import Base from '../../layouts/Base.astro';
+import { experiments, formatDate } from '../../lib/content.ts';
+---
+
+<Base
+  title="AI Lab: machine learning experiments and planned research | Abdul Zaid"
+  description="Machine learning experiments by Abdul Zaid with code, method, results and limitations, plus planned research in agentic AI, RAG evaluation and quantum machine learning."
+>
+  <PageHead
+    shape="loop"
+    headline="lab"
+    lead="Experiments with the method, the result, and the part that didn't work. The last one is usually the most useful."
+    caption="Build, test, learn, repeat."
+  />
+
+  <section class="band pb-20" aria-labelledby="done">
+    <h2 id="done" class="text-4xl wide:text-5xl">Experiments I've run</h2>
+    <ul class="mt-8 border-b border-line">
+      {
+        (await experiments()).map(({ id, data }) => (
+          <li class="border-t border-line">
+            <a href={`/lab/${id}/`} class="group grid gap-x-12 gap-y-2 py-7 wide:grid-cols-[1.5fr_1fr]">
+              <span>
+                <span class="block text-3xl leading-[1.08] font-bold tracking-tight underline-offset-4 group-hover:underline">{data.title}</span>
+                <span class="mt-2 block max-w-[56ch]">{data.summary}</span>
+              </span>
+              <span><strong>{data.result}</strong><br /><span class="text-soft">{data.field}, {formatDate(data.date)}</span></span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="plate band py-16" aria-labelledby="planned">
+    <h2 id="planned" class="text-4xl wide:text-5xl">Questions I want to answer next</h2>
+    <p class="mt-4 max-w-[62ch]">These are planned and none has started. Each will be published with its code, tests, results and limitations in <a class="link" href={`${profile.github}/Project_Daily`} rel="noopener" target="_blank">my public lab on GitHub</a>.</p>
+    <dl class="mt-9 grid gap-x-12 gap-y-8 sm:grid-cols-2 wide:grid-cols-4">
+      {plans.map(([field, question]) => <div><dt class="font-bold">{field}</dt><dd class="mt-1.5 text-xl leading-snug">{question}</dd></div>)}
+    </dl>
+  </section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import CaseList from '../../components/CaseList.astro';
+import PageHead from '../../components/PageHead.astro';
+import Window from '../../components/Window.astro';
+import Base from '../../layouts/Base.astro';
+import { caseStudies } from '../../lib/content.ts';
+---
+
+<Base
+  title="Case studies in enterprise AI and data architecture | Abdul Zaid"
+  description="Eight worked architectures by Abdul Zaid: Microsoft Fabric platforms, KPI automation, RAG assistants, AI quotation, sales funnels, computer vision, AI evaluation and data history."
+>
+  <PageHead
+    shape="layers"
+    headline="cases"
+    lead="Each one shows the route data takes when everything works, and the route it takes when something breaks. The second is the one to read first."
+    caption="Raw, cleaned and ready-to-use tables, with one record set aside for review."
+  />
+  <Window shape="layers" labelledby="list">
+    <h2 id="list" class="sr-only">All case studies</h2>
+    <CaseList items={await caseStudies()} />
+  </Window>
+</Base>

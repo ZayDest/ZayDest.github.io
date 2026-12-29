@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import PageHead from '../../components/PageHead.astro';
+import Trace from '../../components/Trace.tsx';
+import Base from '../../layouts/Base.astro';
+import { caseStudies, statuses } from '../../lib/content.ts';
+
+export async function getStaticPaths() {
+  const all = await caseStudies();
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}
+const { entry, next } = Astro.props;
+const { title, hook, summary, industry, status, stack, shape, diagram } = entry.data;
+const [label, meaning] = statuses[status];
+const { Content } = await render(entry);
+---
+
+<Base title={`${title} | Abdul Zaid`} description={summary}>
+  <PageHead shape={shape} title={hook} lead={summary}>
+    <p class="mt-6 max-w-[42rem] text-xl font-semibold">{title}</p>
+  </PageHead>
+
+  <section class="band pb-14" aria-label="At a glance">
+    <dl class="grid gap-x-12 gap-y-6 border-t border-line pt-6 wide:grid-cols-[1.6fr_1fr_1.4fr] [&_dt]:font-bold">
+      <div><dt>{label}</dt><dd class="mt-1 max-w-[52ch]">{meaning}</dd></div>
+      <div><dt>Industry</dt><dd class="mt-1">{industry}</dd></div>
+      <div><dt>Technology stack</dt><dd class="mt-1">{stack.join(', ')}</dd></div>
+    </dl>
+  </section>
+
+  <section class="plate band overflow-x-clip py-14" aria-labelledby="flow">
+    <h2 id="flow" class="mb-5 text-4xl wide:text-5xl">Architecture and data flow</h2>
+    <Trace client:visible legend="Choose a route. White marks the point where a person decides." {...diagram} />
+  </section>
+
+  <article class="band py-16">
+    <div class="prose"><Content /></div>
+  </article>
+
+  <nav class="band grid gap-x-12 gap-y-6 border-t border-line py-12 wide:grid-cols-[2fr_1fr]" aria-label="More case studies">
+    <a href={`/case-studies/${next.id}/`} class="group">
+      <span class="text-soft">Next</span>
+      <span class="mt-1 block text-4xl font-bold tracking-tight underline-offset-8 group-hover:underline">{next.data.hook}</span>
+    </a>
+    <p class="wide:text-right"><a class="link" href="/case-studies/">All case studies</a></p>
+  </nav>
+</Base>

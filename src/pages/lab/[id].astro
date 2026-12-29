@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Dots from '../../components/Dots.astro';
+import Trace from '../../components/Trace.tsx';
+import Base from '../../layouts/Base.astro';
+import { experiments, formatDate } from '../../lib/content.ts';
+
+export async function getStaticPaths() {
+  return (await experiments()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { title, summary, field, date, repo, data, result, tested, diagram } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={`${title} | AI Lab | Abdul Zaid`} description={summary}>
+  <article class="band pt-14 pb-16">
+    <h1 class="title">{title}</h1>
+    <p class="lead mt-6">{summary}</p>
+    <dl class="mt-10 grid gap-x-12 gap-y-6 border-t border-line pt-6 sm:grid-cols-2 wide:grid-cols-4 [&_dt]:font-bold">
+      <div><dt>Field</dt><dd class="mt-1">{field}</dd></div>
+      <div><dt>Data</dt><dd class="mt-1">{data}</dd></div>
+      <div><dt>Published</dt><dd class="mt-1">{formatDate(date)}</dd></div>
+      <div><dt>Code</dt><dd class="mt-1"><a class="link" href={repo} rel="noopener" target="_blank">Notebook on GitHub</a></dd></div>
+    </dl>
+  </article>
+
+  <section class="plate band py-14" aria-labelledby="result">
+    <h2 id="result" class="mb-8 max-w-[24ch] text-4xl wide:text-5xl">{result}</h2>
+    {tested && <Dots {...tested} />}
+    {diagram && <Trace client:visible legend="Choose a route." {...diagram} />}
+  </section>
+
+  <div class="band py-16">
+    <div class="prose"><Content /></div>
+    <p class="mt-14 border-t border-line pt-6"><a class="link" href="/lab/">All experiments</a></p>
+  </div>
+</Base>

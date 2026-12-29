@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { statuses } from '../lib/content.ts';
+interface Props { items: CollectionEntry<'caseStudies'>[] }
+---
+
+<ul class="border-b border-line wide:max-w-[44rem]">
+  {
+    Astro.props.items.map(({ id, data }) => (
+      <li class="border-t border-line">
+        <a href={`/case-studies/${id}/`} data-shape={data.shape} class="group block py-5">
+          <span class="block text-[1.75rem] leading-[1.08] font-bold tracking-tight underline-offset-4 group-hover:underline wide:text-4xl">{data.hook}</span>
+          <span class="mt-2 block text-lg leading-snug">{data.title}</span>
+          <span class="mt-1 block leading-snug text-soft">{statuses[data.status][0]}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,36 @@
+---
+import PageHead from '../components/PageHead.astro';
+import { journey } from '../data/journey.ts';
+import { profile } from '../data/profile.ts';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Professional journey | Abdul Zaid, Lead Data Scientist"
+  description="Abdul Zaid's professional journey in data science, from first machine learning projects to Lead Data Scientist."
+>
+  <PageHead
+    shape="growth"
+    headline="journey"
+    lead="From models I trained to learn the craft, to platforms and AI systems that other people depend on."
+    caption="Time runs left to right. Each ring is the start of a role."
+  />
+
+  <section class="band py-16" aria-label="Timeline">
+    <ol class="stops max-w-[64rem]">
+      {
+        journey.map(({ from, to, title, text, link }) => (
+          <li class="grid gap-x-12 gap-y-1 pb-12! wide:grid-cols-[18rem_1fr]">
+            <p class="text-xl text-soft">{to ? `${from} to ${to}` : from}</p>
+            <div>
+              <h2 class="text-3xl">{title}</h2>
+              {text && <p class="mt-2 max-w-[56ch]">{text}</p>}
+              {link && <p class="mt-2"><a class="link" href={link[1]}>{link[0]}</a></p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-4"><a class="link" href={profile.linkedin} rel="noopener me" target="_blank">Full history on LinkedIn</a></p>
+  </section>
+</Base>

@@ -1,0 +1,38 @@
+import { engagementTypes } from '../data/services.ts';
+
+export const fields = [
+  { name: 'name', label: 'Name', autoComplete: 'name', required: true },
+  { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
+  { name: 'email', label: 'Business email', type: 'email', autoComplete: 'email', required: true },
+  { name: 'country', label: 'Country', autoComplete: 'country-name', required: true },
+  { name: 'industry', label: 'Industry' },
+  { name: 'engagement', label: 'Type of engagement', options: engagementTypes },
+  { name: 'budget', label: 'Estimated budget range', hint: 'Any currency. A rough range is fine.' },
+  { name: 'timeline', label: 'Expected timeline', hint: 'For example, a decision in March and a start in May.' },
+  { name: 'requirements', label: 'Project requirements', hint: "What are you trying to do, and what's in the way?", long: true, required: true },
+] as const satisfies readonly {
+  name: string;
+  label: string;
+  type?: string;
+  autoComplete?: string;
+  required?: boolean;
+  hint?: string;
+  long?: boolean;
+  options?: readonly string[];
+}[];
+
+export type Answers = Partial<Record<(typeof fields)[number]['name'], string>>;
+
+export function compose(answers: Answers) {
+  const filled = fields.filter(({ name }) => answers[name]?.trim());
+  return {
+    subject: `${answers.engagement || 'Project'} enquiry from ${answers.company?.trim() || answers.name?.trim()}`,
+    body: filled.map(({ name, label }) => `${label}: ${answers[name]!.trim()}`).join('\n'),
+  };
+}
+
+/** Returns a mailto link, or null when it is long enough that some mail apps would cut it off without saying so. */
+export function mailLink(to: string, { subject, body }: ReturnType<typeof compose>) {
+  const link = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replaceAll('\n', '\r\n'))}`;
+  return link.length <= 1900 ? link : null;
+}
