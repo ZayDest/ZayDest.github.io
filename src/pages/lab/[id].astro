@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { ArrowUpRight } from '@lucide/astro';
 import Dots from '../../components/Dots.astro';
 import Trace from '../../components/Trace.tsx';
 import Base from '../../layouts/Base.astro';
@@ -14,25 +15,26 @@ const { Content } = await render(entry);
 ---
 
 <Base title={`${title} | AI Lab | Abdul Zaid`} description={summary}>
-  <article class="band pt-14 pb-16">
-    <h1 class="title">{title}</h1>
-    <p class="lead mt-6">{summary}</p>
-    <dl class="mt-10 grid gap-x-12 gap-y-6 border-t border-line pt-6 sm:grid-cols-2 wide:grid-cols-4 [&_dt]:font-bold">
-      <div><dt>Field</dt><dd class="mt-1">{field}</dd></div>
-      <div><dt>Data</dt><dd class="mt-1">{data}</dd></div>
-      <div><dt>Published</dt><dd class="mt-1">{formatDate(date)}</dd></div>
-      <div><dt>Code</dt><dd class="mt-1"><a class="link" href={repo} rel="noopener" target="_blank">Notebook on GitHub</a></dd></div>
-    </dl>
+  <article>
+    <header class="glow">
+      <div class="wrap pt-12 pb-10 wide:pt-16">
+        <p class="text-[0.9375rem] text-muted">{field}, {formatDate(date)}</p>
+        <h1 class="mt-4 max-w-[20ch]">{title}</h1>
+        <p class="lead mt-5">{summary}</p>
+        <p class="mt-7"><a class="btn btn-quiet" href={repo} rel="noopener" target="_blank">Notebook on GitHub<ArrowUpRight size={17} aria-hidden="true" /></a></p>
+      </div>
+    </header>
+    <div class="wrap">
+      <section class="panel p-6 sm:p-9" aria-labelledby="result">
+        <h2 id="result">{result}</h2>
+        <p class="mt-2 mb-7 text-muted">Data: {data}.</p>
+        {tested && <Dots {...tested} />}
+        {diagram && <Trace client:visible legend="Choose a route" {...diagram} />}
+      </section>
+    </div>
+    <div class="wrap section">
+      <div class="prose"><Content /></div>
+      <p class="mt-12 border-t border-line pt-8"><a class="btn btn-quiet" href="/lab/">All experiments</a></p>
+    </div>
   </article>
-
-  <section class="plate band py-14" aria-labelledby="result">
-    <h2 id="result" class="mb-8 max-w-[24ch] text-4xl wide:text-5xl">{result}</h2>
-    {tested && <Dots {...tested} />}
-    {diagram && <Trace client:visible legend="Choose a route." {...diagram} />}
-  </section>
-
-  <div class="band py-16">
-    <div class="prose"><Content /></div>
-    <p class="mt-14 border-t border-line pt-6"><a class="link" href="/lab/">All experiments</a></p>
-  </div>
 </Base>

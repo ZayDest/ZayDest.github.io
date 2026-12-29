@@ -1,5 +1,7 @@
 ---
+import { ArrowRight, Check } from '@lucide/astro';
 import PageHead from '../components/PageHead.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
 import { profile } from '../data/profile.ts';
 import { services } from '../data/services.ts';
 import Base from '../layouts/Base.astro';
@@ -25,37 +27,40 @@ const schema = {
 >
   <PageHead
     shape="orbits8"
-    headline="solutions"
+    title="Solutions"
     lead="Eight problems companies bring to a data team, and what I'd do about each. I take enquiries from India, the UAE, Saudi Arabia, Qatar, the UK, Germany, the Netherlands and the rest of Europe."
-    caption="Eight services around one problem."
+    text="Eight services around one problem."
   />
 
-  <div class="band pb-10">
-    <nav aria-label="Services" class="border-t border-line py-6">
-      <ul class="flex flex-wrap gap-x-7">
-        {services.map(({ id, name }) => <li><a class="link inline-flex min-h-11 items-center" href={`#${id}`}>{name}</a></li>)}
+  <div class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]">
+    <nav aria-label="Services" class="mb-8">
+      <ul class="flex flex-wrap gap-2">
+        {services.map(({ id, name }) => <li><a class="flex min-h-10 items-center rounded-lg border border-line bg-surface px-3.5 text-[0.9375rem] text-muted transition-colors hover:border-edge hover:text-text" href={`#${id}`}>{name}</a></li>)}
       </ul>
     </nav>
-    {
-      services.map((service) => (
-        <section id={service.id} class="grid gap-x-16 gap-y-8 border-t border-line py-14 wide:grid-cols-[1fr_1.5fr]" aria-labelledby={`${service.id}-title`}>
-          <div class="wide:sticky wide:top-8 wide:self-start">
-            <h2 id={`${service.id}-title`} class="text-4xl">{service.name}</h2>
-            <p class="lead mt-4 max-w-[26ch]">{service.when}</p>
-            <a class="button mt-7" href={`/contact/?type=${encodeURIComponent(service.engagement)}`}>
-              Ask about this<span class="sr-only">: {service.name}</span>
-            </a>
-          </div>
-          <dl class="grid gap-x-12 gap-y-7 sm:grid-cols-2 [&_dt]:font-bold [&_dd]:mt-1.5">
-            <div class="sm:col-span-2"><dt>The problem</dt><dd class="text-xl leading-snug">{service.problem}</dd></div>
-            <div class="sm:col-span-2"><dt>What I'd do</dt><dd class="text-xl leading-snug">{service.solution}</dd></div>
-            <div class="sm:col-span-2"><dt>What it could be worth</dt><dd class="text-xl leading-snug">{service.value}</dd></div>
-            <div class="sm:row-span-2"><dt>What you'd receive</dt><dd><ul>{service.deliverables.map((item) => <li>{item}</li>)}</ul></dd></div>
-            <div><dt>Typical industries</dt><dd>{service.industries}</dd></div>
-            <div><dt>Technology</dt><dd>{service.stack}</dd></div>
-          </dl>
-        </section>
-      ))
-    }
+    <div class="grid gap-5 wide:gap-6">
+      {
+        services.map((service) => (
+          <section id={service.id} class="panel grid scroll-mt-24 gap-x-14 gap-y-8 p-6 sm:p-8 wide:grid-cols-[1fr_1.7fr] wide:p-10" aria-labelledby={`${service.id}-title`}>
+            <div class="flex flex-col items-start">
+              <ServiceIcon id={service.id} />
+              <h2 id={`${service.id}-title`} class="mt-5 text-[1.5rem]!">{service.name}</h2>
+              <p class="mt-2.5 text-muted">{service.when}</p>
+              <a class="btn btn-quiet mt-6" href={`/contact/?type=${encodeURIComponent(service.engagement)}`}>
+                Ask about this<span class="sr-only">: {service.name}</span><ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+            <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2 [&_dd]:mt-1.5 [&_dd]:text-muted [&_dt]:text-[0.9375rem] [&_dt]:font-semibold">
+              <div class="sm:col-span-2"><dt>The problem</dt><dd>{service.problem}</dd></div>
+              <div class="sm:col-span-2"><dt>What I'd do</dt><dd>{service.solution}</dd></div>
+              <div class="sm:col-span-2"><dt>What it could be worth</dt><dd>{service.value}</dd></div>
+              <div class="border-line sm:row-span-2 sm:border-t sm:pt-6"><dt>What you'd receive</dt><dd><ul class="grid gap-1.5">{service.deliverables.map((item) => <li class="flex items-start gap-2.5"><Check size={16} aria-hidden="true" class="mt-1 shrink-0 text-faint" />{item}</li>)}</ul></dd></div>
+              <div class="border-line sm:border-t sm:pt-6"><dt>Typical industries</dt><dd>{service.industries}</dd></div>
+              <div><dt>Technology</dt><dd>{service.stack}</dd></div>
+            </dl>
+          </section>
+        ))
+      }
+    </div>
   </div>
 </Base>

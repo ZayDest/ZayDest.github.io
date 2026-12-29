@@ -1,10 +1,10 @@
 ---
-import '@fontsource-variable/anek-latin/standard.css';
+import '@fontsource-variable/instrument-sans/wght.css';
 import '../styles/global.css';
-import font from '@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2?url';
-import { Moon, Pause, Play, Sun } from '@lucide/astro';
+import font from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import { ArrowUpRight, Menu, Moon, Sun, X } from '@lucide/astro';
+import { footer, nav, profile } from '../data/profile.ts';
 import themeScript from '../lib/theme.js?raw';
-import { nav, profile } from '../data/profile.ts';
 
 interface Props {
   title: string;
@@ -31,7 +31,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#17181a" />
+    <meta name="theme-color" content="#0c0d0f" />
     <meta name="author" content={profile.name} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:type" content={type} />
@@ -46,52 +46,76 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
   </head>
   <body class="font-sans">
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <a href="#main" class="button sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10">Skip to content</a>
+    <a href="#main" class="btn btn-main sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30">Skip to content</a>
 
-    <header class="group/header band sticky top-0 z-10 flex items-center gap-x-5 border-b border-line bg-ground py-1.5">
-      <a href="/" class="flex min-h-11 items-center text-xl font-semibold whitespace-nowrap">{profile.name}</a>
-      <nav aria-label="Main" class="ml-auto hidden wide:block">
-        <ul class="flex gap-4 whitespace-nowrap min-[76rem]:gap-6">
-          {nav.map(([label, href]) => <li><a href={href} aria-current={current(href)} class="nav-link">{label}</a></li>)}
-        </ul>
-      </nav>
-      <a href="/contact/" aria-current={current('/contact/')} class="button ml-auto min-h-10! py-1! wide:ml-0 max-wide:group-has-[details[open]]/header:hidden">Contact</a>
-      <details class="group/menu wide:hidden max-wide:open:ml-auto">
-        <summary class="flex min-h-11 cursor-pointer list-none items-center font-semibold [&::-webkit-details-marker]:hidden">
-          <span class="group-open/menu:hidden">Menu</span><span class="hidden group-open/menu:inline">Close</span>
-        </summary>
-        <nav aria-label="Main" class="plate band absolute inset-x-0 top-full py-4">
-          <ul class="grid grid-cols-2 gap-x-6">
-            {nav.map(([label, href]) => <li><a href={href} aria-current={current(href)} class="nav-link">{label}</a></li>)}
+    <header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
+      <div class="wrap flex h-16 items-center gap-2">
+        <a href="/" class="mr-auto flex min-h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M1.5 18H7c5 0 4.5-11 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55" />
+            <circle cx="18.5" cy="7" r="3.7" fill="currentColor" />
+          </svg>
+          {profile.name}
+        </a>
+        <nav aria-label="Main" class="hidden wide:block">
+          <ul class="flex">
+            {nav.map(([label, href]) => (
+              <li><a href={href} aria-current={current(href)} class="flex min-h-11 items-center rounded-lg px-2.5 text-[0.9375rem] whitespace-nowrap text-muted transition-colors hover:text-text aria-[current=page]:text-text aria-[current=page]:underline aria-[current=page]:decoration-edge aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 xl:px-3">{label}</a></li>
+            ))}
           </ul>
         </nav>
-      </details>
-      <div class="flex max-wide:hidden max-wide:group-has-[details[open]]/header:flex">
-        <button id="motion" type="button" title="Pause motion" aria-label="Pause motion" aria-pressed="false" class="group grid size-11 cursor-pointer place-items-center">
-          <Pause aria-hidden="true" class="group-aria-pressed:hidden" />
-          <Play aria-hidden="true" class="hidden group-aria-pressed:block" />
+        <button id="theme" type="button" title="Light theme" aria-label="Light theme" aria-pressed="false" class="icon-btn group">
+          <Sun size={19} aria-hidden="true" class="group-aria-pressed:hidden" />
+          <Moon size={19} aria-hidden="true" class="hidden group-aria-pressed:block" />
         </button>
-        <button id="theme" type="button" title="Light theme" aria-label="Light theme" aria-pressed="false" class="group grid size-11 cursor-pointer place-items-center">
-          <Sun aria-hidden="true" class="group-aria-pressed:hidden" />
-          <Moon aria-hidden="true" class="hidden group-aria-pressed:block" />
-        </button>
+        <a href="/contact/" aria-current={current('/contact/')} class="btn btn-main min-h-10! px-4! text-[0.9375rem]">Contact</a>
+        <details class="group/menu wide:hidden">
+          <summary class="icon-btn list-none text-text! [&::-webkit-details-marker]:hidden">
+            <span class="sr-only">Menu</span>
+            <Menu size={21} aria-hidden="true" class="group-open/menu:hidden" />
+            <X size={21} aria-hidden="true" class="hidden group-open/menu:block" />
+          </summary>
+          <nav aria-label="Main" class="absolute inset-x-0 top-full border-b border-line bg-surface shadow-2xl">
+            <ul class="wrap grid grid-cols-2 gap-x-6 py-4 sm:grid-cols-4">
+              {nav.map(([label, href]) => (
+                <li><a href={href} aria-current={current(href)} class="flex min-h-12 items-center font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-8">{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </details>
       </div>
     </header>
 
     <main id="main" tabindex="-1" class="outline-none"><slot /></main>
 
-    <footer class="band grid gap-x-10 gap-y-6 border-t border-line py-10 wide:grid-cols-[2fr_1fr_1fr]">
-      <div>
-        <p class="text-3xl font-bold">Got an awkward data problem?</p>
-        <p class="mt-2"><a class="link" href="/contact/">Tell me about it</a></p>
+    <footer class="border-t border-line bg-surface">
+      <div class="wrap grid gap-x-12 gap-y-10 py-12 sm:grid-cols-2 wide:grid-cols-[1.6fr_1fr_1fr_1fr] wide:py-16">
+        <div class="sm:col-span-2 wide:col-span-1">
+          <p class="font-semibold">{profile.name}</p>
+          <p class="mt-1.5 max-w-xs text-[0.9375rem] text-muted">{profile.title}. Enterprise AI, data platforms and applied machine learning.</p>
+          <p class="mt-4 max-w-xs text-sm text-faint">No cookies, no trackers, and nothing loaded from other companies.</p>
+        </div>
+        {footer.map(([heading, links]) => (
+          <nav aria-label={heading}>
+            <p class="text-sm font-semibold">{heading}</p>
+            <ul class="mt-2">
+              {links.map(([label, href]) => (
+                <li><a href={href} class="inline-flex min-h-10 items-center text-[0.9375rem] text-muted hover:text-text">{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+        <div>
+          <p class="text-sm font-semibold">Connect</p>
+          <ul class="mt-2">
+            <li><a href="/contact/" class="inline-flex min-h-10 items-center text-[0.9375rem] text-muted hover:text-text">Discuss a project</a></li>
+            {profile.email && <li><a href={`mailto:${profile.email}`} class="inline-flex min-h-10 items-center text-[0.9375rem] text-muted hover:text-text">{profile.email}</a></li>}
+            {[['LinkedIn', profile.linkedin], ['GitHub', profile.github]].map(([label, href]) => (
+              <li><a href={href} rel="noopener me" target="_blank" class="inline-flex min-h-10 items-center gap-1 text-[0.9375rem] text-muted hover:text-text">{label}<ArrowUpRight size={15} aria-hidden="true" /></a></li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <ul>
-        <li><a class="link inline-flex min-h-11 items-center" href={profile.linkedin} rel="noopener me" target="_blank">LinkedIn</a></li>
-        <li><a class="link inline-flex min-h-11 items-center" href={profile.github} rel="noopener me" target="_blank">GitHub</a></li>
-        {profile.email && <li><a class="link inline-flex min-h-11 items-center" href={`mailto:${profile.email}`}>{profile.email}</a></li>}
-      </ul>
-      <p class="max-w-[34ch] text-base text-soft">This site sets no cookies, runs no trackers and loads nothing from other companies.</p>
     </footer>
 
     <script>
@@ -99,12 +123,13 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
 
       const root = document.documentElement;
       const calm = matchMedia('(prefers-reduced-motion: reduce)');
-      const [themeButton, motionButton] = ['theme', 'motion'].map((id) => document.getElementById(id)!);
+      const themeButton = document.getElementById('theme')!;
+      const pauseButtons = document.querySelectorAll('[data-pause]');
       const paused = () => (root.dataset.motion ? root.dataset.motion === 'off' : calm.matches);
       const show = () => {
         themeButton.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
-        motionButton.setAttribute('aria-pressed', String(paused()));
-        const ground = getComputedStyle(root).getPropertyValue('--ground').trim();
+        for (const button of pauseButtons) button.setAttribute('aria-pressed', String(paused()));
+        const ground = getComputedStyle(root).getPropertyValue('--bg').trim();
         document.querySelector('meta[name="theme-color"]')!.setAttribute('content', ground);
       };
       const choose = (key: string, value: string) => {
@@ -114,11 +139,11 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
         show();
       };
       themeButton.addEventListener('click', () => choose('theme', root.dataset.theme === 'light' ? 'dark' : 'light'));
-      motionButton.addEventListener('click', () => choose('motion', paused() ? 'on' : 'off'));
+      for (const button of pauseButtons) button.addEventListener('click', () => choose('motion', paused() ? 'on' : 'off'));
       show();
 
-      // The text comes first. The 3D scene starts once the browser has nothing better to do.
-      const begin = () => startScene(document.querySelector<HTMLCanvasElement>('#scene')!);
+      // Text and pictures come first. The 3D starts once the browser has nothing better to do.
+      const begin = () => document.querySelectorAll<HTMLElement>('[data-viewer]').forEach(startScene);
       if ('requestIdleCallback' in window) requestIdleCallback(begin, { timeout: 1000 });
       else setTimeout(begin, 200);
     </script>

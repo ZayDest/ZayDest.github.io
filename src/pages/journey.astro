@@ -1,4 +1,5 @@
 ---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import PageHead from '../components/PageHead.astro';
 import { journey } from '../data/journey.ts';
 import { profile } from '../data/profile.ts';
@@ -11,26 +12,27 @@ import Base from '../layouts/Base.astro';
 >
   <PageHead
     shape="growth"
-    headline="journey"
+    title="Professional journey"
     lead="From models I trained to learn the craft, to platforms and AI systems that other people depend on."
-    caption="Time runs left to right. Each ring is the start of a role."
+    text="Time runs left to right. Each ring is the start of a role."
   />
 
-  <section class="band py-16" aria-label="Timeline">
-    <ol class="stops max-w-[64rem]">
+  <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-label="Timeline">
+    <ol class="panel px-6 py-2 sm:px-9 wide:px-12">
       {
-        journey.map(({ from, to, title, text, link }) => (
-          <li class="grid gap-x-12 gap-y-1 pb-12! wide:grid-cols-[18rem_1fr]">
-            <p class="text-xl text-soft">{to ? `${from} to ${to}` : from}</p>
+        journey.map(({ from, to, title, text, link }, i) => (
+          <li class="relative grid gap-x-12 gap-y-1.5 py-7 pl-9 before:absolute before:top-0 before:bottom-0 before:left-[0.4375rem] before:w-px before:bg-edge first:before:top-10 last:before:bottom-[calc(100%-2.5rem)] md:grid-cols-[15rem_1fr]">
+            <span aria-hidden="true" class:list={['absolute top-[2.125rem] left-0 size-[0.9375rem] rounded-full border-2', i === 0 ? 'border-solid bg-solid' : 'border-faint bg-surface']}></span>
+            <p class="text-[0.9375rem] leading-7 text-muted">{to ? `${from} to ${to}` : from}</p>
             <div>
-              <h2 class="text-3xl">{title}</h2>
-              {text && <p class="mt-2 max-w-[56ch]">{text}</p>}
-              {link && <p class="mt-2"><a class="link" href={link[1]}>{link[0]}</a></p>}
+              <h2 class="text-[1.25rem]! leading-7!">{title}</h2>
+              {text && <p class="mt-1.5 max-w-[60ch] text-muted">{text}</p>}
+              {link && <a class="more" href={link[1]}>{link[0]}<ArrowRight size={16} aria-hidden="true" /></a>}
             </div>
           </li>
         ))
       }
     </ol>
-    <p class="mt-4"><a class="link" href={profile.linkedin} rel="noopener me" target="_blank">Full history on LinkedIn</a></p>
+    <p class="mt-6"><a class="more" href={profile.linkedin} rel="noopener me" target="_blank">Full history on LinkedIn<ArrowUpRight size={16} aria-hidden="true" /></a></p>
   </section>
 </Base>

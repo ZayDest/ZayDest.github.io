@@ -1,8 +1,0 @@
----
-import { headlines } from '../data/headlines.ts';
-interface Props { name: keyof typeof headlines; as?: 'h1' | 'h2' | 'p'; id?: string }
-const { name, as: Tag = 'h2', id } = Astro.props;
-const { em, lines } = headlines[name];
----
-
-<Tag id={id} class:list={['fit', em]}>{lines.map(([text, stretch]) => <span class={stretch}>{text} </span>)}</Tag>

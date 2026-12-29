@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { Pause, Play } from '@lucide/astro';
+import { forms } from '../lib/forms.ts';
+import type { ShapeName } from '../lib/shapes.ts';
+interface Props {
+  /** One view, or several to choose from. The text says what the form shows. */
+  views: { shape: ShapeName; label?: string; text: string }[];
+  /** On phones, page heads use a flatter picture so the content comes sooner. */
+  compact?: boolean;
+}
+const { views, compact } = Astro.props;
+const [first] = views;
+---
+
+<figure class="panel overflow-hidden" data-viewer={first.shape}>
+  <div class:list={['screen relative', compact ? 'aspect-[2/1] sm:aspect-[4/3]' : 'aspect-[4/3]']}>
+    <Image src={forms[first.shape]} alt="" quality={55} loading="eager" fetchpriority="high" widths={[480, 800, 1200]} sizes="(width < 64rem) 92vw, 36rem" class="still absolute inset-0 size-full object-contain" />
+    <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+    <button type="button" data-pause title="Pause motion" aria-label="Pause motion" aria-pressed="false" class="group absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-lg border border-[#3c424a] bg-[#0e1013]/70 text-[#f3f4f5] hover:bg-[#1a1d21]">
+      <Pause size={17} aria-hidden="true" class="group-aria-pressed:hidden" />
+      <Play size={17} aria-hidden="true" class="hidden group-aria-pressed:block" />
+    </button>
+  </div>
+  <figcaption class="border-t border-line p-4 sm:p-5">
+    {
+      views.length > 1 && (
+        <div role="group" aria-label="Choose a view" class="mb-3.5 grid grid-flow-col auto-cols-fr gap-1 rounded-xl border border-line bg-bg p-1">
+          {views.map(({ shape, label, text }, i) => (
+            <button type="button" data-shape={shape} data-text={text} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-10 cursor-pointer rounded-lg px-2 text-[0.9375rem] font-medium text-muted hover:text-text aria-pressed:bg-raised aria-pressed:text-text aria-pressed:shadow-[inset_0_0_0_1px_var(--edge)]">
+              {label}
+            </button>
+          ))}
+        </div>
+      )
+    }
+    <p data-caption aria-live="polite" class:list={['text-[0.9375rem] leading-normal text-muted', views.length > 1 && 'min-h-[3em]']}>{first.text}</p>
+  </figcaption>
+</figure>
