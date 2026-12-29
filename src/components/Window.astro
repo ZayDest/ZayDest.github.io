@@ -5,12 +5,13 @@ interface Props {
   /** Says what the 3D form shows. Appears on wide screens. */
   caption?: string;
   labelledby?: string;
-  short?: boolean;
+  /** head: top of an inner page. short: one of several in a row. flat: a list, with no 3D on phones. */
+  kind?: 'head' | 'short' | 'flat';
 }
-const { shape, caption, labelledby, short } = Astro.props;
+const { shape, caption, labelledby, kind } = Astro.props;
 ---
 
-<section class:list={['window', { short }]} data-shape={shape} aria-labelledby={labelledby}>
+<section class:list={['window', kind]} data-shape={shape} aria-labelledby={labelledby}>
   <div class="grab" aria-hidden="true"></div>
   <div class="copy band"><slot /></div>
   {caption && <p class="caption">{caption}</p>}
