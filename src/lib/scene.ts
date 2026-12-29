@@ -91,8 +91,11 @@ export function startScene(canvas: HTMLCanvasElement) {
 
   const paint = () => {
     const css = getComputedStyle(root);
+    // The build shortens colours (#ffffff becomes #fff), so a 2D context turns any form back into #rrggbb.
+    const ink = document.createElement('canvas').getContext('2d')!;
     const rgb = (name: string) => {
-      const hex = parseInt(css.getPropertyValue(name).trim().slice(1), 16);
+      ink.fillStyle = css.getPropertyValue(name).trim();
+      const hex = parseInt((ink.fillStyle as string).slice(1), 16);
       return [(hex >> 16) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255] as const;
     };
     const light = root.dataset.theme === 'light';
