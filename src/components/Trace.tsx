@@ -1,20 +1,24 @@
 import { useId, useState } from 'react';
 import type { Diagram, Stop } from '../lib/diagram.ts';
 
-const COL = 200;
-const ROW = 92;
-const x = (stop: Stop) => stop.col * COL + COL / 2;
-const y = (stop: Stop) => stop.row * ROW + 92;
-
-// Lines run level through each stop and bend halfway between columns, which keeps the labels clear.
-const bend = (a: Stop, b: Stop) => {
-  const mid = (x(a) + x(b)) / 2;
-  return `L${mid - 34} ${y(a)}C${mid} ${y(a)} ${mid} ${y(b)} ${mid + 34} ${y(b)}L${x(b)} ${y(b)}`;
-};
-const path = (stops: Stop[]) => stops.slice(1).reduce((d, stop, i) => d + bend(stops[i], stop), `M${x(stops[0])} ${y(stops[0])}`);
-
-const start = ['wide:col-start-1', 'wide:col-start-2', 'wide:col-start-3', 'wide:col-start-4', 'wide:col-start-5', 'wide:col-start-6'];
+const column = ['wide:col-start-1', 'wide:col-start-2', 'wide:col-start-3', 'wide:col-start-4', 'wide:col-start-5', 'wide:col-start-6'];
+const row = ['row-start-1', 'row-start-2', 'row-start-3', 'row-start-4'];
 const across = ['', '', 'wide:grid-cols-2', 'wide:grid-cols-3', 'wide:grid-cols-4', 'wide:grid-cols-5', 'wide:grid-cols-6'];
+
+// Lines are drawn in a box of 100 units per column and row, then stretched over the grid of nodes.
+const link = (a: Stop, b: Stop) => {
+  const [x1, y1, x2, y2] = [a.col * 100 + 92, a.row * 100 + 50, b.col * 100 + 8, b.row * 100 + 50];
+  const mid = (x1 + x2) / 2;
+  return `M${x1} ${y1}C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`;
+};
+const path = (stops: Stop[]) => stops.slice(1).map((stop, i) => link(stops[i], stop)).join('');
+
+const Person = () => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" className="shrink-0">
+    <circle cx="8" cy="5" r="2.6" />
+    <path d="M2.8 14c.6-3 2.7-4.4 5.2-4.4s4.6 1.4 5.2 4.4" />
+  </svg>
+);
 
 type Props = Diagram & { legend: string };
 
@@ -24,73 +28,70 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
   const [picked, setPicked] = useState(0);
   const { steps } = routes[picked];
   const stops = steps.map(({ at }) => nodes[at]);
-  const last = Math.max(...Object.values(nodes).map(({ row }) => row));
+  const rows = Math.max(...Object.values(nodes).map((stop) => stop.row)) + 1;
 
   return (
-    <div>
-      <fieldset className="flex flex-col gap-x-10 gap-y-1 wide:flex-row wide:flex-wrap">
-        <legend className="mb-2 text-soft">{legend}</legend>
-        {routes.map(({ name }, i) => (
-          <label key={name} className="flex min-h-11 cursor-pointer items-center gap-3 text-xl leading-tight font-semibold">
-            <input
-              type="radio"
-              name={group}
-              checked={i === picked}
-              onChange={() => setPicked(i)}
-              className="size-6 shrink-0 cursor-pointer appearance-none rounded-full border-[3px] border-ink checked:border-[8px]"
-            />
-            <span className={i === picked ? '' : 'text-soft'}>{name}</span>
-          </label>
-        ))}
+    <div className="panel p-5 sm:p-7">
+      <fieldset>
+        <legend className="mb-3 text-[0.9375rem] text-muted">{legend}</legend>
+        <div className="flex flex-col gap-2 md:flex-row md:flex-wrap">
+          {routes.map(({ name }, i) => (
+            <label
+              key={name}
+              className="flex min-h-11 cursor-pointer items-center rounded-lg border border-line bg-bg px-4 py-2 leading-snug font-medium text-muted hover:border-edge hover:text-text has-checked:border-solid has-checked:bg-solid has-checked:text-on-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-3"
+            >
+              <input type="radio" name={group} checked={i === picked} onChange={() => setPicked(i)} className="sr-only" />
+              {name}
+            </label>
+          ))}
+        </div>
       </fieldset>
 
-      <svg
-        aria-hidden="true"
-        viewBox={`0 0 ${columns.length * COL} ${last * ROW + 128}`}
-        className="mt-6 hidden w-full overflow-visible wide:block"
-        fill="none"
-        fontSize="17"
-        textAnchor="middle"
-      >
-        {columns.map((name, i) => (
-          <text key={name} x={i * COL + COL / 2} y="20" className="fill-soft">{name}</text>
-        ))}
-        {routes.map(({ name, steps }) => (
-          <path key={name} d={path(steps.map(({ at }) => nodes[at]))} className="stroke-line" strokeWidth="3" />
-        ))}
-        <path d={`M-1200 ${y(stops[0])}H${x(stops[0])}`} className="stroke-ink" strokeWidth="16" />
-        <path key={picked} d={path(stops)} pathLength="1" className="ribbon stroke-ink" strokeWidth="16" strokeLinejoin="round" />
-        <g key={`pulse-${picked}`} className="pulse fill-ground">
-          {[0, 1.7, 3.4].map((wait) => (
-            <circle key={wait} r="4">
-              <animateMotion path={path(stops)} dur="5.1s" begin={`${-wait}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-        </g>
-        {Object.entries(nodes).map(([id, stop]) => {
-          const on = stops.includes(stop);
-          return (
-            <g key={id}>
-              <circle
-                cx={x(stop)}
-                cy={y(stop)}
-                r={stop.person ? 17 : on ? 13 : 7}
-                strokeWidth={on ? 7 : 3}
-                className={`${stop.person ? 'fill-sign' : 'fill-ground'} ${on ? 'stroke-ink' : 'stroke-line'}`}
-              />
-              <text x={x(stop)} y={y(stop) - 29} className={on ? 'fill-ink' : 'fill-soft'} fontWeight={on ? 700 : 400}>
-                {stop.label}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+      <div aria-hidden="true" className="mt-8 hidden wide:block">
+        <div className={`grid text-center text-sm text-faint ${across[columns.length]}`}>
+          {columns.map((name) => <span key={name}>{name}</span>)}
+        </div>
+        <div className="relative mt-2">
+          <svg viewBox={`0 0 ${columns.length * 100} ${rows * 100}`} preserveAspectRatio="none" fill="none" className="absolute inset-0 size-full">
+            {routes.map((route) => (
+              <path key={route.name} d={path(route.steps.map(({ at }) => nodes[at]))} className="stroke-edge" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            ))}
+            <path d={path(stops)} className="stroke-faint" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            <path d={path(stops)} className="flow stroke-text" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className={`relative grid auto-rows-[5.25rem] ${across[columns.length]}`}>
+            {Object.entries(nodes).map(([id, stop]) => {
+              const on = stops.includes(stop);
+              const look = !on
+                ? 'border-line bg-surface text-faint'
+                : stop.person
+                  ? 'border-solid bg-solid font-semibold text-on-solid'
+                  : 'border-faint bg-raised font-medium text-text';
+              return (
+                <div key={id} className={`mx-[8%] my-3.5 flex items-center justify-center gap-1.5 rounded-lg border px-2 text-center text-sm leading-tight transition-colors duration-300 ${look} ${column[stop.col]} ${row[stop.row]}`}>
+                  {stop.person && <Person />}
+                  {stop.label}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
 
-      <ol className={`stops across mt-6 wide:mt-2 wide:grid wide:gap-x-8 ${across[columns.length]}`}>
-        {steps.map(({ at, text }) => (
-          <li key={at} className={`${nodes[at].person ? 'person' : ''} wide:row-start-1 ${start[nodes[at].col]}`}>
-            <strong className="block font-bold wide:sr-only">{nodes[at].label}</strong>
-            <span className="block max-w-prose text-base leading-snug">{text}</span>
+      <ol className={`mt-7 wide:mt-4 wide:grid wide:border-t wide:border-line wide:pt-5 ${across[columns.length]}`}>
+        {steps.map(({ at, text }, i) => (
+          <li
+            key={at}
+            className={`relative pb-6 pl-10 before:absolute before:top-7 before:bottom-0 before:left-[0.8125rem] before:w-px before:bg-edge last:pb-0 last:before:hidden wide:row-start-1 wide:px-3 wide:pb-0 wide:before:hidden ${column[nodes[at].col]}`}
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute top-0 left-0 grid size-[1.6875rem] place-items-center rounded-full border text-xs font-semibold wide:hidden ${nodes[at].person ? 'border-solid bg-solid text-on-solid' : 'border-edge bg-raised text-text'}`}
+            >
+              {nodes[at].person ? <Person /> : i + 1}
+            </span>
+            <strong className="block font-semibold wide:text-sm">{nodes[at].label}</strong>
+            <span className="mt-1 block max-w-prose text-[0.9375rem] leading-normal text-muted wide:text-sm">{text}</span>
           </li>
         ))}
       </ol>

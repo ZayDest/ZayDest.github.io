@@ -1,21 +1,17 @@
 ---
-import type { headlines } from '../data/headlines.ts';
 import type { ShapeName } from '../lib/shapes.ts';
-import Fit from './Fit.astro';
-import Window from './Window.astro';
-interface Props {
-  /** A measured headline from src/data/headlines.ts, or plain text. */
-  headline?: keyof typeof headlines;
-  title?: string;
-  lead: string;
-  shape: ShapeName;
-  caption?: string;
-}
-const { headline, title, lead, shape, caption } = Astro.props;
+import Viewer from './Viewer.astro';
+interface Props { title: string; lead: string; shape: ShapeName; text: string }
+const { title, lead, shape, text } = Astro.props;
 ---
 
-<Window shape={shape} caption={caption} labelledby="title">
-  {headline ? <Fit name={headline} as="h1" id="title" /> : <h1 id="title" class="title">{title}</h1>}
-  <p class="lead mt-6">{lead}</p>
-  <slot />
-</Window>
+<section class="glow">
+  <div class="wrap grid items-center gap-x-8 gap-y-9 pt-10 pb-12 sm:grid-cols-[1.3fr_1fr] md:gap-x-12 wide:gap-x-16 wide:pt-16 wide:pb-20">
+    <div>
+      <h1>{title}</h1>
+      <p class="lead mt-5">{lead}</p>
+      <slot />
+    </div>
+    <Viewer views={[{ shape, text }]} compact />
+  </div>
+</section>

@@ -34,7 +34,6 @@ You can make any of these edits on github.com with the pencil button. Every chan
 | Roles and dates | `src/data/journey.ts` |
 | Quantum AI sources and plans | `src/data/quantum.ts` |
 | Planned lab research | `src/data/plans.ts` |
-| Big headlines | `src/data/headlines.ts` |
 
 ### Publish an article
 
@@ -53,20 +52,7 @@ Copy a file in `src/content/case-studies/`. Three fields need care:
 
 - `status` is `implemented`, `prototype`, `concept` or `proposed`. The page explains to readers what the choice means.
 - `diagram` describes the interactive drawing. Give each node a column and a row, and mark the points where someone decides with `person: true`. Routes must move right at every step. The build stops with a message if one doesn't.
-- `shape` is the 3D form. The options are at the end of `src/lib/shapes.ts`.
-
-### Change a big headline
-
-Each line has its own letter width, so that all the lines are equally long. After changing the words, open the local preview, paste this into the browser console, and copy the numbers into `src/data/headlines.ts`:
-
-```js
-const lines = ['First line', 'second line'];
-const s = Object.assign(document.body.appendChild(document.createElement('span')), { style: 'position:absolute;white-space:nowrap;font:700 100px "Anek Latin Variable";letter-spacing:-2px' });
-const width = (text, stretch) => { s.textContent = text; s.style.fontStretch = stretch + '%'; return s.getBoundingClientRect().width / 100; };
-const em = Math.min(Math.min(...lines.map((l) => width(l, 125))), Math.max(Math.max(...lines.map((l) => width(l, 75))), lines.reduce((t, l) => t + width(l, 104), 0) / lines.length));
-console.log('--em:', (em + 0.03).toFixed(2), lines.map((l) => { let a = 75, b = 125; for (let i = 0; i < 12; i++) { const m = (a + b) / 2; width(l, m) < em ? (a = m) : (b = m); } return `${l}: ${a.toFixed(1)}%`; }));
-s.remove();
-```
+- `shape` is the 3D form. The options are at the end of `src/lib/shapes.ts`, and each needs a picture of the same name in `src/assets/forms/`.
 
 ## Deploy, and undo a deployment
 
@@ -86,12 +72,14 @@ src/pages/       One file per page
 src/components/  Trace (diagrams), Qubit, EnquiryForm, and the layout pieces
 src/lib/shapes.ts       The 3D forms, one short function each
 src/lib/scene.ts        Draws and moves them with WebGL
+src/assets/forms/       Still pictures of the forms, for cards and slower machines
 src/styles/global.css   Colours and type
 tests/           Run on every change
 ```
 
-- **The 3D forms** are one cloud of particles. A section with `data-shape` gives the cloud its form when it reaches the middle of the screen. White particles mark the point where a person makes the decision, as they do in the diagrams.
-- **Motion** can be paused in the header and follows the visitor's reduced-motion setting. Without hardware graphics the page works the same, minus the 3D.
+- **The 3D viewer** draws one cloud of particles that changes form. White particles mark the point where a person makes the decision, as they do in the diagrams. Without hardware graphics the still picture stays in place.
+- **Motion** can be paused on the viewer and follows the visitor's reduced-motion setting.
+- **Colour** is one grey scale, set at the top of `src/styles/global.css` for the dark and light themes.
 - **React** is used for three interactive parts: the diagrams, the qubit and the enquiry form. Everything else is plain HTML.
 - **The enquiry form** writes an email for the visitor to send. The site can't send or store anything itself, and the form says so.
 - **Security:** each page has a content security policy that allows only this site's own files. Dependabot proposes dependency updates every month.

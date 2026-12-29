@@ -1,5 +1,9 @@
 ---
 import { render } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
+import CaseCard from '../../components/CaseCard.astro';
+import Contents from '../../components/Contents.astro';
+import Head from '../../components/Head.astro';
 import PageHead from '../../components/PageHead.astro';
 import Trace from '../../components/Trace.tsx';
 import Base from '../../layouts/Base.astro';
@@ -7,41 +11,47 @@ import { caseStudies, statuses } from '../../lib/content.ts';
 
 export async function getStaticPaths() {
   const all = await caseStudies();
-  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, next: [1, 2, 3].map((n) => all[(i + n) % all.length]) } }));
 }
 const { entry, next } = Astro.props;
 const { title, hook, summary, industry, status, stack, shape, diagram } = entry.data;
 const [label, meaning] = statuses[status];
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 ---
 
 <Base title={`${title} | Abdul Zaid`} description={summary}>
-  <PageHead shape={shape} title={hook} lead={summary}>
-    <p class="mt-6 max-w-[42rem] text-xl font-semibold">{title}</p>
-  </PageHead>
+  <PageHead shape={shape} title={hook} lead={summary} text={title} />
 
-  <section class="band pb-14" aria-label="At a glance">
-    <dl class="grid gap-x-12 gap-y-6 border-t border-line pt-6 wide:grid-cols-[1.6fr_1fr_1.4fr] [&_dt]:font-bold">
-      <div><dt>{label}</dt><dd class="mt-1 max-w-[52ch]">{meaning}</dd></div>
-      <div><dt>Industry</dt><dd class="mt-1">{industry}</dd></div>
-      <div><dt>Technology stack</dt><dd class="mt-1">{stack.join(', ')}</dd></div>
+  <section class="wrap" aria-label="At a glance">
+    <dl class="panel grid gap-x-10 gap-y-6 p-6 sm:p-8 wide:grid-cols-[1.5fr_1fr_1.5fr] [&_dt]:text-sm [&_dt]:text-faint">
+      <div><dt>Status</dt><dd class="mt-1 font-semibold">{label}</dd><dd class="mt-1 text-[0.9375rem] leading-normal text-muted">{meaning}</dd></div>
+      <div><dt>Industry</dt><dd class="mt-1 text-[0.9375rem] leading-normal">{industry}</dd></div>
+      <div>
+        <dt id="stack">Technology stack</dt>
+        <dd class="mt-2"><ul aria-labelledby="stack" class="flex flex-wrap gap-1.5">{stack.map((item) => <li class="rounded-md border border-line bg-bg px-2.5 py-1 text-sm text-muted">{item}</li>)}</ul></dd>
+      </div>
     </dl>
   </section>
 
-  <section class="plate band overflow-x-clip py-14" aria-labelledby="flow">
-    <h2 id="flow" class="mb-5 text-4xl wide:text-5xl">Architecture and data flow</h2>
-    <Trace client:visible legend="Choose a route. White marks the point where a person decides." {...diagram} />
+  <section class="wrap section" aria-labelledby="flow">
+    <Head id="flow" title="Architecture and data flow" text="Follow the normal route, then see what happens when something goes wrong. The white step is where a person decides." />
+    <Trace client:visible legend="Choose a route" {...diagram} />
   </section>
 
-  <article class="band py-16">
-    <div class="prose"><Content /></div>
+  <article class="wrap grid gap-x-16 gap-y-10 pb-[clamp(3.25rem,2rem+5vw,6rem)] wide:grid-cols-[15rem_1fr]">
+    <Contents headings={headings} />
+    <div>
+      <div class="prose"><Content /></div>
+      <p class="mt-12"><a class="btn btn-main" href="/contact/">Discuss something similar<ArrowRight size={18} aria-hidden="true" /></a></p>
+    </div>
   </article>
 
-  <nav class="band grid gap-x-12 gap-y-6 border-t border-line py-12 wide:grid-cols-[2fr_1fr]" aria-label="More case studies">
-    <a href={`/case-studies/${next.id}/`} class="group">
-      <span class="text-soft">Next</span>
-      <span class="mt-1 block text-4xl font-bold tracking-tight underline-offset-8 group-hover:underline">{next.data.hook}</span>
-    </a>
-    <p class="wide:text-right"><a class="link" href="/case-studies/">All case studies</a></p>
-  </nav>
+  <section class="border-t border-line bg-surface">
+    <div class="wrap section" aria-labelledby="next">
+      <Head id="next" title="More case studies" link={['See all eight', '/case-studies/']} />
+      <ul class="grid gap-5 sm:grid-cols-2 wide:grid-cols-3 wide:gap-6 sm:max-wide:[&>li:last-child]:hidden">
+        {next.map((other) => <CaseCard entry={other} />)}
+      </ul>
+    </div>
+  </section>
 </Base>

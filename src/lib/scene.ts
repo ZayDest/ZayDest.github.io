@@ -5,49 +5,43 @@ in vec4 from;
 in vec4 to;
 in float seed;
 uniform float morph, time, size;
-uniform vec2 turn, shift, scale;
+uniform vec2 turn, scale;
 out float heat, near;
 void main() {
   // Each particle leaves at its own moment, so a change of form reads as a flow.
   float k = smoothstep(0.0, 1.0, clamp(morph * 1.8 - seed * 0.8, 0.0, 1.0));
   vec3 p = mix(from.xyz, to.xyz, k);
   p += sin(k * 3.1416) * 0.2 * sin(p.yzx * 4.0 + seed * 40.0);
-  p += 0.007 * sin(time * 0.8 + seed * 60.0 + p.zxy * 3.0);
+  p += 0.006 * sin(time * 0.8 + seed * 60.0 + p.zxy * 3.0);
   p.xz = mat2(cos(turn.x), sin(turn.x), -sin(turn.x), cos(turn.x)) * p.xz;
   p.yz = mat2(cos(turn.y), sin(turn.y), -sin(turn.y), cos(turn.y)) * p.yz;
-  float zoom = 3.4 / (3.4 - p.z);
+  float zoom = 3.8 / (3.8 - p.z);
   heat = k < 0.5 ? from.w : to.w;
-  near = mix(0.14, 1.0, smoothstep(-1.1, 1.1, p.z));
-  gl_Position = vec4(p.xy * scale * zoom + shift, 0.0, 1.0);
-  // Fade towards the text, which sits left of the form on wide screens and below it on narrow ones.
-  vec2 clear = smoothstep(shift - 0.78, shift - 0.38, gl_Position.xy);
-  near *= shift.x > 0.0 ? clear.x : clear.y;
-  gl_PointSize = size * (0.7 + seed * seed * 1.5) * zoom * (heat > 1.5 ? 1.7 : 1.0);
+  near = mix(0.16, 1.0, smoothstep(-1.1, 1.1, p.z));
+  gl_Position = vec4(p.xy * scale * zoom, 0.0, 1.0);
+  gl_PointSize = size * (0.7 + seed * seed * 1.4) * zoom * (heat > 1.5 ? 1.6 : 1.0);
 }`;
 
 const fragment = `#version 300 es
 precision mediump float;
 in float heat, near;
-uniform vec3 cold, warm, hot, person;
-uniform float strength;
 out vec4 color;
 void main() {
-  float alpha = smoothstep(0.5, 0.15, length(gl_PointCoord - 0.5)) * near * strength;
-  vec3 c = heat > 1.5 ? person : heat < 0.5 ? mix(cold, warm, heat * 2.0) : mix(warm, hot, heat * 2.0 - 1.0);
-  color = vec4(c * alpha, alpha);
+  float alpha = smoothstep(0.5, 0.15, length(gl_PointCoord - 0.5)) * near * 0.62;
+  float grey = heat > 1.5 ? 1.0 : mix(0.34, 0.93, heat);
+  color = vec4(vec3(grey, grey * 1.006, grey * 1.018) * alpha, alpha);
 }`;
 
-/** Draws one cloud of particles behind the page and gives it the form that the visible section asks for. */
-export function startScene(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
-  // Without hardware graphics the page simply has no 3D. Everything else works the same.
+/** Brings a viewer to life. Without hardware graphics the still picture underneath simply stays. */
+export function startScene(viewer: HTMLElement) {
+  const canvas = viewer.querySelector('canvas')!;
+  const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   if (!gl) return;
 
   const root = document.documentElement;
-  const wide = matchMedia('(width >= 68rem)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const still = () => root.dataset.motion === 'off' || (calm.matches && root.dataset.motion !== 'on');
-  const count = wide.matches ? 24000 : 11000;
+  const still = () => (root.dataset.motion ? root.dataset.motion === 'off' : calm.matches);
+  const count = matchMedia('(width < 48rem)').matches ? 11000 : 18000;
 
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
@@ -60,12 +54,9 @@ export function startScene(canvas: HTMLCanvasElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE);
 
-  const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const at = {
-    morph: uniform('morph'), time: uniform('time'), size: uniform('size'), strength: uniform('strength'),
-    turn: uniform('turn'), shift: uniform('shift'), scale: uniform('scale'),
-  };
+  const at = Object.fromEntries(['morph', 'time', 'size', 'turn', 'scale'].map((name) => [name, gl.getUniformLocation(program, name)]));
   const attribute = (name: string, width: number, buffer: WebGLBuffer) => {
     const slot = gl.getAttribLocation(program, name);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -89,32 +80,14 @@ export function startScene(canvas: HTMLCanvasElement) {
   };
   attribute('seed', 1, upload(Float32Array.from({ length: count }, Math.random)));
 
-  const paint = () => {
-    const css = getComputedStyle(root);
-    // The build shortens colours (#ffffff becomes #fff), so a 2D context turns any form back into #rrggbb.
-    const ink = document.createElement('canvas').getContext('2d')!;
-    const rgb = (name: string) => {
-      ink.fillStyle = css.getPropertyValue(name).trim();
-      const hex = parseInt((ink.fillStyle as string).slice(1), 16);
-      return [(hex >> 16) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255] as const;
-    };
-    const light = root.dataset.theme === 'light';
-    gl.clearColor(...rgb('--ground'), 1);
-    // Light adds up on the dark theme. On the light theme the particles are ink, like a photographic negative.
-    gl.blendFunc(gl.ONE, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
-    gl.uniform1f(at.strength, light ? 0.8 : 0.62);
-    for (const name of ['cold', 'warm', 'hot'] as const) gl.uniform3f(uniform(name), ...rgb(`--${name}`));
-    gl.uniform3f(uniform('person'), ...rgb('--sign'));
-  };
-
-  let shape: ShapeName = 'empty';
+  let shape = viewer.dataset.viewer as ShapeName;
   let morph = 1;
-  let yaw = 0;
-  let pitch = 0;
+  let yaw = views[shape]?.still ?? 0.5;
+  let pitch = views[shape]?.pitch ?? 0.2;
   let clock = 0;
   let last = 0;
   let frame = 0;
-  const pointer = { x: 0, y: 0 };
+  let onScreen = false;
   const drag = { x: 0, y: 0, held: false };
 
   const draw = (now: number) => {
@@ -122,15 +95,13 @@ export function startScene(canvas: HTMLCanvasElement) {
     const step = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
     const moving = !still();
-    const { pitch: lean = 0.2, still: facing } = views[shape] ?? {};
     const ease = moving ? Math.min(1, step * 3) : 1;
-    if (moving) {
-      clock += step;
-      morph = Math.min(1, morph + step / 1.5);
-    } else morph = 1;
-    if (facing === undefined) yaw += moving ? step * 0.14 : 0;
+    const { pitch: lean = 0.2, still: facing } = views[shape] ?? {};
+    if (moving) clock += step;
+    morph = moving ? Math.min(1, morph + step / 1.5) : 1;
+    if (facing === undefined) yaw += moving ? step * 0.16 : 0;
     else {
-      const target = facing + (moving ? Math.sin(clock * 0.4) * 0.16 : 0);
+      const target = facing + (moving ? Math.sin(clock * 0.45) * 0.2 : 0);
       yaw += (((target - yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI) * ease;
     }
     pitch += (lean - pitch) * ease;
@@ -138,91 +109,62 @@ export function startScene(canvas: HTMLCanvasElement) {
       drag.x *= 1 - ease * 0.35;
       drag.y *= 1 - ease * 0.35;
     }
-
     const { width, height } = canvas;
-    const ratio = width / height;
-    // Beside the text on wide screens, above it on narrow ones.
-    const radius = wide.matches ? 0.74 : 0.62 * ratio + 0.12;
+    const reach = (0.68 * Math.min(width, height * 1.1)) / height;
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(at.morph, morph);
     gl.uniform1f(at.time, clock);
-    gl.uniform1f(at.size, Math.max(1.6, Math.min(width, height) * (wide.matches ? 0.0034 : 0.0052)));
-    gl.uniform2f(at.turn, yaw + drag.x + pointer.x * 0.12, pitch + drag.y + pointer.y * 0.08);
-    gl.uniform2f(at.scale, radius / ratio, radius);
-    gl.uniform2f(at.shift, wide.matches ? 0.46 : 0, wide.matches ? 0 : 0.46);
+    gl.uniform1f(at.size, Math.max(1.7, height * 0.0062));
+    gl.uniform2f(at.turn, yaw + drag.x, pitch + drag.y);
+    gl.uniform2f(at.scale, (reach * height) / width, reach);
     gl.drawArrays(gl.POINTS, 0, count);
-    if (seen.size && (moving || drag.held)) queue();
+    if (onScreen && (moving || drag.held)) queue();
   };
   const queue = () => { frame ||= requestAnimationFrame(draw); };
 
-  const show = (name: ShapeName) => {
-    if (name === shape || !(name in shapes)) return;
-    attribute('from', 4, form(shape));
-    attribute('to', 4, form(name));
-    shape = name;
-    morph = 0;
-    try { sessionStorage.setItem('shape', name); } catch {}
-    queue();
-  };
-
-  // Sections with the class "window" let the scene through. Nothing is drawn while none is on screen.
-  const seen = new Set<Element>();
-  const visible = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => seen[isIntersecting ? 'add' : 'delete'](target));
-    queue();
-  });
-  document.querySelectorAll('.window').forEach((section) => visible.observe(section));
-
-  // The element across the middle of the screen chooses the form. Pointing at one chooses it straight away.
-  const middle = new IntersectionObserver(
-    (entries) => {
-      const hit = entries.filter((entry) => entry.isIntersecting).pop();
-      if (!hit) return;
-      const target = hit.target as HTMLElement;
-      show(target.dataset.shape as ShapeName);
-      document.querySelector('.window[data-active]')?.removeAttribute('data-active');
-      target.closest('.window')?.setAttribute('data-active', '');
-    },
-    { rootMargin: '-50% 0px -50% 0px' },
-  );
-  for (const target of document.querySelectorAll<HTMLElement>('[data-shape]')) {
-    middle.observe(target);
-    if (!target.classList.contains('window')) {
-      for (const event of ['pointerenter', 'focusin']) target.addEventListener(event, () => show(target.dataset.shape as ShapeName));
-    }
+  const caption = viewer.querySelector('[data-caption]');
+  const buttons = [...viewer.querySelectorAll<HTMLButtonElement>('button[data-shape]')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const name = button.dataset.shape as ShapeName;
+      if (name === shape) return;
+      attribute('from', 4, form(shape));
+      attribute('to', 4, form(name));
+      shape = name;
+      morph = 0;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      if (caption) caption.textContent = button.dataset.text ?? '';
+      queue();
+    });
   }
 
-  addEventListener('pointermove', ({ clientX, clientY, movementX, movementY, pointerType }) => {
-    if (drag.held) {
-      drag.x += movementX * 0.006;
-      drag.y = Math.max(-0.9, Math.min(0.9, drag.y + movementY * 0.004));
-      queue();
-    } else if (pointerType === 'mouse') {
-      pointer.x = (clientX / innerWidth) * 2 - 1;
-      pointer.y = (clientY / innerHeight) * 2 - 1;
-    }
+  canvas.addEventListener('pointerdown', (event) => {
+    drag.held = true;
+    canvas.setPointerCapture(event.pointerId);
+    queue();
   });
-  document.querySelectorAll('.grab').forEach((area) => area.addEventListener('pointerdown', () => { drag.held = true; }));
-  for (const event of ['pointerup', 'pointercancel']) addEventListener(event, () => { drag.held = false; });
+  canvas.addEventListener('pointermove', ({ movementX, movementY }) => {
+    if (!drag.held) return;
+    drag.x += movementX * 0.007;
+    drag.y = Math.max(-0.9, Math.min(0.9, drag.y + movementY * 0.005));
+  });
+  for (const event of ['pointerup', 'pointercancel']) canvas.addEventListener(event, () => { drag.held = false; });
 
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    queue();
+  }).observe(canvas);
   new ResizeObserver(() => {
-    const density = Math.min(devicePixelRatio, wide.matches ? 1.75 : 2);
+    const density = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(canvas.clientWidth * density);
     canvas.height = Math.round(canvas.clientHeight * density);
     queue();
   }).observe(canvas);
-  new MutationObserver(() => { paint(); queue(); }).observe(root, { attributeFilter: ['data-theme', 'data-motion'] });
+  new MutationObserver(queue).observe(root, { attributeFilter: ['data-motion'] });
   calm.addEventListener('change', queue);
 
-  // Arriving from another page, the cloud starts in the form it had there.
-  try {
-    const before = sessionStorage.getItem('shape') as ShapeName | null;
-    shape = before && before in shapes ? before : 'empty';
-  } catch {}
   attribute('from', 4, form(shape));
   attribute('to', 4, form(shape));
-  paint();
-  canvas.dataset.ready = '';
-  queue();
+  viewer.dataset.live = '';
 }

@@ -23,5 +23,6 @@ export default defineConfig({
       directives: ["default-src 'self'", "img-src 'self' data:", "object-src 'none'", "base-uri 'self'"],
     },
   },
-  vite: { plugins: [tailwindcss()] },
+  // Small files stay files. Embedding them as data: addresses would break the content security policy.
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

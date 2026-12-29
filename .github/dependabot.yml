@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule: { interval: monthly }
     groups: { everything: { patterns: ["*"] } }
+    ignore:
+      # Astro's type checker doesn't support TypeScript 7 yet. Remove this once @astrojs/check does.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

@@ -47,54 +47,47 @@ export default function EnquiryForm({ email, linkedin }: Props) {
   };
 
   return (
-    <div className="grid gap-x-16 gap-y-10 wide:grid-cols-[1.5fr_1fr]">
-      <form ref={form} className="grid gap-x-8 gap-y-6 sm:grid-cols-2" onSubmit={(event) => { event.preventDefault(); if (email) open(); else copy(); }}>
-        {fields.map((field) => {
-          const hint = 'hint' in field ? `${field.name}-hint` : undefined;
-          const required = 'required' in field;
-          const shared = { id: field.name, name: field.name, required, 'aria-describedby': hint, className: 'field mt-1.5' };
-          return (
-            <div key={field.name} className={'long' in field ? 'sm:col-span-2' : ''}>
-              <label htmlFor={field.name} className="font-semibold">
-                {field.label}
-                {!required && !('options' in field) && <span className="font-normal text-soft"> (optional)</span>}
-              </label>
-              {'options' in field ? (
-                <select {...shared} value={engagement} onChange={(event) => setEngagement(event.target.value)}>
-                  {field.options.map((option) => <option key={option}>{option}</option>)}
-                </select>
-              ) : 'long' in field ? (
-                <textarea {...shared} rows={6} />
-              ) : (
-                <input {...shared} type={'type' in field ? field.type : 'text'} autoComplete={'autoComplete' in field ? field.autoComplete : undefined} />
-              )}
-              {'hint' in field && <p id={hint} className="mt-1 text-base text-soft">{field.hint}</p>}
-            </div>
-          );
-        })}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
-          {email && <button type="submit" className="button">Open in my email app</button>}
-          <button type={email ? 'button' : 'submit'} onClick={email ? copy : undefined} className={email ? 'link min-h-12 cursor-pointer' : 'button'}>Copy the enquiry</button>
-        </div>
-      </form>
+    <form ref={form} className="panel grid content-start gap-x-6 gap-y-5 p-5 sm:grid-cols-2 sm:p-8" onSubmit={(event) => { event.preventDefault(); if (email) open(); else copy(); }}>
+      {fields.map((field) => {
+        const hint = 'hint' in field ? `${field.name}-hint` : undefined;
+        const required = 'required' in field;
+        const shared = { id: field.name, name: field.name, required, 'aria-describedby': hint, className: 'field mt-1.5' };
+        return (
+          <div key={field.name} className={'long' in field ? 'sm:col-span-2' : ''}>
+            <label htmlFor={field.name} className="text-[0.9375rem] font-medium">
+              {field.label}
+              {!required && !('options' in field) && <span className="font-normal text-faint"> (optional)</span>}
+            </label>
+            {'options' in field ? (
+              <select {...shared} value={engagement} onChange={(event) => setEngagement(event.target.value)}>
+                {field.options.map((option) => <option key={option}>{option}</option>)}
+              </select>
+            ) : 'long' in field ? (
+              <textarea {...shared} rows={5} />
+            ) : (
+              <input {...shared} type={'type' in field ? field.type : 'text'} autoComplete={'autoComplete' in field ? field.autoComplete : undefined} />
+            )}
+            {'hint' in field && <p id={hint} className="mt-1.5 text-sm text-faint">{field.hint}</p>}
+          </div>
+        );
+      })}
 
-      <div>
-        <h2 className="text-3xl">How this works</h2>
-        <p className="mt-3 max-w-[44ch]">
-          The form writes your message, and you send it yourself{email ? ' from your own email account' : ''}. Nothing you type here is stored or sent by this site.
-        </p>
-        <p className="mt-3 max-w-[44ch]">
-          Prefer to skip the form? {email && <><a className="link" href={`mailto:${email}`}>{email}</a> or </>}
-          <a className="link" href={linkedin} rel="noopener me" target="_blank">message me on LinkedIn</a>.
-        </p>
-        <p role="status" className="mt-8 max-w-[44ch] font-semibold">{status}</p>
+      <div className="sm:col-span-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="submit" className="btn btn-main">{email ? 'Open in my email app' : 'Copy the message'}</button>
+          {email && <button type="button" onClick={copy} className="btn btn-quiet">Copy it instead</button>}
+        </div>
+        <p className="mt-3 text-sm text-faint">This site can't send or store anything you type.</p>
+        {/* The answer appears right under the button that was pressed. */}
+        <p role="status" className="mt-4 max-w-[60ch] font-medium empty:hidden">{status}</p>
         {text && (
           <>
-            <label htmlFor="message" className="mt-5 block font-semibold">Your message</label>
-            <textarea id="message" readOnly rows={12} value={text} onFocus={(event) => event.target.select()} className="field mt-1.5" />
+            {!email && <a className="btn btn-quiet mt-4" href={linkedin} rel="noopener me" target="_blank">Open my LinkedIn</a>}
+            <label htmlFor="message" className="mt-6 block text-[0.9375rem] font-medium">Your message</label>
+            <textarea id="message" readOnly rows={11} value={text} onFocus={(event) => event.target.select()} className="field mt-1.5" />
           </>
         )}
       </div>
-    </div>
+    </form>
   );
 }

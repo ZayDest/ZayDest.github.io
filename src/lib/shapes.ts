@@ -1,6 +1,6 @@
 /*
   The 3D forms on the site. Each function places one particle at [x, y, z, heat], in a space about two units wide.
-  Heat runs from 0 to 1 through the colour ramp. A heat of 2 is the "a person decides here" white.
+  Heat runs from 0 (dim) to 1 (bright). A heat of 2 is the "a person decides here" white.
 */
 type Point = [number, number, number, number];
 type Shape = (i: number, n: number) => Point;
