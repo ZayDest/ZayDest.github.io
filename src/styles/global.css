@@ -71,6 +71,7 @@
   color: var(--ink);
 }
 @utility link {
+  padding-block: 0.6rem;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
@@ -106,20 +107,24 @@
   /* The 3D scene sits behind the page. A "window" is a section that lets it show through. */
   #scene { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100lvh; opacity: 0; transition: opacity 0.8s; }
   #scene[data-ready] { opacity: 1; }
-  .window { position: relative; padding-top: 44svh; }
-  main > .window:first-child { padding-top: calc(42svh - 3.5rem); }
-  .window.short { padding-top: 38svh; }
-  .window.short > .copy { padding-block: 2.5rem 1.5rem; }
-  .window > .copy { position: relative; padding-block: 3.5rem 3rem; background: linear-gradient(transparent, var(--ground) 3rem); }
-  .grab { position: absolute; inset: 0 0 auto; height: 44svh; cursor: grab; touch-action: pan-y; }
+  .window { --region: max(36svh, 12rem); position: relative; padding-top: var(--region); }
+  .window.short { --region: max(30svh, 11rem); }
+  .window.head { --region: max(24svh, 9rem); }
+  .window.flat { --region: 0px; }
+  main > .window:first-child:not(.head) { --region: max(calc(42svh - 3.5rem), 11rem); }
+  .window > .copy { position: relative; padding-block: 2.5rem 3rem; background: linear-gradient(transparent, var(--ground) 2.5rem); }
+  .window.short > .copy { padding-block: 2rem 1.5rem; }
+  .grab { position: absolute; inset: 0 0 auto; height: var(--region); cursor: grab; touch-action: pan-y; }
   .grab:active { cursor: grabbing; }
   .caption { display: none; }
   @media (width >= 68rem) {
-    .window, main > .window:first-child { display: grid; align-items: center; min-height: 86svh; padding-top: 0; }
-    .window > .copy { padding-block: 4rem; background: none; pointer-events: none; }
+    .window { display: grid; align-items: center; min-height: 86svh; padding-top: 0; }
+    .window.head { min-height: 58svh; }
+    .window.flat { min-height: 0; }
+    .window > .copy, .window.short > .copy { padding-block: 3.5rem; background: none; pointer-events: none; }
     .window > .copy > * { pointer-events: auto; }
     .grab { inset: 0 0 0 44%; height: auto; }
-    .window.short { min-height: 60svh; padding-top: 0; }
+    .window.short { min-height: 60svh; }
     .caption { display: block; position: absolute; right: max(4vw, calc((100% - 88rem) / 2)); bottom: 1.25rem; padding: 0.15rem 0.6rem; background: var(--ground); color: var(--soft); font-size: 1rem; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
     .window[data-active] > .caption { opacity: 1; }
   }
