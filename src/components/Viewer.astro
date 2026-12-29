@@ -15,7 +15,11 @@ const [first] = views;
 
 <figure class="panel overflow-hidden" data-viewer={first.shape}>
   <div class:list={['screen relative', compact ? 'aspect-[2/1] sm:aspect-[4/3]' : 'aspect-[4/3]']}>
-    <Image src={forms[first.shape]} alt="" quality={55} loading="eager" fetchpriority="high" widths={[480, 800, 1200]} sizes="(width < 64rem) 92vw, 36rem" class="still absolute inset-0 size-full object-contain" />
+    {
+      views.map(({ shape }, i) => (
+        <Image src={forms[shape]} alt="" quality={55} hidden={i > 0} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} widths={[480, 800, 1200]} sizes="(width < 64rem) 92vw, 36rem" class="still absolute inset-0 size-full object-contain" />
+      ))
+    }
     <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
     <button type="button" data-pause title="Pause motion" aria-label="Pause motion" aria-pressed="false" class="group absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-lg border border-[#3c424a] bg-[#0e1013]/70 text-[#f3f4f5] hover:bg-[#1a1d21]">
       <Pause size={17} aria-hidden="true" class="group-aria-pressed:hidden" />
