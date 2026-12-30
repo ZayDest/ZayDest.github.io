@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, ArrowUpRight, BrainCircuit, Database, Target } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import CaseCard from '../components/CaseCard.astro';
 import Head from '../components/Head.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
+import Story from '../components/Story.astro';
 import Trace from '../components/Trace.tsx';
-import Viewer from '../components/Viewer.astro';
 import { platform } from '../data/platform.ts';
 import { profile } from '../data/profile.ts';
 import { services } from '../data/services.ts';
@@ -31,26 +31,6 @@ const figures = [
   ['3', 'published experiments, with code and limitations', '/lab/'],
   ['2021', 'the year I started working in data science', '/journey/'],
 ];
-const work = [
-  {
-    icon: BrainCircuit,
-    title: 'Engineering intelligence',
-    text: "Models, assistants and agents with one clear job each. They're tested on real cases, and they hand over to a person when a case falls outside their limits.",
-    link: ['AI and machine learning', '/expertise/#artificial-intelligence'],
-  },
-  {
-    icon: Database,
-    title: 'Architecting data',
-    text: 'Bad tables make confident liars. I design lakehouses on Microsoft Fabric that keep history, check quality on the way in, and give every report the same definitions.',
-    link: ['Data engineering', '/expertise/#data-engineering'],
-  },
-  {
-    icon: Target,
-    title: 'Delivering business value',
-    text: 'Nobody ever banked a dashboard. I start with the decision you want to improve and the number that will prove it, and the technology follows from there.',
-    link: ['Decision intelligence', '/expertise/#decision-intelligence'],
-  },
-];
 ---
 
 <Base
@@ -58,42 +38,32 @@ const work = [
   description="Abdul Zaid is a Lead Data Scientist working on enterprise AI, agentic automation and Microsoft Fabric data platforms, with research in quantum machine learning."
   schema={person}
 >
-  <section class="glow">
-    <div class="wrap grid items-center gap-x-14 gap-y-11 pt-12 pb-12 wide:grid-cols-[1.08fr_1fr] wide:pt-20 wide:pb-16">
-      <div>
-        <h1>{profile.name}</h1>
-        <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{[profile.title, ...profile.focus].join('\u00a0| ')}</p>
-        <p class="mt-7 max-w-[24em] text-[1.4rem] leading-[1.32] font-semibold tracking-tight sm:text-[1.7rem]">{profile.headline}</p>
-        <p class="lead mt-4">{profile.intro}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="btn btn-main" href="/contact/">Discuss an AI project<ArrowRight size={18} aria-hidden="true" /></a>
-          <a class="btn btn-quiet" href="/case-studies/">Explore my work</a>
-        </div>
-        <p class="mt-5 flex flex-wrap gap-x-6 text-[0.9375rem] text-muted">
-          <a class="inline-flex min-h-11 items-center gap-1 hover:text-text" href={profile.linkedin} rel="noopener me" target="_blank">Connect on LinkedIn<ArrowUpRight size={15} aria-hidden="true" /></a>
-          <a class="inline-flex min-h-11 items-center gap-1 hover:text-text" href={profile.github} rel="noopener me" target="_blank">View GitHub<ArrowUpRight size={15} aria-hidden="true" /></a>
-        </p>
-      </div>
-      <Viewer
-        views={[
-          { shape: 'layers', label: 'Data', text: 'Raw, cleaned and ready-to-use tables, with one record set aside for a person to check. Drag to turn.' },
-          { shape: 'network', label: 'Models', text: 'A model with one output left for a person to confirm. Drag to turn.' },
-          { shape: 'decision', label: 'Decisions', text: 'Many inputs drawn in to one decision. Drag to turn.' },
-        ]}
-      />
+  <Story>
+    <h1>{profile.name}</h1>
+    <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{[profile.title, ...profile.focus].join('\u00a0| ')}</p>
+    <p class="mt-7 max-w-[24em] text-[1.4rem] leading-[1.32] font-semibold tracking-tight sm:text-[1.7rem]">{profile.headline}</p>
+    <p class="lead mt-4">{profile.intro}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-main" href="/contact/">Discuss an AI project<ArrowRight size={18} aria-hidden="true" /></a>
+      <a class="btn btn-quiet" href="/case-studies/">Explore my work</a>
     </div>
-    <div class="wrap pb-4">
-      <ul class="panel grid grid-cols-2 overflow-hidden wide:grid-cols-4">
-        {figures.map(([figure, text, href], i) => (
-          <li class:list={['border-line', i % 2 && 'border-l', i > 1 && 'border-t wide:border-t-0', i === 2 && 'wide:border-l']}>
-            <a href={href} class="block h-full p-5 transition-colors hover:bg-raised sm:p-6">
-              <span class="block text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{figure}</span>
-              <span class="mt-1 block text-sm leading-normal text-muted">{text}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <p class="mt-5 flex flex-wrap gap-x-6 text-[0.9375rem] text-muted">
+      <a class="inline-flex min-h-11 items-center gap-1 hover:text-text" href={profile.linkedin} rel="noopener me" target="_blank">Connect on LinkedIn<ArrowUpRight size={15} aria-hidden="true" /></a>
+      <a class="inline-flex min-h-11 items-center gap-1 hover:text-text" href={profile.github} rel="noopener me" target="_blank">View GitHub<ArrowUpRight size={15} aria-hidden="true" /></a>
+    </p>
+  </Story>
+
+  <section class="border-t border-line bg-surface" aria-label="In numbers">
+    <ul class="wrap grid grid-cols-2 px-0! wide:grid-cols-4">
+      {figures.map(([figure, text, href], i) => (
+        <li class:list={['border-line', i % 2 && 'border-l', i > 1 && 'border-t wide:border-t-0', i === 2 && 'wide:border-l']}>
+          <a href={href} class="block h-full px-[clamp(1.25rem,4vw,2rem)] py-6 transition-colors hover:bg-raised sm:py-8">
+            <span class="block text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{figure}</span>
+            <span class="mt-1 block text-sm leading-normal text-muted">{text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="wrap section" aria-labelledby="work">
@@ -103,23 +73,7 @@ const work = [
     </ul>
   </section>
 
-  <section class="border-y border-line bg-surface">
-    <div class="wrap section" aria-labelledby="what">
-      <Head id="what" title="What I do" />
-      <ul class="grid gap-x-10 gap-y-10 md:grid-cols-3">
-        {work.map(({ icon: Icon, title, text, link }) => (
-          <li class="settle flex flex-col items-start">
-            <span class="icon-box"><Icon size={20} stroke-width={1.75} aria-hidden="true" /></span>
-            <h3 class="mt-5">{title}</h3>
-            <p class="mt-2 text-muted">{text}</p>
-            <a class="more mt-2" href={link[1]}>{link[0]}<ArrowRight size={16} aria-hidden="true" /></a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="trace">
+  <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="trace">
     <Head id="trace" title="Follow a question to a decision" text="Three business questions, one shared platform. The white step is where a person has the final say." />
     <Trace client:visible legend="Pick a question" {...platform} />
   </section>
