@@ -1,8 +1,8 @@
-import { shapes, views, type ShapeName } from './shapes.ts';
+import { project, reach, shapes, views, type ShapeName } from './shapes.ts';
 
 const vertex = `#version 300 es
-in vec4 from;
-in vec4 to;
+in vec4 from, to;
+in vec3 fromFlow, toFlow;
 in float seed;
 uniform float morph, time, size;
 uniform vec2 turn, scale;
@@ -10,14 +10,17 @@ out float heat, near;
 void main() {
   // Each particle leaves at its own moment, so a change of form reads as a flow.
   float k = smoothstep(0.0, 1.0, clamp(morph * 1.8 - seed * 0.8, 0.0, 1.0));
-  vec3 p = mix(from.xyz, to.xyz, k);
+  // Some particles keep travelling along a short stretch, fading in at one end and out at the other.
+  float way = fract(time * 0.3 + seed * 9.0);
+  vec3 flow = mix(fromFlow, toFlow, k);
+  vec3 p = mix(from.xyz, to.xyz, k) + flow * (way - 0.5);
   p += sin(k * 3.1416) * 0.2 * sin(p.yzx * 4.0 + seed * 40.0);
   p += 0.006 * sin(time * 0.8 + seed * 60.0 + p.zxy * 3.0);
   p.xz = mat2(cos(turn.x), sin(turn.x), -sin(turn.x), cos(turn.x)) * p.xz;
   p.yz = mat2(cos(turn.y), sin(turn.y), -sin(turn.y), cos(turn.y)) * p.yz;
   float zoom = 3.8 / (3.8 - p.z);
   heat = k < 0.5 ? from.w : to.w;
-  near = mix(0.16, 1.0, smoothstep(-1.1, 1.1, p.z));
+  near = mix(0.16, 1.0, smoothstep(-1.1, 1.1, p.z)) * mix(1.0, 1.55 * sin(way * 3.1416), smoothstep(0.0, 0.02, dot(flow, flow)));
   gl_Position = vec4(p.xy * scale * zoom, 0.0, 1.0);
   gl_PointSize = size * (0.7 + seed * seed * 1.4) * zoom * (heat > 1.5 ? 1.6 : 1.0);
 }`;
@@ -32,18 +35,19 @@ void main() {
   color = vec4(vec3(grey, grey * 1.006, grey * 1.018) * alpha, alpha);
 }`;
 
-/** Lets the buttons choose a view, with or without the 3D. */
-export function connectViews(viewer: HTMLElement) {
-  const caption = viewer.querySelector('[data-caption]');
-  const buttons = viewer.querySelectorAll<HTMLButtonElement>('button[data-shape]');
-  const stills = viewer.querySelectorAll<HTMLElement>('.still');
-  buttons.forEach((button, chosen) => button.addEventListener('click', () => {
-    viewer.dataset.viewer = button.dataset.shape;
-    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-    if (caption) caption.textContent = button.dataset.text ?? '';
-    // The 3D covers the still pictures, so once it runs there is no point in downloading them.
-    if (viewer.dataset.live === undefined) stills.forEach((still, i) => { still.hidden = i !== chosen; });
-  }));
+/** Puts the labels of the view on show where their particles are. */
+export function pinTags(viewer: HTMLElement, yaw: number, pitch: number, unit: number) {
+  const { clientWidth: width, clientHeight: height } = viewer.querySelector('canvas')!;
+  const inside = (at: number, size: number, own: number) => Math.max(own / 2 + 8, Math.min(size - own / 2 - 8, at));
+  const tags = [...viewer.querySelectorAll<HTMLElement>('[data-tags][data-on] > *')];
+  // Every label is measured before any of them moves, so the browser lays the page out once per frame.
+  const sizes = tags.map((tag) => [tag.offsetWidth, tag.offsetHeight]);
+  tags.forEach((tag, i) => {
+    const [x, y] = project(tag.dataset.at!.split(',').map(Number), yaw, pitch);
+    const left = inside(width / 2 + x * unit, width, sizes[i][0]);
+    const top = inside(height / 2 - y * unit, height, sizes[i][1]);
+    tag.style.transform = `translate(-50%, -50%) translate(${left}px, ${top}px)`;
+  });
 }
 
 /** Brings a viewer to life. Without hardware graphics the still picture underneath simply stays. */
@@ -72,11 +76,11 @@ export async function startScene(viewer: HTMLElement) {
   gl.blendFunc(gl.ONE, gl.ONE);
 
   const at = Object.fromEntries(['morph', 'time', 'size', 'turn', 'scale'].map((name) => [name, gl.getUniformLocation(program, name)]));
-  const attribute = (name: string, width: number, buffer: WebGLBuffer) => {
+  const attribute = (name: string, width: number, buffer: WebGLBuffer, stride = 0, offset = 0) => {
     const slot = gl.getAttribLocation(program, name);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.enableVertexAttribArray(slot);
-    gl.vertexAttribPointer(slot, width, gl.FLOAT, false, 0, 0);
+    gl.vertexAttribPointer(slot, width, gl.FLOAT, false, stride, offset);
   };
   const upload = (data: Float32Array) => {
     const buffer = gl.createBuffer();
@@ -87,11 +91,17 @@ export async function startScene(viewer: HTMLElement) {
   const made = new Map<ShapeName, WebGLBuffer>();
   const form = (name: ShapeName) => {
     if (!made.has(name)) {
-      const data = new Float32Array(count * 4);
-      for (let i = 0; i < count; i++) data.set(shapes[name](i, count), i * 4);
+      const points = Array.from({ length: count }, (_, i) => shapes[name](i, count));
+      const data = new Float32Array(count * 7);
+      // White particles come first in every form, so the same ones travel from picture to picture.
+      [...points.filter((p) => p[3] > 1.5), ...points.filter((p) => p[3] <= 1.5)].forEach((p, i) => data.set(p as number[], i * 7));
       made.set(name, upload(data));
     }
     return made.get(name)!;
+  };
+  const pose = (end: 'from' | 'to', name: ShapeName) => {
+    attribute(end, 4, form(name), 28);
+    attribute(`${end}Flow`, 3, form(name), 28, 16);
   };
   attribute('seed', 1, upload(Float32Array.from({ length: count }, Math.random)));
 
@@ -99,6 +109,7 @@ export async function startScene(viewer: HTMLElement) {
   let morph = 1;
   let yaw = views[shape]?.still ?? 0.5;
   let pitch = views[shape]?.pitch ?? 0.2;
+  let unit = reach(shape, canvas.clientWidth, canvas.clientHeight);
   let clock = 0;
   let last = 0;
   let frame = 0;
@@ -111,9 +122,17 @@ export async function startScene(viewer: HTMLElement) {
     last = now;
     const moving = !calm.matches;
     const ease = moving ? Math.min(1, step * 3) : 1;
-    const { pitch: lean = 0.2, still: facing } = views[shape] ?? {};
+    // A change of form runs to its end before the next one starts, only faster when one is waiting.
+    const wanted = viewer.dataset.viewer as ShapeName;
+    if (wanted !== shape && morph === 1) {
+      pose('from', shape);
+      pose('to', wanted);
+      shape = wanted;
+      morph = 0;
+    }
     if (moving) clock += step;
-    morph = moving ? Math.min(1, morph + step / 1.5) : 1;
+    morph = moving ? Math.min(1, morph + step / (wanted === shape ? 1.5 : 0.6)) : 1;
+    const { pitch: lean = 0.2, still: facing = viewer.dataset.front === undefined ? undefined : 0.5 } = views[shape] ?? {};
     if (facing === undefined) yaw += moving ? step * 0.16 : 0;
     else {
       const target = facing + (moving ? Math.sin(clock * 0.45) * 0.2 : 0);
@@ -125,28 +144,23 @@ export async function startScene(viewer: HTMLElement) {
       drag.y *= 1 - ease * 0.35;
     }
     const { width, height } = canvas;
-    const reach = (0.68 * Math.min(width, height * 1.1)) / height;
+    unit += (reach(shape, canvas.clientWidth, canvas.clientHeight) - unit) * ease;
+    const scale = (2 * unit) / canvas.clientHeight;
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(at.morph, morph);
     gl.uniform1f(at.time, clock);
     gl.uniform1f(at.size, Math.max(1.7, height * 0.0062));
     gl.uniform2f(at.turn, yaw + drag.x, pitch + drag.y);
-    gl.uniform2f(at.scale, (reach * height) / width, reach);
+    gl.uniform2f(at.scale, (scale * height) / width, scale);
     gl.drawArrays(gl.POINTS, 0, count);
+    pinTags(viewer, yaw + drag.x, pitch + drag.y, unit);
+    viewer.toggleAttribute('data-ready', wanted === shape && morph > 0.7);
     if (onScreen && (moving || drag.held)) queue();
   };
   const queue = () => { frame ||= requestAnimationFrame(draw); };
 
-  new MutationObserver(() => {
-    const name = viewer.dataset.viewer as ShapeName;
-    if (name === shape) return;
-    attribute('from', 4, form(shape));
-    attribute('to', 4, form(name));
-    shape = name;
-    morph = 0;
-    queue();
-  }).observe(viewer, { attributeFilter: ['data-viewer'] });
+  new MutationObserver(queue).observe(viewer, { attributeFilter: ['data-viewer'] });
 
   canvas.addEventListener('pointerdown', (event) => {
     drag.held = true;
@@ -172,7 +186,7 @@ export async function startScene(viewer: HTMLElement) {
   }).observe(canvas);
   calm.addEventListener('change', queue);
 
-  attribute('from', 4, form(shape));
-  attribute('to', 4, form(shape));
+  pose('from', shape);
+  pose('to', shape);
   viewer.dataset.live = '';
 }
