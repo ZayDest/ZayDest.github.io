@@ -122,24 +122,19 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
       import { connectViews, startScene } from '../lib/scene.ts';
 
       const root = document.documentElement;
-      const calm = matchMedia('(prefers-reduced-motion: reduce)');
       const themeButton = document.getElementById('theme')!;
-      const pauseButtons = document.querySelectorAll('[data-pause]');
-      const paused = () => (root.dataset.motion ? root.dataset.motion === 'off' : calm.matches);
       const show = () => {
         themeButton.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
-        for (const button of pauseButtons) button.setAttribute('aria-pressed', String(paused()));
         const ground = getComputedStyle(root).getPropertyValue('--bg').trim();
         document.querySelector('meta[name="theme-color"]')!.setAttribute('content', ground);
       };
-      const choose = (key: string, value: string) => {
-        root.dataset[key] = value;
+      themeButton.addEventListener('click', () => {
+        const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = theme;
         // Private browsing can block storage. The choice still applies to this page.
-        try { localStorage.setItem(key, value); } catch {}
+        try { localStorage.setItem('theme', theme); } catch {}
         show();
-      };
-      themeButton.addEventListener('click', () => choose('theme', root.dataset.theme === 'light' ? 'dark' : 'light'));
-      for (const button of pauseButtons) button.addEventListener('click', () => choose('motion', paused() ? 'on' : 'off'));
+      });
       show();
 
       // Text and pictures come first. Starting the 3D can hold up the browser, so it waits until the page has loaded and been drawn.
