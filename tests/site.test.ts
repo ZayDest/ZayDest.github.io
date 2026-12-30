@@ -15,6 +15,8 @@ test('the site was built', () => assert.ok(pages.length > 15, 'run "npm run buil
 test('every internal link and anchor leads somewhere', () => {
   const broken: string[] = [];
   for (const { path, html } of pages) {
+    const ids = all(html, /\sid="([^"]+)"/g);
+    broken.push(...ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `${path} uses the id "${id}" twice`));
     for (const href of all(html, /\shref="((?:\/|#)[^"]*)"/g)) {
       const { pathname, hash } = new URL(href, site + path);
       const file = `dist${pathname}${pathname.endsWith('/') ? 'index.html' : ''}`;

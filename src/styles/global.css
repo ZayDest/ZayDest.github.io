@@ -65,7 +65,7 @@
   body { color: var(--text); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   h1, h2, h3 { font-weight: 600; text-wrap: balance; }
   h1 { font-size: clamp(2.5rem, 1.95rem + 2.4vw, 3.9rem); line-height: 1.06; letter-spacing: -0.032em; }
-  h2 { font-size: clamp(1.7rem, 1.45rem + 1.1vw, 2.35rem); line-height: 1.16; letter-spacing: -0.024em; }
+  h2, .h2 { font-size: clamp(1.7rem, 1.45rem + 1.1vw, 2.35rem); line-height: 1.16; letter-spacing: -0.024em; }
   h3 { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -0.012em; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
@@ -173,6 +173,9 @@
   [data-viewer][data-live] canvas { opacity: 1; }
   [data-viewer] .still { transition: opacity 0.6s; }
   [data-viewer][data-live] .still { opacity: 0; }
+  /* The labels of a scene appear once its particles have arrived. */
+  [data-tags] { opacity: 0; transition: opacity 0.15s; }
+  [data-ready] [data-tags][data-on] { opacity: 1; transition-duration: 0.5s; }
 
   .field {
     width: 100%;
@@ -220,8 +223,6 @@
   input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--solid); }
   input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--solid); }
 }
-
-@view-transition { navigation: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::view-transition-group(*) { animation: none !important; transition: none !important; }

@@ -1,12 +1,14 @@
 /*
   The 3D forms on the site. Each function places one particle at [x, y, z, heat], in a space about two units wide.
+  Three more numbers make the particle keep travelling along that stretch, which shows the way things move.
   Heat runs from 0 (dim) to 1 (bright). A heat of 2 is the "a person decides here" white.
   Perspective brings the nearest edge lower, so wide forms seen from above are raised to stay inside the frame.
 */
-type Point = [number, number, number, number];
+type Spot = [x: number, y: number, z: number, heat: number];
+type Point = Spot | [...Spot, dx: number, dy: number, dz: number];
 type Shape = (i: number, n: number) => Point;
 
-const { PI, abs, cos, exp, floor, sign, sin, sqrt } = Math;
+const { PI, abs, cos, exp, floor, max, min, round, sign, sin, sqrt } = Math;
 const TAU = PI * 2;
 
 /** A seeded generator, so each form looks the same on every visit. */
@@ -19,13 +21,22 @@ const seeded = (seed: number) => () => {
 const rnd = seeded(7);
 const spread = (width: number) => (rnd() + rnd() + rnd() - 1.5) * width;
 const pick = (n: number) => floor(rnd() * n);
-const ball = (radius: number, heat: number, [x, y, z]: number[] = [0, 0, 0]): Point => {
+const ball = (radius: number, heat: number, [x, y, z]: number[] = [0, 0, 0]): Spot => {
   const up = rnd() * 2 - 1;
   const turn = rnd() * TAU;
   const flat = sqrt(1 - up * up);
   const r = radius * rnd() ** 1.6;
   return [x + r * flat * cos(turn), y + r * up, z + r * flat * sin(turn), heat];
 };
+/** A point on an edge of a unit box, so that a cloud of them reads as an object. */
+const edge = () => {
+  const box = [rnd(), rnd(), rnd()];
+  const free = pick(3);
+  return box.map((v, k) => (k === free ? v : round(v)));
+};
+/** A point on the lines of a flat grid, from -1 to 1 both ways. */
+const grid = (across: number, down: number) =>
+  rnd() < 0.5 ? [(pick(across) / (across - 1)) * 2 - 1, rnd() * 2 - 1] : [rnd() * 2 - 1, (pick(down) / (down - 1)) * 2 - 1];
 
 // Records joined to their three nearest neighbours. The layout borrows from the cosmic web: threads, and bright knots where they cross.
 const halos: number[][] = [];
@@ -82,10 +93,15 @@ const decision: Shape = () => {
   if (rnd() < 0.09) return ball(0.15, 2, [0, 0.15, 0]);
   const which = pick(9);
   const t = rnd() ** 0.8;
-  const turn = (which / 9) * TAU + (1 - t) * 2.6;
-  const r = 0.14 + 0.97 * t;
+  const at = (t: number) => {
+    const turn = (which / 9) * TAU + (1 - t) * 2.6;
+    const r = 0.14 + 0.97 * t;
+    return [r * cos(turn), sin(which * 2.1) * 0.54 * t + 0.15, r * sin(turn)];
+  };
   const loose = 0.02 + 0.07 * t;
-  return [r * cos(turn) + spread(loose), sin(which * 2.1) * 0.54 * t + 0.15 + spread(loose), r * sin(turn) + spread(loose), 1 - t * 0.95];
+  const [x, y, z] = at(t);
+  const [inX, inY, inZ] = at(t - 0.09);
+  return [x + spread(loose), y + spread(loose), z + spread(loose), 1 - t * 0.95, (inX - x) * 2, (inY - y) * 2, (inZ - z) * 2];
 };
 
 /** A d-orbital. Each particle is one place a measurement could find the electron, and heat shows the sign of the wave. */
@@ -101,7 +117,7 @@ const orbital: Shape = () => {
 // Eight forms for the case studies.
 const layers: Shape = () => {
   const level = pick(3);
-  if (rnd() < 0.1) return [(pick(2) - 0.5) * 0.7, rnd() * 1.1 - 0.3, (pick(2) - 0.5) * 0.7, 0.7];
+  if (rnd() < 0.1) return [(pick(2) - 0.5) * 0.7, rnd() * 1.1 - 0.3, (pick(2) - 0.5) * 0.7, 0.7, 0, 0.3, 0];
   if (rnd() < 0.04) return ball(0.1, 2, [1.15, 0.3, 0]);
   const half = 0.95 - level * 0.17;
   const line = (pick(9) / 4 - 1) * half;
@@ -160,11 +176,9 @@ const funnel: Shape = () => {
 const shelf: Shape = () => {
   if (rnd() < 0.22) return [(rnd() * 2 - 1) * 1.05, pick(4) * 0.5 - 0.88, sign(rnd() - 0.5) * 0.24, 0.1];
   const [column, row] = [pick(6), pick(4)];
-  // Points sit on the edges of a box, so each pack reads as an object.
-  const box = [rnd(), rnd(), rnd()];
-  const free = pick(3);
-  box.forEach((v, k) => { if (k !== free) box[k] = v < 0.5 ? 0 : 1; });
-  const heat = column === 4 && row === 2 ? 2 : 0.35 + ((column * 7 + row * 3) % 4) * 0.21;
+  const unsure = column === 4 && row === 2;
+  const box = unsure ? [rnd(), rnd(), rnd()] : edge();
+  const heat = unsure ? 2 : 0.35 + ((column * 7 + row * 3) % 4) * 0.21;
   return [column * 0.35 - 1 + box[0] * 0.24, row * 0.5 - 0.87 + box[1] * 0.34, box[2] * 0.34 - 0.17, heat];
 };
 const loop: Shape = () => {
@@ -214,17 +228,147 @@ const orbits = (count: number): Shape => () => {
 };
 const empty: Shape = () => ball(1.6, rnd() * 0.5);
 
+// The story on the Expertise page. Each form is a picture with labels, so it faces the reader.
+/** Three systems that don't line up, and dust in between. */
+const scraps = [[-0.86, 0.34, 0, 0.42, 0.5], [0.84, 0.42, -0.1, -0.35, -0.6], [0.1, -0.56, 0.1, 0.16, 0.25]];
+const dust: Shape = () => {
+  const kind = rnd();
+  if (kind < 0.035) return ball(0.085, 2, [0.02, 0.1, 0.4]);
+  const drift = [spread(0.25), spread(0.25), spread(0.25)] as const;
+  if (kind < 0.42) return [spread(1.15), spread(0.8), spread(0.8), 0.05 + 0.4 * rnd(), ...drift];
+  const [cx, cy, cz, lean, turn] = scraps[pick(3)];
+  const [u, v] = grid(6, 5);
+  // One row in six has come loose.
+  const loose = rnd() < 0.16 ? 0.5 : 0.02;
+  const [x, y] = [u * 0.36, v * 0.23];
+  const flat = x * cos(lean) - y * sin(lean);
+  return [cx + flat * cos(turn) + spread(loose), cy + x * sin(lean) + y * cos(lean) + spread(loose), cz + flat * sin(turn) + spread(loose), 0.75];
+};
+/** Twelve months against one target. One of them falls short. */
+const year = [0.74, 0.82, 0.77, 0.9, 0.95, 0.88, 1, 0.4, 0.92, 1.04, 1.1, 1.18];
+const months: Shape = () => {
+  if (rnd() < 0.12) return [rnd() * 2.7 - 1.35, 0.02, 0.17, 0.85];
+  const which = pick(12);
+  const [x, y, z] = rnd() < 0.6 ? edge() : [rnd(), rnd(), 1];
+  return [(which - 5.5) * 0.215 + (x - 0.5) * 0.14, y * year[which] - 0.6, (z - 0.5) * 0.26, which === 7 ? 2 : 0.12 + 0.6 * y];
+};
+/** Past cases on two sides of a line, and one case sitting on it. */
+const border = (y: number, z: number) => 0.16 * sin(y * 2.6) + 0.06 * z;
+const split: Shape = () => {
+  const kind = rnd();
+  if (kind < 0.04) return ball(0.09, 2, [border(0.26, 0), 0.26, 0]);
+  if (kind < 0.32) {
+    const [v, w] = grid(9, 7);
+    return [border(v * 0.82, w * 0.7), v * 0.82, w * 0.7, 0.3];
+  }
+  const right = rnd() < 0.5;
+  const [x, y, z] = ball(0.6, 0, right ? [0.8, 0, -0.42] : [-0.8, 0, 0.42]);
+  return [x, y, z, right ? 0.95 : 0.3];
+};
+/** A past that is known, and a future that widens the further out you look. */
+const known = (x: number) => 0.17 * sin(x * 6.2) + 0.08 * sin(x * 13 + 1);
+const cone: Shape = () => {
+  const kind = rnd();
+  const now = -0.15;
+  if (kind < 0.045) return ball(0.09, 2, [now, known(now), 0]);
+  if (kind < 0.34) {
+    const x = now - 1.2 * rnd();
+    return [x, known(x) + spread(0.03), spread(0.05), 0.95];
+  }
+  // Rings mark a week, a month and a quarter.
+  const ring = kind < 0.6;
+  const t = ring ? [0.34, 0.67, 1][pick(3)] : rnd() ** 0.8;
+  const out = ring ? 1 : rnd() ** 0.9;
+  const r = (0.02 + 0.55 * t) * out;
+  const turn = rnd() * TAU;
+  const at: Spot = [now + 1.45 * t, known(now) + 0.1 * t + r * cos(turn), r * sin(turn), ring ? 0.55 : 0.85 - 0.75 * out];
+  return ring ? at : [...at, 0.26, 0.1 * out * cos(turn), 0.1 * out * sin(turn)];
+};
+/** Pages on a curved wall. Three of them hold the answer, and one passage is quoted. */
+const pages = Array.from({ length: 15 }, (_, i) => {
+  const turn = ((i % 5) - 2) * 0.46;
+  return [sin(turn) * 1.3, 0.78 - floor(i / 5) * 0.5, 0.75 - cos(turn) * 1.15, turn];
+});
+const found = [1, 7, 9];
+const onPage = (which: number, across: number, line: number) => {
+  const [x, y, z, turn] = pages[which];
+  return [x + across * 0.15 * cos(turn), y + 0.15 - line * 0.05, z + across * 0.15 * sin(turn)];
+};
+const answer: Shape = () => {
+  const kind = rnd();
+  const across = rnd() * 2 - 1;
+  if (kind < 0.045) {
+    const [x, y, z] = onPage(7, across, 3);
+    return [x, y + spread(0.016), z, 2];
+  }
+  if (kind < 0.2) return [across * 0.42, -0.62 - pick(4) * 0.075, 0.7, 0.95];
+  if (kind < 0.4) {
+    const [x, y, z] = onPage(found[pick(3)], spread(0.6), 3);
+    const t = rnd();
+    const [ex, ey, ez] = [spread(0.3) - x, -0.55 - y, 0.7 - z];
+    return [x + ex * t, y + ey * t, z + ez * t, 0.5, ex * 0.3, ey * 0.3, ez * 0.3];
+  }
+  const which = pick(15);
+  const [x, y, z] = onPage(which, across, pick(7));
+  return [x, y, z, found.includes(which) ? 0.9 : 0.1];
+};
+/** An agent's round: read, look up, draft, then wait for a person. The small boxes are the tools it may use. */
+const relay: Shape = () => {
+  const kind = rnd();
+  if (kind < 0.06) return ball(0.13, 2, [0, 0, 0.95]);
+  if (kind < 0.24) {
+    const turn = [2, 3, 4][pick(3)] * (PI / 2);
+    return ball(0.11, 0.9, [cos(turn) * 0.95, 0, sin(turn) * 0.95]);
+  }
+  if (kind < 0.42) {
+    const which = pick(3) - 1;
+    const [x, y, z] = edge();
+    if (rnd() < 0.7) return [which * 0.42 + (x - 0.5) * 0.17, 0.5 + (y - 0.5) * 0.17, -0.95 + (z - 0.5) * 0.17, 0.45];
+    const t = rnd();
+    return [which * 0.42 * t, 0.42 * t, -0.95, 0.3];
+  }
+  const turn = rnd() * TAU;
+  return [cos(turn) * 0.95 + spread(0.03), spread(0.03), sin(turn) * 0.95 + spread(0.03), 0.6, -sin(turn) * 0.4, 0, cos(turn) * 0.4];
+};
+/** Live results inside the range they should keep to, until the day they aren't. */
+const results = (x: number) => 0.09 * sin(x * 7.5) + 0.05 * sin(x * 17) - 0.12 + 0.82 * max(0, x - 0.2) ** 1.3;
+const band: Shape = () => {
+  const kind = rnd();
+  if (kind < 0.045) return ball(0.09, 2, [0.93, results(0.93), 0.12]);
+  const x = rnd() * 2.6 - 1.35;
+  if (kind < 0.4) return [x, results(x) + spread(0.025), 0.12 + spread(0.03), 0.95, 0.24, 0, 0];
+  const [u, w] = grid(19, 5);
+  return [u * 1.35, sign(rnd() - 0.5) * 0.42, w * 0.42, 0.16];
+};
+
 export const shapes = {
   web, network, layers, decision, orbital, bars, sheets, gear, funnel, shelf, loop, shells, growth, empty,
+  dust, months, split, cone, answer, relay, band,
   orbits4: orbits(4),
   orbits8: orbits(8),
 };
 export type ShapeName = keyof typeof shapes;
 
-/** How each form is seen. Forms with a front hold still and sway. The others turn. */
-export const views: Partial<Record<ShapeName, { pitch?: number; still?: number }>> = {
+/** How each form is seen. Forms with a front hold still and sway. The others turn. The span is half the width and height it needs. */
+export const views: Partial<Record<ShapeName, { pitch?: number; still?: number; span?: [number, number] }>> = {
+  dust: { pitch: 0.12, still: 0.12, span: [1.45, 1.12] }, months: { pitch: 0.2, still: 0.36, span: [1.6, 0.98] },
+  split: { pitch: 0.2, still: 0.55, span: [1.6, 1.12] }, cone: { pitch: 0.14, still: 0.25, span: [1.6, 0.92] },
+  answer: { pitch: 0.08, still: 0.16, span: [1.4, 1.25] }, relay: { pitch: 0.55, still: 0.1, span: [1.35, 1.12] },
+  band: { pitch: 0.2, still: 0.3, span: [1.65, 1.02] },
   network: { pitch: 0.28, still: 0.6 }, layers: { pitch: 0.45 }, decision: { pitch: 0.75 }, orbital: { pitch: 0.3 },
   bars: { pitch: 0.5 }, sheets: { pitch: 0.3 }, gear: { pitch: 0.95 }, funnel: { pitch: 0.32 }, shelf: { pitch: 0.16, still: -0.5 },
   loop: { pitch: 0.7 }, shells: { pitch: 0.25, still: -1.35 }, growth: { pitch: 0.12, still: 0.55 },
   orbits4: { pitch: 0.5 }, orbits8: { pitch: 0.5 },
+};
+
+/** Pixels per unit, so that a form fits a picture of this size. */
+export const reach = (name: ShapeName, width: number, height: number) => {
+  const [across, up] = views[name]?.span ?? [1.47, 1.337];
+  return min(width / across, height / up) / 2;
+};
+/** Where a point lands, measured from the middle of the picture. The shader in scene.ts does the same sums. */
+export const project = ([x, y, z]: number[], yaw: number, pitch: number) => {
+  const depth = x * sin(yaw) + z * cos(yaw);
+  const zoom = 3.8 / (3.8 - (y * sin(pitch) + depth * cos(pitch)));
+  return [(x * cos(yaw) - z * sin(yaw)) * zoom, (y * cos(pitch) - depth * sin(pitch)) * zoom];
 };

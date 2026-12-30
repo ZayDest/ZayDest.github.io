@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown, ArrowRight } from '@lucide/astro';
+import { chapters, opening } from '../data/story.ts';
+import { forms } from '../lib/forms.ts';
+
+const scenes = [opening, ...chapters];
+---
+
+<section data-story class="glow">
+  <div class="wrap pb-10 wide:grid wide:grid-cols-[1fr_1.08fr] wide:pb-0 wide:gap-x-14 xl:gap-x-20">
+    {/* The page's own opening. It shares the first picture. */}
+    <div data-chapter="0" class="pt-12 pb-9 wide:col-start-1 wide:flex wide:min-h-[calc(100svh-4rem)] wide:flex-col wide:justify-center wide:py-12"><slot /></div>
+
+    {/* One picture for the whole story. It stays in view and changes form as the chapters pass. */}
+    <div class="sticky top-16 z-10 bg-bg pt-1 pb-3 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-linear-to-b after:from-bg after:to-transparent wide:top-[max(6rem,calc(50svh-15.2rem))] wide:col-start-2 wide:row-span-3 wide:row-start-1 wide:mt-[max(2rem,calc(50svh-19.2rem))] wide:mb-16 wide:self-start wide:bg-transparent wide:p-0 wide:after:hidden [@media(max-height:30rem)]:static [@media(max-height:30rem)]:after:hidden">
+      <div class="panel overflow-hidden" data-viewer={opening.shape} data-front>
+        <div class="screen relative aspect-[1.1] max-h-[38svh] w-full wide:max-h-[calc(100svh-12rem)]">
+          {
+            scenes.map(({ shape }, i) => (
+              <Image src={forms[shape]} alt="" quality={55} hidden={i > 0} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} widths={[480, 800, 1000]} sizes="(width < 64rem) 60vw, 36rem" class="still absolute inset-0 size-full object-contain" />
+            ))
+          }
+          <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+          {
+            scenes.map(({ shape, tags }, i) => (
+              <div data-tags={shape} data-on={i === 0 ? '' : undefined} aria-hidden="true" class="pointer-events-none absolute inset-0 text-[0.8125rem] leading-none whitespace-nowrap">
+                {tags.map(({ text, at, white }) => (
+                  <span data-at={at.join()} class:list={['absolute top-0 left-0 rounded-md px-2 py-1.5 will-change-transform', white ? 'bg-[#f6f7f8] font-semibold text-[#0c0d0f]' : 'bg-[#0e1013]/85 text-[#c9ced4]']}>{text}</span>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+        <nav aria-label="Chapters" class="flex gap-1 border-t border-line px-3 sm:gap-1.5 sm:px-4">
+          {chapters.map(({ id, name }) => (
+            <a href={`#${id}`} title={name} class="group flex h-9 flex-1 items-center rounded focus-visible:-outline-offset-2">
+              <span class="sr-only">{name}</span>
+              <span class="h-1 w-full rounded-full bg-edge transition-colors duration-300 group-hover:bg-faint group-aria-[current=step]:bg-text"></span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <header id="story" data-chapter="0" class="scroll-mt-[calc(38svh+1.5rem)] border-t border-line py-12 max-wide:min-h-[46svh] wide:col-start-1 wide:-scroll-mt-7 wide:flex wide:min-h-[86svh] wide:flex-col wide:justify-center wide:border-0">
+      <h2>{opening.title}</h2>
+      <p class="lead mt-5">{opening.lead}</p>
+      <p class="mt-4 max-w-[36em] text-[1.0625rem] leading-[1.65]">{opening.text}</p>
+      <p class="mt-4"><a class="more text-muted hover:text-text" href="#work">Skip to the case studies<ArrowDown size={16} aria-hidden="true" /></a></p>
+    </header>
+
+    <ol class="wide:col-start-1">
+      {chapters.map(({ id, name, title, text, terms, link }, i) => (
+        <li id={id} data-chapter={i + 1} class="group/chapter scroll-mt-[calc(38svh+1.5rem)] border-t border-line py-12 max-wide:min-h-[52svh] wide:flex wide:min-h-[92svh] wide:-scroll-mt-7 wide:flex-col wide:justify-center wide:border-0 wide:py-14">
+          <p class="flex items-center gap-3 text-[0.9375rem] font-medium text-muted">
+            <span class="grid size-7 shrink-0 place-items-center rounded-full border border-edge text-xs font-semibold transition-colors duration-500 group-data-on/chapter:border-solid group-data-on/chapter:bg-solid group-data-on/chapter:text-on-solid">{i + 1}</span>
+            {name}
+          </p>
+          <h3 class="h2 mt-4">{title}</h3>
+          {text.map((paragraph) => <p class="mt-4 max-w-[36em] text-[1.0625rem] leading-[1.65] text-muted">{paragraph}</p>)}
+          {terms.length > 0 && (
+            <dl class="mt-7 grid gap-x-8 gap-y-5 border-t border-line pt-6 text-[0.9375rem] sm:grid-cols-2">
+              {terms.map(([term, meaning]) => (
+                <div>
+                  <dt class="font-semibold">{term}</dt>
+                  <dd class="mt-1 leading-normal text-pretty text-muted">{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {terms.length > 0 ? (
+            // The arrow stays with the last word when a long title wraps.
+            <p class="mt-7 leading-normal"><a class="more inline!" href={link[1]}>{link[0].slice(0, link[0].lastIndexOf(' '))} <span class="whitespace-nowrap">{link[0].split(' ').pop()}<ArrowRight size={16} aria-hidden="true" class="ml-1.5 inline-block align-[-0.15em]" /></span></a></p>
+          ) : (
+            <p class="mt-7"><a class="btn btn-main" href={link[1]}>{link[0]}<ArrowRight size={16} aria-hidden="true" /></a></p>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { pinTags } from '../lib/scene.ts';
+  import { reach, views, type ShapeName } from '../lib/shapes.ts';
+
+  const story = document.querySelector<HTMLElement>('[data-story]')!;
+  const viewer = story.querySelector<HTMLElement>('[data-viewer]')!;
+  const canvas = viewer.querySelector('canvas')!;
+  const chapters = [...story.querySelectorAll<HTMLElement>('[data-chapter]')];
+  const stills = viewer.querySelectorAll<HTMLElement>('.still');
+  const tags = viewer.querySelectorAll<HTMLElement>('[data-tags]');
+  const steps = viewer.querySelectorAll('nav a');
+
+  // Until the 3D runs, and on devices without it, the labels sit on the still pictures.
+  const settle = () => {
+    if (viewer.dataset.live !== undefined) return;
+    const shape = viewer.dataset.viewer as ShapeName;
+    pinTags(viewer, views[shape]?.still ?? 0.5, views[shape]?.pitch ?? 0.2, reach(shape, canvas.clientWidth, canvas.clientHeight));
+    viewer.dataset.ready = '';
+  };
+  let current = -1;
+  const show = (index: number) => {
+    if (index === current) return;
+    current = index;
+    viewer.dataset.viewer = tags[index].dataset.tags;
+    for (const chapter of chapters) chapter.toggleAttribute('data-on', Number(chapter.dataset.chapter) === index);
+    tags.forEach((group, i) => group.toggleAttribute('data-on', i === index));
+    steps.forEach((step, i) => (i === index - 1 ? step.setAttribute('aria-current', 'step') : step.removeAttribute('aria-current')));
+    if (viewer.dataset.live === undefined) stills.forEach((still, i) => { still.hidden = i !== index; });
+    delete viewer.dataset.ready;
+    settle();
+  };
+  new ResizeObserver(settle).observe(canvas);
+  // The chapter on show is the last one that has passed a line a little below the middle of the window.
+  const line = new IntersectionObserver(() => {
+    show(Number(chapters.findLast((chapter) => chapter.getBoundingClientRect().top <= innerHeight * 0.62)?.dataset.chapter ?? 0));
+  }, { rootMargin: '-62% 0px -38%' });
+  chapters.forEach((chapter) => line.observe(chapter));
+</script>
