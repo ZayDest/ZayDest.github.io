@@ -4,7 +4,7 @@ export const profile = {
   title: 'Lead Data Scientist',
   headline: 'Engineering Intelligence. Architecting Data. Delivering Business Value.',
   focus: ['Enterprise AI', 'Agentic AI', 'Generative AI', 'Data Platforms', 'Applied Machine Learning'],
-  intro: 'I build AI that survives real data: messy tables, tight budgets, and people who ask where the number came from.',
+  intro: 'I build AI and data platforms that hold up in daily business, with every figure traceable to its source.',
   github: 'https://github.com/ZayDest',
   linkedin: 'https://www.linkedin.com/in/abdul-zaid-0b39a3160/',
   // Public contact address. While this is empty the enquiry form offers "copy" and LinkedIn only.
