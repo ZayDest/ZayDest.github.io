@@ -5,9 +5,8 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// The theme script runs inline before first paint, so the content security policy needs its hash.
-const themeScript = readFileSync(new URL('./src/lib/theme.js', import.meta.url), 'utf8');
-const themeHash = `sha256-${createHash('sha256').update(themeScript).digest('base64')}`;
+// The theme script and the fade between pages are written into each page, so the content security policy needs their hashes.
+const hash = (file) => `sha256-${createHash('sha256').update(readFileSync(new URL(file, import.meta.url), 'utf8')).digest('base64')}`;
 
 export default defineConfig({
   site: 'https://zaydest.github.io',
@@ -19,7 +18,8 @@ export default defineConfig({
   integrations: [react(), sitemap()],
   security: {
     csp: {
-      scriptDirective: { hashes: [themeHash] },
+      scriptDirective: { hashes: [hash('./src/lib/theme.js')] },
+      styleDirective: { hashes: [hash('./src/lib/fade.css')] },
       directives: ["default-src 'self'", "img-src 'self' data:", "object-src 'none'", "base-uri 'self'"],
     },
   },

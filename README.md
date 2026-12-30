@@ -30,6 +30,7 @@ You can make any of these edits on github.com with the pencil button. Every chan
 | Name, title, introduction, links | `src/data/profile.ts` |
 | Contact email | `email` in `src/data/profile.ts`. While it is empty, the form offers "copy" and LinkedIn only. |
 | Consulting services | `src/data/services.ts` |
+| The animated story on the home page | `src/data/story.ts` |
 | Skills and research interests | `src/data/expertise.ts` |
 | Roles and dates | `src/data/journey.ts` |
 | Quantum AI sources and plans | `src/data/quantum.ts` |
@@ -77,7 +78,8 @@ src/styles/global.css   Colours and type
 tests/           Run on every change
 ```
 
-- **The 3D viewer** draws one cloud of particles that changes form. White particles mark the point where a person makes the decision, as they do in the diagrams. It starts after the page has loaded and been drawn, so it never holds up the text. Without hardware graphics the still pictures stay, and the tabs switch between them.
+- **The 3D viewer** draws one cloud of particles that changes form. White particles mark the point where a person makes the decision, as they do in the diagrams. It starts after the page has loaded and been drawn, so it never holds up the text. Without hardware graphics the still pictures stay.
+- **The story** on the home page is the same viewer. It changes form as the reader scrolls, and each label is pinned to a point in the form (`at` in `src/data/story.ts`).
 - **Motion** follows the visitor's reduced-motion setting.
 - **Colour** is one grey scale, set at the top of `src/styles/global.css` for the dark and light themes.
 - **React** is used for three interactive parts: the diagrams, the qubit and the enquiry form. Everything else is plain HTML.
