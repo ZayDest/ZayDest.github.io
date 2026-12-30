@@ -12,6 +12,6 @@ const { title, lead, shape, text } = Astro.props;
       <p class="lead mt-5">{lead}</p>
       <slot />
     </div>
-    <Viewer views={[{ shape, text }]} compact />
+    <Viewer shape={shape} text={text} />
   </div>
 </section>
