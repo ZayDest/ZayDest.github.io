@@ -223,8 +223,6 @@
 
 @view-transition { navigation: auto; }
 
-/* The pause button on the 3D viewer sets data-motion. Without a choice, the system setting decides. */
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="on"]) *, :root:not([data-motion="on"])::view-transition-group(*) { animation: none !important; transition: none !important; }
+  *, ::view-transition-group(*) { animation: none !important; transition: none !important; }
 }
-[data-motion="off"] * { animation: none !important; transition: none !important; }
