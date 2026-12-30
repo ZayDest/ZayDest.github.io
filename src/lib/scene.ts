@@ -52,9 +52,7 @@ export async function startScene(viewer: HTMLElement) {
   const gl = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
   if (!gl) return;
 
-  const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const still = () => (root.dataset.motion ? root.dataset.motion === 'off' : calm.matches);
   const count = matchMedia('(width < 48rem)').matches ? 11000 : 18000;
 
   const program = gl.createProgram();
@@ -111,7 +109,7 @@ export async function startScene(viewer: HTMLElement) {
     frame = 0;
     const step = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
-    const moving = !still();
+    const moving = !calm.matches;
     const ease = moving ? Math.min(1, step * 3) : 1;
     const { pitch: lean = 0.2, still: facing } = views[shape] ?? {};
     if (moving) clock += step;
@@ -172,7 +170,6 @@ export async function startScene(viewer: HTMLElement) {
     canvas.height = Math.round(canvas.clientHeight * density);
     queue();
   }).observe(canvas);
-  new MutationObserver(queue).observe(root, { attributeFilter: ['data-motion'] });
   calm.addEventListener('change', queue);
 
   attribute('from', 4, form(shape));

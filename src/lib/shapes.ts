@@ -1,6 +1,7 @@
 /*
   The 3D forms on the site. Each function places one particle at [x, y, z, heat], in a space about two units wide.
   Heat runs from 0 (dim) to 1 (bright). A heat of 2 is the "a person decides here" white.
+  Perspective brings the nearest edge lower, so wide forms seen from above are raised to stay inside the frame.
 */
 type Point = [number, number, number, number];
 type Shape = (i: number, n: number) => Point;
@@ -78,13 +79,13 @@ const network: Shape = () => {
 
 /** Nine streams drawn in to one point: many inputs, one decision. */
 const decision: Shape = () => {
-  if (rnd() < 0.09) return ball(0.15, 2);
+  if (rnd() < 0.09) return ball(0.15, 2, [0, 0.15, 0]);
   const which = pick(9);
   const t = rnd() ** 0.8;
   const turn = (which / 9) * TAU + (1 - t) * 2.6;
-  const r = 0.14 + 1.1 * t;
+  const r = 0.14 + 0.97 * t;
   const loose = 0.02 + 0.07 * t;
-  return [r * cos(turn) + spread(loose), sin(which * 2.1) * 0.6 * t + spread(loose), r * sin(turn) + spread(loose), 1 - t * 0.95];
+  return [r * cos(turn) + spread(loose), sin(which * 2.1) * 0.54 * t + 0.15 + spread(loose), r * sin(turn) + spread(loose), 1 - t * 0.95];
 };
 
 /** A d-orbital. Each particle is one place a measurement could find the electron, and heat shows the sign of the wave. */
@@ -100,13 +101,13 @@ const orbital: Shape = () => {
 // Eight forms for the case studies.
 const layers: Shape = () => {
   const level = pick(3);
-  if (rnd() < 0.1) return [(pick(2) - 0.5) * 0.7, rnd() * 1.1 - 0.55, (pick(2) - 0.5) * 0.7, 0.7];
-  if (rnd() < 0.04) return ball(0.1, 2, [1.15, 0.05, 0]);
+  if (rnd() < 0.1) return [(pick(2) - 0.5) * 0.7, rnd() * 1.1 - 0.3, (pick(2) - 0.5) * 0.7, 0.7];
+  if (rnd() < 0.04) return ball(0.1, 2, [1.15, 0.3, 0]);
   const half = 0.95 - level * 0.17;
   const line = (pick(9) / 4 - 1) * half;
   const along = (rnd() * 2 - 1) * half;
   const [x, z] = rnd() < 0.5 ? [line, along] : [along, line];
-  return [x, level * 0.55 - 0.55, z, 0.1 + level * 0.45];
+  return [x, level * 0.55 - 0.3, z, 0.1 + level * 0.45];
 };
 const bars: Shape = () => {
   if (rnd() < 0.14) {
