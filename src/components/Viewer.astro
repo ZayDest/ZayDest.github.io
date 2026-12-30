@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { Pause, Play } from '@lucide/astro';
 import { forms } from '../lib/forms.ts';
 import type { ShapeName } from '../lib/shapes.ts';
 interface Props {
@@ -21,10 +20,6 @@ const [first] = views;
       ))
     }
     <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
-    <button type="button" data-pause title="Pause motion" aria-label="Pause motion" aria-pressed="false" class="group absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-lg border border-[#3c424a] bg-[#0e1013]/70 text-[#f3f4f5] hover:bg-[#1a1d21]">
-      <Pause size={17} aria-hidden="true" class="group-aria-pressed:hidden" />
-      <Play size={17} aria-hidden="true" class="hidden group-aria-pressed:block" />
-    </button>
   </div>
   <figcaption class="border-t border-line p-4 sm:p-5">
     {

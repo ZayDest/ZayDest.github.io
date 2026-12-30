@@ -78,7 +78,7 @@ tests/           Run on every change
 ```
 
 - **The 3D viewer** draws one cloud of particles that changes form. White particles mark the point where a person makes the decision, as they do in the diagrams. It starts after the page has loaded and been drawn, so it never holds up the text. Without hardware graphics the still pictures stay, and the tabs switch between them.
-- **Motion** can be paused on the viewer and follows the visitor's reduced-motion setting.
+- **Motion** follows the visitor's reduced-motion setting.
 - **Colour** is one grey scale, set at the top of `src/styles/global.css` for the dark and light themes.
 - **React** is used for three interactive parts: the diagrams, the qubit and the enquiry form. Everything else is plain HTML.
 - **The enquiry form** writes an email for the visitor to send. The site can't send or store anything itself, and the form says so.
