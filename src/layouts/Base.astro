@@ -4,6 +4,7 @@ import '../styles/global.css';
 import font from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import { ArrowUpRight, Menu, Moon, Sun, X } from '@lucide/astro';
 import { footer, nav, profile } from '../data/profile.ts';
+import fade from '../lib/fade.css?raw';
 import themeScript from '../lib/theme.js?raw';
 
 interface Props {
@@ -25,6 +26,8 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline set:html={themeScript} />
+    {/* In a stylesheet this can arrive too late, and the browser then skips the fade between pages with an error. */}
+    <style is:inline set:html={fade} />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
@@ -119,7 +122,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     </footer>
 
     <script>
-      import { connectViews, startScene } from '../lib/scene.ts';
+      import { startScene } from '../lib/scene.ts';
 
       const root = document.documentElement;
       const themeButton = document.getElementById('theme')!;
@@ -139,7 +142,6 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
 
       // Text and pictures come first. Starting the 3D can hold up the browser, so it waits until the page has loaded and been drawn.
       const viewers = document.querySelectorAll<HTMLElement>('[data-viewer]');
-      viewers.forEach(connectViews);
       const begin = () => requestAnimationFrame(() => setTimeout(() => viewers.forEach(startScene), 200));
       if (document.readyState === 'complete') begin();
       else addEventListener('load', begin, { once: true });
