@@ -1,7 +1,7 @@
 /*
   The 3D forms on the site. Each function places one particle at [x, y, z, heat], in a space about two units wide.
   Three more numbers make the particle keep travelling along that stretch, which shows the way things move.
-  Heat runs from 0 (dim) to 1 (bright). A heat of 2 is the "a person decides here" white.
+  Heat runs from 0 (dim) to 1 (bright). A heat of 2 marks the point where a person decides.
   Perspective brings the nearest edge lower, so wide forms seen from above are raised to stay inside the frame.
 */
 type Spot = [x: number, y: number, z: number, heat: number];
@@ -114,7 +114,7 @@ const orbital: Shape = () => {
   }
 };
 
-// Eight forms for the case studies.
+// Eight forms for the designs.
 const layers: Shape = () => {
   const level = pick(3);
   if (rnd() < 0.1) return [(pick(2) - 0.5) * 0.7, rnd() * 1.1 - 0.3, (pick(2) - 0.5) * 0.7, 0.7, 0, 0.3, 0];
@@ -139,7 +139,7 @@ const bars: Shape = () => {
 };
 const sheets: Shape = () => {
   const kind = rnd();
-  if (kind < 0.12) return ball(0.2, kind < 0.02 ? 2 : 1);
+  if (kind < 0.07) return ball(0.17, 2);
   const turn = (pick(12) / 12) * TAU;
   const [c, s] = [cos(turn), sin(turn)];
   if (kind < 0.24) {
@@ -218,7 +218,7 @@ const growth: Shape = () => {
 };
 const orbits = (count: number): Shape => () => {
   const kind = rnd();
-  if (kind < 0.16) return ball(0.2, kind < 0.025 ? 2 : 1);
+  if (kind < 0.08) return ball(0.17, 2);
   const which = pick(count);
   const r = 0.38 + (0.8 * which) / (count - 1);
   const lean = sin(which * 2.4) * 0.3;
@@ -228,7 +228,7 @@ const orbits = (count: number): Shape => () => {
 };
 const empty: Shape = () => ball(1.6, rnd() * 0.5);
 
-// The story on the Expertise page. Each form is a picture with labels, so it faces the reader.
+// The story on the home page. Each form is a picture with labels, so it faces the reader.
 /** Three systems that don't line up, and dust in between. */
 const scraps = [[-0.86, 0.34, 0, 0.42, 0.5], [0.84, 0.42, -0.1, -0.35, -0.6], [0.1, -0.56, 0.1, 0.16, 0.25]];
 const dust: Shape = () => {
@@ -341,9 +341,147 @@ const band: Shape = () => {
   return [u * 1.35, sign(rnd() - 0.5) * 0.42, w * 0.42, 0.16];
 };
 
+// The use cases on the work page. A heat of 2 marks the point where a person takes over.
+/** A hollow drum, the usual sign for a database. */
+const drum = ([x, y, z]: number[], r: number, h: number, heat: number): Spot => {
+  const turn = rnd() * TAU;
+  const level = rnd() < 0.8 ? pick(3) / 2 : rnd();
+  return [x + r * cos(turn), y + (level - 0.5) * h, z + r * sin(turn), heat];
+};
+/** Five systems pour into one store. */
+const systems = [-1.12, -0.58, 0, 0.58, 1.12].map((x) => [x, 0.8 - 0.16 * x * x, 0]);
+const store: Shape = () => {
+  const kind = rnd();
+  if (kind < 0.05) {
+    const [turn, r] = [rnd() * TAU, 0.36 * sqrt(rnd())];
+    return [r * cos(turn), -0.28, r * sin(turn), 2];
+  }
+  if (kind < 0.36) return drum(systems[pick(5)], 0.19, 0.26, 0.7);
+  if (kind < 0.68) {
+    const [x, y] = systems[pick(5)];
+    const at = (t: number) => [x * (1 - t) ** 1.6, y - 0.18 - (y + 0.1) * t ** 1.3];
+    const t = rnd();
+    const [px, py] = at(t);
+    const [qx, qy] = at(min(1, t + 0.1));
+    return [px + spread(0.07), py + spread(0.03), spread(0.07), 0.25 + 0.6 * t, (qx - px) * 2, (qy - py) * 2, 0];
+  }
+  return drum([0, -0.55, 0], 0.56, 0.54, 0.95);
+};
+/** A dashboard on a screen. A question goes in below, and one of its charts answers. */
+const trend = (t: number) => 0.62 + 0.13 * sin(t * 5) - 0.42 * exp(-((t - 0.62) ** 2) * 90) + 0.12 * t;
+const ask: Shape = () => {
+  const kind = rnd();
+  // The question a person types.
+  if (kind < 0.05) return [-0.5 + pick(9) * 0.115 + spread(0.05), -0.86 + spread(0.03), 0.42, 2];
+  if (kind < 0.13) {
+    const [u, v] = rnd() < 0.8 ? [rnd() * 2 - 1, sign(rnd() - 0.5)] : [sign(rnd() - 0.5), rnd() * 2 - 1];
+    return [u * 0.8, -0.86 + v * 0.12, 0.42, 0.6];
+  }
+  // The answer, on its way to the chart.
+  if (kind < 0.2) {
+    const t = rnd();
+    return [0.6 * t + spread(0.05), -0.72 + 0.8 * t, 0.42 - 0.42 * t, 0.55, 0.1, 0.14, -0.07];
+  }
+  if (kind < 0.36) {
+    const [u, v] = rnd() < 0.62 ? [rnd() * 2 - 1, sign(rnd() - 0.5)] : [sign(rnd() - 0.5), rnd() * 2 - 1];
+    return [u * 1.3, 0.38 + v * 0.7, spread(0.03), 0.45];
+  }
+  if (kind < 0.68) {
+    const t = rnd();
+    return [-0.25 + t * 1.4, -0.12 + trend(t) + spread(0.022), 0, 1];
+  }
+  if (kind < 0.84) {
+    const which = pick(5);
+    const [x, y] = edge();
+    return [-1.12 + which * 0.14 + x * 0.09, -0.2 + y * [0.3, 0.42, 0.36, 0.55, 0.48][which], 0, 0.4];
+  }
+  const turn = rnd() * TAU;
+  return [-0.8 + cos(turn) * 0.19, 0.72 + sin(turn) * 0.19, 0, turn < 4.2 ? 0.7 : 0.15];
+};
+/** Three grades of staff. People join at the bottom, move up, and one place at the top is about to open. */
+const person = ([x, y, z]: number[], heat: number): Spot => {
+  const turn = rnd() * TAU;
+  if (rnd() < 0.4) return [x + 0.085 * cos(turn), y + 0.2 + 0.095 * sin(turn), z + spread(0.05), heat];
+  const half = rnd() * PI;
+  return rnd() < 0.78 ? [x + 0.17 * cos(half), y - 0.12 + 0.19 * sin(half), z + spread(0.05), heat] : [x + (rnd() - 0.5) * 0.34, y - 0.12, z + spread(0.05), heat];
+};
+const staff = [[-0.63, -0.78], [-0.21, -0.78], [0.21, -0.78], [0.63, -0.78], [1.05, -0.78], [-0.63, -0.1], [-0.21, -0.1], [0.21, -0.1], [0.63, -0.1], [-0.21, 0.58]];
+const crew: Shape = () => {
+  const kind = rnd();
+  if (kind < 0.06) return person([0.21, 0.58, 0], 2);
+  if (kind < 0.16) {
+    const t = rnd();
+    return [0.63 - 0.3 * t + spread(0.04), 0.22 + 0.24 * t, spread(0.04), 0.7, -0.09, 0.08, 0];
+  }
+  if (kind < 0.24) {
+    const [x, y, z] = person([0.7, 0.58, 0], 0.5);
+    const away = rnd() ** 3;
+    return [x + 0.38 * away, y + spread(0.36) * away, z, 0.5 - 0.4 * away, 0.12, 0.02, 0];
+  }
+  if (kind < 0.3) return [...person([-1.05, -0.78, 0], 0.5), 0.12, 0, 0];
+  const [x, y] = staff[pick(staff.length)];
+  return person([x, y, 0], 0.35 + (y + 0.78) * 0.4);
+};
+/** Diamonds stacked by month. The bright ones are sold, the marked ones are to be ordered, and the faint ones are the forecast. */
+const sales = [3, 2, 4, 3, 5, 4, 3];
+const gems: Shape = () => {
+  const month = rnd() < 0.86 ? pick(5) : 5 + pick(2);
+  const row = pick(sales[month]);
+  const side = (pick(8) / 8) * TAU;
+  const turn = rnd() * TAU;
+  const kind = rnd();
+  const t = rnd();
+  const [r, y] = kind < 0.3 ? [0.155, 0] : kind < 0.45 ? [0.09, 0.075] : kind < 0.65 ? [0.155 - 0.065 * t, 0.075 * t] : [0.155 * t, -0.17 * (1 - t)];
+  const around = kind < 0.45 ? turn : side;
+  return [(month - 3) * 0.38 + r * cos(around), -0.72 + row * 0.33 + y, r * sin(around), month < 4 ? 0.85 : month === 4 ? 2 : 0.16];
+};
+/** Three people in front of a camera, turned a little to one side. Two wear a hard hat and one does not. */
+const helmets: Shape = () => {
+  const who = pick(3) - 1;
+  const bare = who === 1;
+  const kind = rnd();
+  if (kind < 0.11) {
+    // The corners of the detection frame.
+    const [u, v] = [sign(rnd() - 0.5), sign(rnd() - 0.5)];
+    const t = rnd() * 0.24;
+    const [x, y] = rnd() < 0.5 ? [u * (0.38 - t), v * 0.46] : [u * 0.38, v * (0.46 - t)];
+    return [who * 0.88 + x, 0.17 + y, 0.3, bare ? 2 : 0.8];
+  }
+  const body = (x: number, y: number, z: number, heat: number): Spot => [who * 0.88 + x * 0.72 + z * 0.69, y, z * 0.72 - x * 0.69, heat];
+  const turn = rnd() * TAU;
+  const up = rnd() * 2 - 1;
+  const flat = sqrt(1 - up * up);
+  const [nx, ny, nz] = [flat * cos(turn), up, flat * sin(turn)];
+  const lit = (y: number) => max(0, 0.75 * y + 0.62 * nz - 0.2 * nx);
+  if (kind < 0.3) return body(nx * 0.4, -0.78 + abs(ny) * 0.42, nz * 0.22, 0.08 + 0.45 * lit(abs(ny)));
+  if (kind < 0.34) return body(cos(turn) * 0.09, -0.3 + spread(0.16), sin(turn) * 0.09, 0.2);
+  // A hat hides the head from the brow up.
+  if (bare || kind < 0.52) return body(nx * 0.18, 0.05 + (!bare && ny > 0.35 ? -ny : ny) * 0.27, nz * 0.21, 0.1 + 0.6 * lit(ny));
+  if (kind < 0.74) return body(nx * 0.24, 0.15 + abs(ny) * 0.27, nz * 0.28, 0.2 + 0.7 * lit(abs(ny)));
+  if (kind < 0.88) {
+    // The brim, with a peak at the front.
+    const front = max(0, sin(turn)) ** 2;
+    const edge = rnd() < 0.6 ? 1 : 0.8 + 0.2 * rnd();
+    return body(cos(turn) * 0.27 * edge, 0.15 - 0.04 * front, sin(turn) * (0.31 + 0.15 * front) * edge, 0.95);
+  }
+  const arc = PI * (0.08 + 0.84 * rnd());
+  return body((pick(3) - 1) * 0.06, 0.16 + 0.3 * sin(arc), 0.3 * cos(arc), 1);
+};
+/** Three spoken answers, drawn as sound. The last one needs more practice. */
+const voice: Shape = () => {
+  const bar = pick(39);
+  const answer = floor(bar / 13);
+  const t = (bar % 13) / 12;
+  const loud = 0.05 + sin(PI * (0.06 + 0.88 * t)) * (0.3 + 0.7 * abs(sin(bar * 1.9) * cos(bar * 0.7))) * [0.62, 0.8, 0.55][answer];
+  const x = (bar - 19) * 0.064 + (answer - 1) * 0.07;
+  const y = rnd() * 2 - 1;
+  return [x + spread(0.016), y * loud, 0.3 - 0.3 * x * x + spread(0.05), answer === 2 ? 2 : 0.4 + 0.55 * (1 - abs(y))];
+};
+
 export const shapes = {
   web, network, layers, decision, orbital, bars, sheets, gear, funnel, shelf, loop, shells, growth, empty,
   dust, months, split, cone, answer, relay, band,
+  store, ask, crew, gems, helmets, voice,
   orbits4: orbits(4),
   orbits8: orbits(8),
 };
@@ -355,6 +493,9 @@ export const views: Partial<Record<ShapeName, { pitch?: number; still?: number; 
   split: { pitch: 0.2, still: 0.55, span: [1.6, 1.12] }, cone: { pitch: 0.14, still: 0.25, span: [1.6, 0.92] },
   answer: { pitch: 0.08, still: 0.16, span: [1.4, 1.25] }, relay: { pitch: 0.55, still: 0.1, span: [1.35, 1.12] },
   band: { pitch: 0.2, still: 0.3, span: [1.65, 1.02] },
+  store: { pitch: 0.3, still: 0.2, span: [1.64, 1.22] }, ask: { pitch: 0.06, still: 0.3, span: [1.56, 1.42] },
+  crew: { pitch: 0.08, still: 0.25, span: [1.52, 1.2] }, gems: { pitch: 0.18, still: 0.3, span: [1.54, 1.18] },
+  helmets: { pitch: 0.16, still: 0.3, span: [1.66, 1.12] }, voice: { pitch: 0.1, still: 0.3, span: [1.64, 1.05] },
   network: { pitch: 0.28, still: 0.6 }, layers: { pitch: 0.45 }, decision: { pitch: 0.75 }, orbital: { pitch: 0.3 },
   bars: { pitch: 0.5 }, sheets: { pitch: 0.3 }, gear: { pitch: 0.95 }, funnel: { pitch: 0.32 }, shelf: { pitch: 0.16, still: -0.5 },
   loop: { pitch: 0.7 }, shells: { pitch: 0.25, still: -1.35 }, growth: { pitch: 0.12, still: 0.55 },

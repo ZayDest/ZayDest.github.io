@@ -16,7 +16,7 @@ export const nav = [
   ['About', '/about/'],
   ['Expertise', '/expertise/'],
   ['Solutions', '/solutions/'],
-  ['Case studies', '/case-studies/'],
+  ['Use cases', '/case-studies/'],
   ['Quantum AI', '/quantum-ai/'],
   ['Insights', '/insights/'],
   ['AI Lab', '/lab/'],
@@ -24,6 +24,6 @@ export const nav = [
 ] as const;
 
 export const footer: [heading: string, links: [label: string, href: string][]][] = [
-  ['Work', [['Solutions', '/solutions/'], ['Case studies', '/case-studies/'], ['Expertise', '/expertise/']]],
+  ['Work', [['Solutions', '/solutions/'], ['Use cases', '/case-studies/'], ['Expertise', '/expertise/']]],
   ['Research', [['Quantum AI', '/quantum-ai/'], ['AI Lab', '/lab/'], ['Insights', '/insights/']]],
 ];

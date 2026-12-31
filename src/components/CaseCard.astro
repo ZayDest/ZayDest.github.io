@@ -1,24 +1,23 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { ArrowRight } from '@lucide/astro';
-import { statuses } from '../lib/content.ts';
 import { forms } from '../lib/forms.ts';
-interface Props { entry: CollectionEntry<'caseStudies'> }
-const { id, data } = Astro.props.entry;
+import type { ShapeName } from '../lib/shapes.ts';
+interface Props { href: string; shape: ShapeName; title: string; text: string; foot: string }
+const { href, shape, title, text, foot } = Astro.props;
 ---
 
 <li class="settle">
-  <a href={`/case-studies/${id}/`} class="card group flex h-full flex-col overflow-hidden">
+  <a href={href} class="card group flex h-full flex-col overflow-hidden">
     <span class="screen block aspect-[16/9] overflow-hidden border-b border-line">
-      <Image src={forms[data.shape]} alt="" quality={55} widths={[480, 800]} sizes="(width < 40rem) 92vw, 36rem" class="size-full object-contain transition-transform duration-500 group-hover:scale-105" />
+      <Image src={forms[shape]} alt="" quality={55} widths={[480, 800]} sizes="(width < 40rem) 92vw, 36rem" class="size-full object-contain transition-transform duration-500 group-hover:scale-105" />
     </span>
     <span class="flex flex-1 flex-col p-5 sm:p-6">
-      <span class="text-xl leading-snug font-semibold tracking-tight">{data.hook}</span>
-      <span class="mt-2 text-[0.9375rem] leading-normal text-muted">{data.title}</span>
-      <span class="mt-auto flex items-center justify-between gap-4 pt-5 text-sm text-faint">
-        {statuses[data.status][0]}
-        <ArrowRight size={18} aria-hidden="true" class="shrink-0 text-text transition-transform group-hover:translate-x-1" />
+      <span class="text-xl leading-snug font-semibold tracking-tight">{title}</span>
+      <span class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</span>
+      <span class="mt-auto flex items-end justify-between gap-4 pt-5 text-[0.9375rem] leading-snug font-medium">
+        {foot}
+        <ArrowRight size={18} aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-1" />
       </span>
     </span>
   </a>

@@ -9,11 +9,10 @@ import Trace from '../components/Trace.tsx';
 import { platform } from '../data/platform.ts';
 import { profile } from '../data/profile.ts';
 import { services } from '../data/services.ts';
+import { useCases } from '../data/useCases.ts';
 import Base from '../layouts/Base.astro';
-import { caseStudies } from '../lib/content.ts';
 import { forms } from '../lib/forms.ts';
 
-const featured = (await caseStudies()).slice(0, 4);
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -27,7 +26,7 @@ const person = {
 // Each figure can be checked on this site.
 const figures = [
   ['240 of 241', 'test samples classified correctly in my gene-expression experiment', '/lab/gene-selection/'],
-  ['8', 'architectures drawn from source to decision', '/case-studies/'],
+  ['8', 'use cases solved, each shown from problem to result', '/case-studies/'],
   ['3', 'published experiments, with code and limitations', '/lab/'],
   ['2021', 'the year I started working in data science', '/journey/'],
 ];
@@ -67,14 +66,14 @@ const figures = [
   </section>
 
   <section class="wrap section" aria-labelledby="work">
-    <Head id="work" title="Case studies" text="How I'd solve problems that come up in most companies, including what happens when a check fails." link={['All eight case studies', '/case-studies/']} />
+    <Head id="work" title="Use cases I’ve solved" text="Four of the eight, each with the problem it started from and the result." link={['All eight use cases', '/case-studies/']} />
     <ul class="grid gap-5 sm:grid-cols-2 wide:gap-6">
-      {featured.map((entry) => <CaseCard entry={entry} />)}
+      {useCases.slice(0, 4).map(({ id, shape, title, problem, result }) => <CaseCard href={`/case-studies/#${id}`} shape={shape} title={title} text={problem} foot={result} />)}
     </ul>
   </section>
 
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="trace">
-    <Head id="trace" title="Follow a question to a decision" text="Three business questions, one shared platform. The white step is where a person has the final say." />
+    <Head id="trace" title="Follow a question to a decision" text="Three business questions, one shared platform. The maroon step is where a person has the final say." />
     <Trace client:visible legend="Pick a question" {...platform} />
   </section>
 

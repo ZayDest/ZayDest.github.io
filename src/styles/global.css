@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  One grey scale. Surfaces get lighter as they come forward, and pure white is kept for the main action
+  Black, warm greys and one colour. Surfaces get lighter as they come forward, and maroon is kept for the main action
   and for the points where a person makes the decision.
 */
 @theme inline {
@@ -16,6 +16,7 @@
   --color-faint: var(--faint);
   --color-solid: var(--solid);
   --color-on-solid: var(--on-solid);
+  --color-accent: var(--accent);
   --font-sans: "Instrument Sans Variable", "Instrument fallback", sans-serif;
 }
 @theme {
@@ -32,30 +33,32 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --bg: #0c0d0f;
-    --surface: #121417;
-    --raised: #1a1d21;
-    --line: #25292e;
-    --edge: #3c424a;
-    --text: #f3f4f5;
-    --muted: #abb1b9;
-    --faint: #878e97;
-    --solid: #f6f7f8;
-    --on-solid: #0c0d0f;
+    --bg: #0a0708;
+    --surface: #120d0e;
+    --raised: #1c1315;
+    --line: #2b1d20;
+    --edge: #50363c;
+    --text: #f6f2f2;
+    --muted: #b9adaf;
+    --faint: #94868a;
+    --solid: #8e1f37;
+    --accent: #c62a4b;
+    --on-solid: #ffffff;
     --sheen: rgb(255 255 255 / 0.05);
     --shade: rgb(0 0 0 / 0.7);
   }
   :root[data-theme="light"] {
     color-scheme: light;
-    --bg: #f4f5f6;
+    --bg: #f7f4f4;
     --surface: #ffffff;
     --raised: #ffffff;
-    --line: #dfe2e6;
-    --edge: #bcc2c9;
-    --text: #14161a;
-    --muted: #4b525a;
-    --faint: #646b74;
-    --solid: #14161a;
+    --line: #e7dfe0;
+    --edge: #cbbcbf;
+    --text: #1b1113;
+    --muted: #57494c;
+    --faint: #70626a;
+    --solid: #7d1a30;
+    --accent: #9b2240;
     --on-solid: #ffffff;
     --sheen: rgb(255 255 255 / 0.9);
     --shade: rgb(20 22 26 / 0.18);
@@ -117,7 +120,7 @@
 @utility btn-main {
   background: var(--solid);
   color: var(--on-solid);
-  &:hover { background: color-mix(in srgb, var(--solid) 85%, var(--faint)); }
+  &:hover { background: color-mix(in srgb, var(--solid) 82%, #ff8aa0); }
 }
 @utility btn-quiet {
   border-color: var(--edge);
@@ -161,11 +164,11 @@
 }
 /* The 3D forms are light on dark in both themes, like a monitor. */
 @utility screen {
-  background: radial-gradient(110% 95% at 60% 12%, #23282e, #0e1013 72%);
+  background: radial-gradient(110% 95% at 60% 8%, #3a131f, #0e0809 72%);
 }
 
 @layer components {
-  .glow { background: radial-gradient(58rem 30rem at 72% -12%, rgb(255 255 255 / 0.07), transparent 70%); }
+  .glow { background: radial-gradient(58rem 30rem at 72% -3.5rem, rgb(142 31 55 / 0.3), transparent 70%); }
   [data-theme="light"] .glow { background: none; }
 
   [data-viewer] canvas { cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 0.6s; }
@@ -220,8 +223,8 @@
   input[type="range"] { appearance: none; height: 2.75rem; background: transparent; cursor: pointer; }
   input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--edge); }
   input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--edge); }
-  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--solid); }
-  input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--solid); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--accent); }
+  input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {

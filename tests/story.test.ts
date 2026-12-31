@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { chapters, opening } from '../src/data/story.ts';
+import { opening as work, useCases } from '../src/data/useCases.ts';
 import { project, reach, views } from '../src/lib/shapes.ts';
 
-const scenes = [opening, ...chapters];
+const scenes = [opening, ...chapters, work, ...useCases];
 // The picture on a phone, a tablet and a laptop.
 const sizes = [[348, 316], [645, 276], [565, 513]];
 
-test('labels in the story never touch, also while the picture sways', () => {
+test('labels in the 3D pictures never touch, also while the picture sways', () => {
   const touching = new Set<string>();
   for (const { shape, tags } of scenes) {
     const { still = 0.5, pitch = 0.2 } = views[shape] ?? {};
@@ -28,6 +29,6 @@ test('labels in the story never touch, also while the picture sways', () => {
   assert.deepEqual([...touching], []);
 });
 
-test('every picture in the story shows one place where a person comes in', () => {
-  for (const { shape, tags } of scenes) assert.equal(tags.filter(({ white }) => white).length, 1, shape);
+test('every picture shows one place where a person comes in', () => {
+  for (const { shape, tags } of scenes) assert.equal(tags.filter(({ person }) => person).length, 1, shape);
 });

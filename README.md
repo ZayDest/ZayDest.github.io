@@ -31,6 +31,7 @@ You can make any of these edits on github.com with the pencil button. Every chan
 | Contact email | `email` in `src/data/profile.ts`. While it is empty, the form offers "copy" and LinkedIn only. |
 | Consulting services | `src/data/services.ts` |
 | The animated story on the home page | `src/data/story.ts` |
+| The use cases you have solved | `src/data/useCases.ts` |
 | Skills and research interests | `src/data/expertise.ts` |
 | Roles and dates | `src/data/journey.ts` |
 | Quantum AI sources and plans | `src/data/quantum.ts` |
@@ -47,9 +48,13 @@ You can make any of these edits on github.com with the pencil button. Every chan
 
 Add a Markdown file to `src/content/research/`, using the three there as a pattern. Include the method, results and limitations. If the test set has 400 samples or fewer, add `tested: { right: 7, total: 9 }` to draw one dot per sample.
 
-### Add a case study
+### Add a use case
 
-Copy a file in `src/content/case-studies/`. Three fields need care:
+Copy a block in `src/data/useCases.ts`. Describe the client by type, never by name, and leave out the names of their systems. The last step is always the person who uses the result. `shape` is the 3D form beside it, and each label in `tags` is pinned to a point in that form. One label has `person: true`, for the point where a person takes over. The tests stop a label that covers another one.
+
+### Add a design
+
+Designs are the detailed proposals in `src/content/case-studies/`. Copy a file there. Three fields need care:
 
 - `status` is `implemented`, `prototype`, `concept` or `proposed`. The page explains to readers what the choice means.
 - `diagram` describes the interactive drawing. Give each node a column and a row, and mark the points where someone decides with `person: true`. Routes must move right at every step. The build stops with a message if one doesn't.
@@ -66,7 +71,7 @@ To undo a change, open the commit on GitHub, choose **Revert**, and merge. To pu
 ## How it is put together
 
 ```
-src/content/     Case studies, experiments and articles in Markdown
+src/content/     Designs, experiments and articles in Markdown
 src/content.config.ts   The rules each Markdown file has to meet
 src/data/        Everything else you might want to edit
 src/pages/       One file per page
@@ -78,10 +83,10 @@ src/styles/global.css   Colours and type
 tests/           Run on every change
 ```
 
-- **The 3D viewer** draws one cloud of particles that changes form. White particles mark the point where a person makes the decision, as they do in the diagrams. It starts after the page has loaded and been drawn, so it never holds up the text. Without hardware graphics the still pictures stay.
-- **The story** on the home page is the same viewer. It changes form as the reader scrolls, and each label is pinned to a point in the form (`at` in `src/data/story.ts`).
+- **The 3D viewer** draws one cloud of particles that changes form. Maroon particles mark the point where a person makes the decision, as they do in the diagrams. It starts after the page has loaded and been drawn, so it never holds up the text. Without hardware graphics the still pictures stay.
+- **The story** on the home page and **the use cases** share one component, `Stage`. The picture stays in view and changes form as the reader scrolls, and each label is pinned to a point in the form (`at` in the data files).
 - **Motion** follows the visitor's reduced-motion setting.
-- **Colour** is one grey scale, set at the top of `src/styles/global.css` for the dark and light themes.
+- **Colour** is black, warm greys and maroon, set at the top of `src/styles/global.css` for the dark and light themes.
 - **React** is used for three interactive parts: the diagrams, the qubit and the enquiry form. Everything else is plain HTML.
 - **The enquiry form** writes an email for the visitor to send. The site can't send or store anything itself, and the form says so.
 - **Security:** each page has a content security policy that allows only this site's own files. Dependabot proposes dependency updates every month.

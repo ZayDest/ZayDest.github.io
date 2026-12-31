@@ -1,0 +1,9 @@
+---
+import { ArrowRight } from '@lucide/astro';
+/** A link that may wrap. The arrow stays with the last word. */
+interface Props { label: string; href: string }
+const { label, href } = Astro.props;
+const last = label.lastIndexOf(' ');
+---
+
+<p class="mt-7 leading-normal"><a class="more inline!" href={href}>{label.slice(0, last)} <span class="whitespace-nowrap">{label.slice(last + 1)}<ArrowRight size={16} aria-hidden="true" class="ml-1.5 inline-block align-[-0.15em]" /></span></a></p>
