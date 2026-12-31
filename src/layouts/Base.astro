@@ -34,7 +34,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#0a0708" />
     <meta name="author" content={profile.name} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:type" content={type} />
@@ -56,7 +56,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
         <a href="/" class="mr-auto flex min-h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
             <path d="M1.5 18H7c5 0 4.5-11 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55" />
-            <circle cx="18.5" cy="7" r="3.7" fill="currentColor" />
+            <circle cx="18.5" cy="7" r="3.7" class="fill-accent" />
           </svg>
           {profile.name}
         </a>
