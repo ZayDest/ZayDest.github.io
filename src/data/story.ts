@@ -1,7 +1,7 @@
 import type { ShapeName } from '../lib/shapes.ts';
 
-/** A label in the 3D picture, at a point in the form's own space. The white one marks where a person comes in. */
-type Tag = { text: string; at: [x: number, y: number, z: number]; white?: true };
+/** A label in the 3D picture, at a point in the form's own space. One of them marks where a person comes in. */
+type Tag = { text: string; at: [x: number, y: number, z: number]; person?: true };
 export type Scene = { shape: ShapeName; tags: Tag[] };
 type Chapter = Scene & {
   id: string;
@@ -16,13 +16,13 @@ type Chapter = Scene & {
 export const opening: Scene & { title: string; lead: string; text: string } = {
   title: 'From dust to decision',
   lead: "Sales in one system, stock in another, the rest in somebody's spreadsheet. Most projects start here, so this page does too.",
-  text: 'As you scroll, nine steps show how I take that data to a decision you can defend. White marks each point where a person stays in control.',
+  text: 'As you scroll, nine steps show how I take that data to a decision you can defend. Maroon marks each point where a person stays in control.',
   shape: 'dust',
   tags: [
     { text: 'Sales', at: [-0.86, 0.78, 0] },
     { text: 'Stock', at: [0.86, 0.84, 0] },
     { text: "Somebody's spreadsheet", at: [0.1, -0.92, 0.1] },
-    { text: 'Which one is right?', at: [0.02, 0.32, 0.4], white: true },
+    { text: 'Which one is right?', at: [0.02, 0.32, 0.4], person: true },
   ],
 };
 
@@ -41,13 +41,13 @@ export const chapters: Chapter[] = [
       ['SCD Type 2', 'Earlier versions are kept with their dates, so a past report can be reproduced.'],
       ['Row-level security', 'Each person sees only the records they are authorised to see.'],
     ],
-    link: ['Case study: Two teams, one month, three revenue numbers', '/case-studies/fabric-data-platform/'],
+    link: ['Use case: One platform in place of scattered sources', '/case-studies/#data-platform'],
     shape: 'layers',
     tags: [
       { text: 'As received', at: [-1.1, -0.3, 0.3] },
       { text: 'Cleaned', at: [-1.02, 0.25, 0.3] },
       { text: 'Ready to report', at: [-0.9, 0.92, 0] },
-      { text: 'Held for review', at: [1.15, 0.52, 0], white: true },
+      { text: 'Held for review', at: [1.15, 0.52, 0], person: true },
     ],
   },
   {
@@ -64,11 +64,11 @@ export const chapters: Chapter[] = [
       ['Utilization analytics', 'How working time is spent, and how much of it earns revenue.'],
       ['Management reporting', 'A month-end pack prepared without manual copying.'],
     ],
-    link: ['Case study: Month-end without the all-nighter', '/case-studies/financial-reporting/'],
+    link: ['Use case: Five systems, one set of KPIs', '/case-studies/#kpi-warehouse'],
     shape: 'months',
     tags: [
       { text: 'Target', at: [-1.22, 0.2, 0.17] },
-      { text: 'Ask why', at: [0.32, 0.2, 0.25], white: true },
+      { text: 'Ask why', at: [0.32, 0.2, 0.25], person: true },
     ],
   },
   {
@@ -85,12 +85,12 @@ export const chapters: Chapter[] = [
       ['Natural language processing', 'Free text, such as complaints, sorted by meaning.'],
       ['Optimization', 'The best plan within your limits on cost, time and stock.'],
     ],
-    link: ['Case study: Where car buyers go missing', '/case-studies/automotive-sales-funnel/'],
+    link: ['Use case: Seeing the next vacancy before it opens', '/case-studies/#workforce-planning'],
     shape: 'split',
     tags: [
       { text: 'Pays late', at: [-0.85, -0.74, 0.42] },
       { text: 'Pays on time', at: [0.85, -0.74, -0.42] },
-      { text: 'Too close to call', at: [0.1, 0.54, 0], white: true },
+      { text: 'Too close to call', at: [0.1, 0.54, 0], person: true },
     ],
   },
   {
@@ -107,12 +107,12 @@ export const chapters: Chapter[] = [
       ['Demand forecasting', 'Stock and staffing planned by product, location and week.'],
       ['Statistical modelling', 'Which factors drive a result, and by how much.'],
     ],
-    link: ['How I approach predictive analytics', '/solutions/#predictive-analytics'],
+    link: ['Use case: The right stock for a jewellery shop', '/case-studies/#jewellery-stock'],
     shape: 'cone',
     tags: [
       { text: 'Actual results', at: [-0.95, 0.36, 0] },
       { text: 'Forecast range', at: [0.85, 0.72, 0] },
-      { text: 'You decide here', at: [-0.15, -0.44, 0], white: true },
+      { text: 'You decide here', at: [-0.15, -0.44, 0], person: true },
     ],
   },
   {
@@ -129,11 +129,11 @@ export const chapters: Chapter[] = [
       ['Defect detection', 'Scratches, dents and missing parts, found on the production line.'],
       ['Deep learning', 'Networks that learn from examples when a rule would be too complex to write.'],
     ],
-    link: ['Case study: Nobody can look at every shelf photo', '/case-studies/retail-computer-vision/'],
+    link: ['Use case: Spotting the missing helmet', '/case-studies/#helmet-detection'],
     shape: 'shelf',
     tags: [
       { text: 'Recognised', at: [-0.88, 1.08, 0.17] },
-      { text: 'Sent to a reviewer', at: [0.52, 0.56, 0.4], white: true },
+      { text: 'Sent to a reviewer', at: [0.52, 0.56, 0.4], person: true },
     ],
   },
   {
@@ -150,12 +150,12 @@ export const chapters: Chapter[] = [
       ['Prompt engineering', 'Standing instructions, versioned and tested like software.'],
       ['Access rights', 'Existing permissions apply, so nobody gains access to a restricted file.'],
     ],
-    link: ['Case study: The policy everyone quotes and nobody can find', '/case-studies/knowledge-assistant/'],
+    link: ['Use case: A dashboard that takes questions', '/case-studies/#dashboard-copilot'],
     shape: 'answer',
     tags: [
       { text: 'Your documents', at: [-0.95, 1.1, 0] },
       { text: 'The answer', at: [0.76, -0.74, 0.7] },
-      { text: 'The cited passage', at: [0.05, 0.52, -0.3], white: true },
+      { text: 'The cited passage', at: [0.05, 0.52, -0.3], person: true },
     ],
   },
   {
@@ -172,13 +172,13 @@ export const chapters: Chapter[] = [
       ['Human in the loop', 'The point where a person approves, amends or rejects.'],
       ['Action log', 'A record of what was done, when and why, available for audit.'],
     ],
-    link: ['Case study: Price the job before they call someone else', '/case-studies/manufacturing-quotation/'],
+    link: ['Use case: An AI agent that works from live data', '/case-studies/#ai-agent'],
     shape: 'relay',
     tags: [
       { text: 'Read', at: [-0.95, 0.24, 0] },
       { text: 'Look up', at: [0.92, 0.5, -0.95] },
       { text: 'Draft', at: [0.95, 0.24, 0] },
-      { text: 'Approval required', at: [0, -0.26, 0.95], white: true },
+      { text: 'Approval required', at: [0, -0.26, 0.95], person: true },
     ],
   },
   {
@@ -195,12 +195,12 @@ export const chapters: Chapter[] = [
       ['Monitoring', 'Live results compared with the expected ones.'],
       ['AI governance', 'Who owns the model, what it may do, and who reviews it.'],
     ],
-    link: ['Case study: The prompt fix that broke something else', '/case-studies/ai-evaluation/'],
+    link: ['Design: The prompt fix that broke something else', '/case-studies/ai-evaluation/'],
     shape: 'band',
     tags: [
       { text: 'Expected range', at: [-0.8, 0.62, 0] },
       { text: 'Live results', at: [-0.8, 0.22, 0.12] },
-      { text: 'Owner alerted', at: [0.62, 0.72, 0.12], white: true },
+      { text: 'Owner alerted', at: [0.62, 0.72, 0.12], person: true },
     ],
   },
   {
@@ -218,7 +218,7 @@ export const chapters: Chapter[] = [
       { text: 'Numbers', at: [-1.1, 0.75, 0.4] },
       { text: 'Forecasts', at: [0.2, 0.78, -1.1] },
       { text: 'Documents', at: [1.15, -0.05, 0.1] },
-      { text: 'Your decision', at: [0, 0.48, 0], white: true },
+      { text: 'Your decision', at: [0, 0.48, 0], person: true },
     ],
   },
 ];
