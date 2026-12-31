@@ -31,8 +31,9 @@ in float heat, near;
 out vec4 color;
 void main() {
   float alpha = smoothstep(0.5, 0.15, length(gl_PointCoord - 0.5)) * near * 0.62;
-  float grey = heat > 1.5 ? 1.0 : mix(0.34, 0.93, heat);
-  color = vec4(vec3(grey, grey * 1.006, grey * 1.018) * alpha, alpha);
+  float grey = mix(0.34, 0.93, heat);
+  // Light grey adds up to a glow. Maroon covers what is behind it, or a dense spot would turn pink.
+  color = heat > 1.5 ? vec4(vec3(0.74, 0.12, 0.24) * alpha, alpha) : vec4(vec3(grey, grey * 0.985, grey * 0.985) * alpha, 0.0);
 }`;
 
 /** Puts the labels of the view on show where their particles are. */
@@ -73,7 +74,7 @@ export async function startScene(viewer: HTMLElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   const at = Object.fromEntries(['morph', 'time', 'size', 'turn', 'scale'].map((name) => [name, gl.getUniformLocation(program, name)]));
   const attribute = (name: string, width: number, buffer: WebGLBuffer, stride = 0, offset = 0) => {
@@ -93,8 +94,8 @@ export async function startScene(viewer: HTMLElement) {
     if (!made.has(name)) {
       const points = Array.from({ length: count }, (_, i) => shapes[name](i, count));
       const data = new Float32Array(count * 7);
-      // White particles come first in every form, so the same ones travel from picture to picture.
-      [...points.filter((p) => p[3] > 1.5), ...points.filter((p) => p[3] <= 1.5)].forEach((p, i) => data.set(p as number[], i * 7));
+      // The particles that mark a person come last, so they lie on top and the same ones travel from picture to picture.
+      [...points.filter((p) => p[3] <= 1.5), ...points.filter((p) => p[3] > 1.5)].forEach((p, i) => data.set(p as number[], i * 7));
       made.set(name, upload(data));
     }
     return made.get(name)!;
