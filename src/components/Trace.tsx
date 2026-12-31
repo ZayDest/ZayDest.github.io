@@ -38,7 +38,7 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
           {routes.map(({ name }, i) => (
             <label
               key={name}
-              className="flex min-h-11 cursor-pointer items-center rounded-lg border border-line bg-bg px-4 py-2 leading-snug font-medium text-muted hover:border-edge hover:text-text has-checked:border-solid has-checked:bg-solid has-checked:text-on-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-3"
+              className="flex min-h-11 cursor-pointer items-center rounded-lg border border-line bg-bg px-4 py-2 leading-snug font-medium text-muted hover:border-edge hover:text-text has-checked:border-accent has-checked:bg-solid has-checked:text-on-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-3"
             >
               <input type="radio" name={group} checked={i === picked} onChange={() => setPicked(i)} className="sr-only" />
               {name}

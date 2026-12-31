@@ -24,7 +24,7 @@ export default function Qubit() {
         <ellipse cx="130" cy="130" rx="100" ry="26" className="stroke-edge" strokeWidth="1.5" />
         <path d="M130 30V230" className="stroke-edge" strokeWidth="1.5" />
         <path d={`M130 130L${tip.x} ${tip.y}`} className="stroke-text" strokeWidth="3" strokeLinecap="round" />
-        <circle cx={tip.x} cy={tip.y} r="8" className="fill-solid" />
+        <circle cx={tip.x} cy={tip.y} r="8" className="fill-accent" />
         <g className="fill-muted" fontSize="17" fontWeight="600" textAnchor="middle">
           <text x="130" y="20">0</text>
           <text x="130" y="254">1</text>
