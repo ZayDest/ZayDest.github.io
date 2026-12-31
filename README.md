@@ -33,7 +33,7 @@ You can make any of these edits on github.com with the pencil button. Every chan
 | The animated story on the home page | `src/data/story.ts` |
 | The use cases you have solved | `src/data/useCases.ts` |
 | Skills and research interests | `src/data/expertise.ts` |
-| Roles and dates | `src/data/journey.ts` |
+| Roles, mentoring, education and certifications | `src/data/journey.ts` |
 | Quantum AI sources and plans | `src/data/quantum.ts` |
 | Planned lab research | `src/data/plans.ts` |
 
