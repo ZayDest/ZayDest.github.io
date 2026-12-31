@@ -34,7 +34,7 @@ const { Content, headings } = await render(entry);
   </section>
 
   <section class="wrap section" aria-labelledby="flow">
-    <Head id="flow" title="Architecture and data flow" text="Follow the normal route, then see what happens when something goes wrong. The white step is where a person decides." />
+    <Head id="flow" title="Architecture and data flow" text="Follow the normal route, then see what happens when something goes wrong. The maroon step is where a person decides." />
     <Trace client:visible legend="Choose a route" {...diagram} />
   </section>
 
@@ -48,9 +48,9 @@ const { Content, headings } = await render(entry);
 
   <section class="border-t border-line bg-surface">
     <div class="wrap section" aria-labelledby="next">
-      <Head id="next" title="More case studies" link={['See all eight', '/case-studies/']} />
+      <Head id="next" title="More designs" link={['See all eight', '/case-studies/#designs']} />
       <ul class="grid gap-5 sm:grid-cols-2 wide:grid-cols-3 wide:gap-6 sm:max-wide:[&>li:last-child]:hidden">
-        {next.map((other) => <CaseCard entry={other} />)}
+        {next.map(({ id, data }) => <CaseCard href={`/case-studies/${id}/`} shape={data.shape} title={data.hook} text={data.title} foot={statuses[data.status][0]} />)}
       </ul>
     </div>
   </section>
