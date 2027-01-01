@@ -34,11 +34,11 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
     <div className="panel p-5 sm:p-7">
       <fieldset>
         <legend className="mb-3 text-[0.9375rem] text-muted">{legend}</legend>
-        <div className="flex flex-col gap-2 md:flex-row md:flex-wrap">
+        <div className="grid gap-2 wide:auto-cols-fr wide:grid-flow-col">
           {routes.map(({ name }, i) => (
             <label
               key={name}
-              className="flex min-h-11 cursor-pointer items-center rounded-lg border border-line bg-bg px-4 py-2 leading-snug font-medium text-muted hover:border-edge hover:text-text has-checked:border-text has-checked:bg-raised has-checked:text-text forced-colors:has-checked:bg-[Highlight] has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-text"
+              className="flex min-h-14 cursor-pointer items-center rounded-xl border border-line bg-bg px-5 py-3 leading-snug font-medium text-muted hover:border-edge hover:text-text has-checked:brick has-checked:border-transparent has-checked:bg-text has-checked:text-bg forced-colors:has-checked:bg-[Highlight] has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-text"
             >
               <input type="radio" name={group} checked={i === picked} onChange={() => setPicked(i)} className="sr-only" />
               {name}
@@ -56,19 +56,19 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
             {routes.map((route) => (
               <path key={route.name} d={path(route.steps.map(({ at }) => nodes[at]))} className="stroke-edge" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
             ))}
-            <path d={path(stops)} className="stroke-faint" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-            <path d={path(stops)} className="flow stroke-text" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d={path(stops)} className="stroke-bg" strokeWidth="10" vectorEffect="non-scaling-stroke" />
+            <path d={path(stops)} className="flow stroke-text" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           </svg>
-          <div className={`relative grid auto-rows-[5.25rem] ${across[columns.length]}`}>
+          <div className={`relative grid auto-rows-[6rem] ${across[columns.length]}`}>
             {Object.entries(nodes).map(([id, stop]) => {
               const on = stops.includes(stop);
               const look = !on
-                ? 'border-line bg-surface text-faint'
+                ? 'border-line bg-bg text-faint'
                 : stop.person
-                  ? 'border-solid bg-solid font-semibold text-on-solid'
-                  : 'border-faint bg-raised font-medium text-text';
+                  ? 'brick border-transparent bg-solid font-semibold text-on-solid'
+                  : 'brick border-transparent bg-text font-semibold text-bg';
               return (
-                <div key={id} className={`mx-[8%] my-3.5 flex items-center justify-center gap-1.5 rounded-lg border px-2 text-center text-sm leading-tight transition-colors duration-300 ${look} ${column[stop.col]} ${row[stop.row]}`}>
+                <div key={id} className={`${stop.person ? 'mx-[3%] my-2.5' : 'mx-[8%] my-3.5'} flex items-center justify-center gap-1.5 rounded-lg border px-2 text-center text-[0.9375rem] leading-tight transition-colors duration-300 ${look} ${column[stop.col]} ${row[stop.row]}`}>
                   <span>{stop.person && <Person />}{stop.label}</span>
                 </div>
               );
@@ -81,11 +81,11 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
         {steps.map(({ at, text }, i) => (
           <li
             key={at}
-            className={`relative pb-6 pl-10 before:absolute before:top-7 before:bottom-0 before:left-[0.8125rem] before:w-px before:bg-edge last:pb-0 last:before:hidden wide:row-start-1 wide:px-3 wide:pb-0 wide:before:hidden ${column[nodes[at].col]}`}
+            className={`relative pb-8 pl-14 before:absolute before:top-9 before:bottom-0 before:left-[1.0625rem] before:w-0.5 before:bg-edge last:pb-0 last:before:hidden wide:row-start-1 wide:px-3 wide:pb-0 wide:before:hidden ${column[nodes[at].col]}`}
           >
             <span
               aria-hidden="true"
-              className={`absolute top-0 left-0 grid size-[1.6875rem] place-items-center rounded-full border text-xs font-semibold wide:hidden ${nodes[at].person ? 'border-solid bg-solid text-on-solid' : 'border-edge bg-raised text-text'}`}
+              className={`brick absolute top-0 left-0 grid size-9 place-items-center rounded-lg text-sm font-semibold wide:hidden ${nodes[at].person ? 'bg-solid text-on-solid' : 'bg-text text-bg'}`}
             >
               {nodes[at].person ? <Person className="" /> : i + 1}
             </span>

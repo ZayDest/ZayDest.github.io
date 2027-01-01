@@ -32,14 +32,14 @@ export default function EnquiryForm({ email, linkedin, services }: Props) {
     const link = mailLink(email, enquiry);
     if (link) {
       location.href = link;
-      setStatus(`Your email app should open with the message filled in. It isn't sent until you press send there. If nothing opened, copy the text below and email it to ${email}.`);
+      setStatus(`Your email app should open with the message filled in. It is not sent until you press send there. If nothing opened, copy the text below and email it to ${email}.`);
     } else setStatus(`This is too long to pass to an email app safely. Copy the text below and email it to ${email}.`);
   };
 
   const copy = async () => {
     const enquiry = read();
     if (!enquiry) return;
-    const how = email ? `Paste it into an email to ${email}.` : "Paste it into a LinkedIn message to me. If we aren't connected yet, send a request first.";
+    const how = email ? `Paste it into an email to ${email}.` : "Paste it into a LinkedIn message to me. If we are not connected yet, send a request first.";
     try {
       await navigator.clipboard.writeText(`${enquiry.subject}\n\n${enquiry.body}`);
       setStatus(`Copied. Nothing has been sent yet. ${how}`);
@@ -51,37 +51,44 @@ export default function EnquiryForm({ email, linkedin, services }: Props) {
   // Without an email address, the way to LinkedIn is the main action once there is something to paste.
   const next = !email && text;
 
-  return (
-    <form ref={form} className="panel grid content-start gap-x-6 gap-y-5 p-5 sm:grid-cols-2 sm:p-8" onSubmit={(event) => { event.preventDefault(); if (email) open(); else copy(); }}>
-      <p className="text-[0.9375rem] leading-normal text-muted sm:col-span-2">{service && <>About <strong className="font-semibold text-text">{service}</strong>. </>}Only the first two fields are needed. The rest helps me prepare.</p>
-      {fields.map((field) => {
-        const hint = 'hint' in field ? `${field.name}-hint` : undefined;
-        const required = 'required' in field;
-        const shared = { id: field.name, name: field.name, required, 'aria-describedby': hint, className: 'field mt-1.5' };
-        return (
-          <div key={field.name} className={'long' in field ? 'sm:col-span-2' : ''}>
-            <label htmlFor={field.name} className="text-[0.9375rem] font-medium">{field.label}</label>
-            {'options' in field ? (
-              <select {...shared} value={engagement} onChange={(event) => setEngagement(event.target.value)}>
-                <option value="">Not sure yet</option>
-                {field.options.map((option) => <option key={option}>{option}</option>)}
-              </select>
-            ) : 'long' in field ? (
-              <textarea {...shared} rows={5} />
-            ) : (
-              <input {...shared} type={'type' in field ? field.type : 'text'} autoComplete={'autoComplete' in field ? field.autoComplete : undefined} />
-            )}
-            {'hint' in field && <p id={hint} className="mt-1.5 text-sm text-faint">{field.hint}</p>}
-          </div>
-        );
-      })}
+  const row = (field: (typeof fields)[number]) => {
+    const hint = 'hint' in field ? `${field.name}-hint` : undefined;
+    const required = 'required' in field;
+    const shared = { id: field.name, name: field.name, required, 'aria-describedby': hint, className: 'field mt-1.5' };
+    return (
+      <div key={field.name} className={'options' in field ? 'sm:col-span-2' : ''}>
+        <label htmlFor={field.name} className="text-[0.9375rem] font-medium">{field.label}</label>
+        {'options' in field ? (
+          <select {...shared} value={engagement} onChange={(event) => setEngagement(event.target.value)}>
+            <option value="">Not sure yet</option>
+            {field.options.map((option) => <option key={option}>{option}</option>)}
+          </select>
+        ) : 'long' in field ? (
+          <textarea {...shared} rows={5} />
+        ) : (
+          <input {...shared} type={'type' in field ? field.type : 'text'} autoComplete={'autoComplete' in field ? field.autoComplete : undefined} />
+        )}
+        {'hint' in field && <p id={hint} className="mt-1.5 text-sm text-faint">{field.hint}</p>}
+      </div>
+    );
+  };
 
-      <div className="sm:col-span-2">
+  return (
+    <form ref={form} className="panel overflow-hidden" onSubmit={(event) => { event.preventDefault(); if (email) open(); else copy(); }}>
+      <div className="grid gap-5 p-5 sm:p-8">
+        <p className="leading-normal font-medium">{service && <>About <strong className="font-semibold">{service}</strong>. </>}Only the first two fields are needed.</p>
+        {fields.slice(0, 2).map(row)}
+      </div>
+      <div className="grid gap-x-6 gap-y-5 border-t border-line bg-bg p-5 sm:grid-cols-2 sm:p-8">
+        <p className="leading-normal text-muted sm:col-span-2">The rest helps me prepare.</p>
+        {fields.slice(2).map(row)}
+      </div>
+
+      <div className="border-t border-line p-5 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" className={`btn ${next ? 'btn-quiet' : 'btn-main'}`}>{email ? 'Open in my email app' : next ? 'Copy again' : 'Copy the message'}</button>
           {email && <button type="button" onClick={copy} className="btn btn-quiet">Copy it instead</button>}
         </div>
-        <p className="mt-3 text-sm text-faint">This site can't send or store anything you type.</p>
         {/* The answer appears right under the button that was pressed. */}
         <p role="status" className="mt-4 max-w-[60ch] font-medium empty:mt-0">{status}</p>
         {text && (

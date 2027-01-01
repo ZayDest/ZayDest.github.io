@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import type { Scene } from '../data/story.ts';
-import { forms } from '../lib/forms.ts';
+import Still from './Still.astro';
 /** One 3D picture with a long text. The last scenes belong to the chapters, and those before them to the opening. */
 interface Props { scenes: Scene[]; chapters: { id: string; name: string }[]; label: string }
 const { scenes, chapters, label } = Astro.props;
@@ -13,12 +12,12 @@ const { scenes, chapters, label } = Astro.props;
     <div data-chapter="0" class="-order-1 flex flex-col pt-3 pb-9 side:order-none side:col-start-1 side:min-h-[calc(100svh-4rem)] side:justify-center side:py-12"><slot name="opening" /></div>
 
     {/* The picture comes first on a phone, so it is whole on arrival. It stays in view and changes as the chapters pass. */}
-    <div class="sticky top-16 z-10 -order-2 -mx-[clamp(1.25rem,4vw,2rem)] bg-bg after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-bg after:to-transparent side:order-none side:col-start-2 side:row-span-3 side:row-start-1 side:mr-[calc((100vw-min(100vw,86rem))/-2-clamp(1.25rem,4vw,2rem))] side:-ml-10 side:in-[[data-theme=light]]:ml-0 side:h-[calc(100svh-4rem)] side:self-start side:after:hidden stacked:short:static stacked:short:after:hidden stacked:noscript:static">
+    <div class="sticky top-16 z-10 -order-2 -mx-[clamp(1.25rem,4vw,2rem)] bg-bg after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-bg after:to-transparent side:order-none side:col-start-2 side:row-span-3 side:row-start-1 side:mr-[calc((100vw-min(100vw,86rem))/-2-clamp(1.25rem,4vw,2rem))] side:-ml-10 side:h-[calc(100svh-4rem)] side:self-start side:after:hidden stacked:short:static stacked:short:after:hidden stacked:noscript:static">
       <div data-viewer={scenes[0].shape}>
         <div class="screen relative h-(--picture) w-full overflow-hidden side:h-[calc(100svh-6.5rem)]">
           {
             scenes.map(({ shape }, i) => (
-              <Image src={forms[shape]} alt="" quality={70} hidden={i > 0} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} widths={[480, 1000]} sizes="(width < 64rem) 60vw, 45rem" class="still absolute inset-0 size-full object-contain" />
+              <div class="still" hidden={i > 0}><Still shape={shape} first={i === 0} sizes="(width < 64rem) 60vw, 45rem" class="absolute inset-0 size-full object-contain" /></div>
             ))
           }
           <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
@@ -26,7 +25,7 @@ const { scenes, chapters, label } = Astro.props;
             scenes.map(({ shape, tags }, i) => (
               <div data-tags={shape} data-on={i === 0 ? '' : undefined} aria-hidden="true" class="pointer-events-none absolute inset-0 text-[clamp(0.8125rem,0.55rem+0.35vw,1.0625rem)] leading-none whitespace-nowrap">
                 {tags.map(({ text, at, person }) => (
-                  <span data-at={at.join()} class:list={['absolute top-0 left-0 rounded-md px-2 py-1.5 will-change-transform', person ? 'bg-[#8e1f37] font-semibold text-[#fff]' : 'bg-[#0e0809]/85 text-[#e6dcde]']}>{text}</span>
+                  <span data-at={at.join()} data-person={person} class:list={['absolute top-0 left-0 rounded-md px-2 py-1.5 will-change-transform', person ? 'bg-solid font-semibold text-on-solid' : 'bg-[#0e0809]/85 text-[#e6dcde] in-[[data-theme=light]]:bg-bg/80 in-[[data-theme=light]]:text-text']}>{text}</span>
                 ))}
               </div>
             ))

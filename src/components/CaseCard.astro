@@ -1,19 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import { ArrowRight } from '@lucide/astro';
-import { forms } from '../lib/forms.ts';
 import type { ShapeName } from '../lib/shapes.ts';
-interface Props { href: string; shape: ShapeName; title: string; text: string; foot: string }
-const { href, shape, title, text, foot } = Astro.props;
+import Picture from './Picture.astro';
+/** A picture standing on a block that says what it is about. */
+interface Props { href: string; shape: ShapeName; name?: string; title: string; text: string; foot: string }
+const { href, shape, name, title, text, foot } = Astro.props;
 ---
 
 <li>
-  <a href={href} class="card group flex h-full flex-col overflow-hidden">
-    <span data-card={shape} class="screen relative block aspect-[3/2] overflow-hidden border-b border-line">
-      <Image src={forms[shape]} alt="" quality={70} widths={[480, 1000]} sizes="(width < 40rem) 92vw, 36rem" class="size-full object-contain transition-transform duration-500 group-hover:scale-105" />
-      <canvas aria-hidden="true" class="absolute inset-0 size-full transition duration-500 group-hover:scale-105"></canvas>
-    </span>
-    <div class="flex flex-1 flex-col p-5 sm:p-6">
+  <a href={href} class="group flex h-full break-inside-avoid flex-col">
+    <Picture shape={shape} class="-mb-0.5 aspect-[3/2]" />
+    <div class="card relative flex flex-1 flex-col p-5 sm:p-6">
+      {name && <p class="mb-1.5 text-sm text-muted">{name}</p>}
       <h3 class="text-xl! leading-snug!">{title}</h3>
       <p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p>
       <span class="mt-auto flex items-end justify-between gap-4 pt-5 text-[0.9375rem] leading-snug font-medium">

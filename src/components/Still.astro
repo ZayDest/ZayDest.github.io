@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import { forms } from '../lib/forms.ts';
+import type { ShapeName } from '../lib/shapes.ts';
+/** The still of a 3D picture: one for the dark page, and one for the light page and for paper. */
+interface Props { shape: ShapeName; sizes: string; first?: boolean; class?: string }
+const { shape, sizes, first, class: more } = Astro.props;
+const shared = { alt: '', quality: 70, widths: [480, 1000], sizes };
+---
+
+{/* Only the one for the dark page is fetched at once. New visitors start there, and a browser skips a hidden lazy picture.
+    The other one has a white ground. Multiplied into the page it disappears on every screen, where a painted one shows as a box.
+    On paper it covers the one for the dark page, which is left for browsers that don't fetch a hidden picture for printing, such as Safari. */}
+<Image src={forms[shape]} {...shared} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} class:list={['in-[[data-theme=light]]:hidden print:scale-99', more]} />
+<Image src={forms[`${shape}-light`]} {...shared} loading="lazy" class:list={['mix-blend-multiply forced-colors:mix-blend-normal print:mix-blend-normal not-in-[[data-theme=light]]:not-print:hidden', more]} />
