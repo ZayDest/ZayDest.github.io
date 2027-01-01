@@ -217,7 +217,7 @@ const relay: Shape = () => {
     ...circle(n, r, (x, z, angle, i) => cube([x, i % 8 ? y : y + 0.03, z], i % 8 ? 0.05 : 0.085, { q: about(1, -angle), shade: i % 8 ? 0.6 : 1, how: 'turn', start: after(0.7), move: [0, -TAU / 4, 0] })),
     base(-r, 0), base(r, 0), base(0, -r),
     ...count(6, (i) => card([-r, y + 0.23 + i * 0.05, 0], [0.16, 0.12], { q: turned(0, 0.3 + (i % 3) * 0.16), shade: 0.75 + (i % 2) * 0.2, how: 'visit', start: after(2.8), move: [0, i * 0.02, 0], stay: 0.5 })),
-    ...[0, 1, 2].map((i) => drum([0, y + 0.22 + i * 0.13, -r], 0.17, 0.055, { shade: 0.5 + i * 0.16, how: 'visit', start: after(2.8), move: [0, i * 0.06, 0], stay: 0.5 })),
+    ...[0, 1, 2].map((i) => drum([0, y + 0.22 + i * 0.13, -r], 0.17, 0.055, { shade: 0.5 + i * 0.16, how: 'visit', start: after(2.8), move: [0, i * 0.02, 0], stay: 0.5 })),
     card([r, y + 0.42, 0], [0.19, 0.25], { q: page, shade: 0.95 }),
     ...[[0.24, 0.12], [0.24, 0.04], [0.14, -0.04]].map(([long, v], i) => rod(on(-0.13, v), on(long - 0.13, v), 0.014, { shade: 0.3, how: 'grow', start: after(0.7), move: [0, -1, 0], stay: 1.7 + i * 0.35 })),
     // The gate stands across the ring, so everything has to go through it. The stamp comes down first.
