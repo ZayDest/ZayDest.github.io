@@ -455,7 +455,7 @@ export function startScene(viewer: HTMLElement) {
   let quick = 0;
   let raised = -Infinity;
   let settled = false;
-  const drag = { x: 0, y: 0, held: false };
+  const drag = { x: 0, y: 0, held: false, left: 0, top: 0 };
 
   const show = (now: number) => {
     waiting = 0;
@@ -549,16 +549,21 @@ export function startScene(viewer: HTMLElement) {
   new MutationObserver(queue).observe(viewer, { attributeFilter: ['data-viewer'] });
 
   canvas.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary) return;
     drag.held = true;
+    [drag.left, drag.top] = [event.clientX, event.clientY];
     canvas.setPointerCapture(event.pointerId);
     queue();
   });
-  canvas.addEventListener('pointermove', ({ buttons, movementX, movementY }) => {
+  canvas.addEventListener('pointermove', ({ isPrimary, buttons, clientX, clientY }) => {
+    if (!isPrimary) return;
     // Only the main button turns the picture. After a right-click some browsers never report the release.
     drag.held &&= buttons === 1;
     if (!drag.held) return;
-    drag.x += movementX * 0.007;
-    drag.y = Math.max(-0.5, Math.min(0.9, drag.y + movementY * 0.005));
+    // Measured from the last position, because iPhones before iOS 17 don't report movementX.
+    drag.x += (clientX - drag.left) * 0.007;
+    drag.y = Math.max(-0.5, Math.min(0.9, drag.y + (clientY - drag.top) * 0.005));
+    [drag.left, drag.top] = [clientX, clientY];
   });
   for (const event of ['pointerup', 'pointercancel']) canvas.addEventListener(event, () => { drag.held = false; queue(); });
 
