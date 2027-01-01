@@ -11,6 +11,9 @@ export default function EnquiryForm({ email, linkedin, services }: Props) {
   const [service, setService] = useState('');
   const [text, setText] = useState('');
   const [status, setStatus] = useState('');
+  const answer = useRef<HTMLParagraphElement>(null);
+  // Enter in one of the first fields submits as well, and then the answer can be far below the window.
+  useEffect(() => { if (status) answer.current?.scrollIntoView({ block: 'nearest' }); }, [status]);
 
   // Links from the solutions page arrive as /contact/?type=Project%20implementation&about=Computer%20vision
   useEffect(() => {
@@ -90,7 +93,7 @@ export default function EnquiryForm({ email, linkedin, services }: Props) {
           {email && <button type="button" onClick={copy} className="btn btn-quiet">Copy it instead</button>}
         </div>
         {/* The answer appears right under the button that was pressed. */}
-        <p role="status" className="mt-4 max-w-[60ch] font-medium empty:mt-0">{status}</p>
+        <p ref={answer} role="status" className="mt-4 max-w-[60ch] scroll-mb-24 font-medium empty:mt-0">{status}</p>
         {text && (
           <>
             {next && <a className="btn btn-main mt-4" href={linkedin} rel="noopener me" target="_blank">Open my LinkedIn</a>}

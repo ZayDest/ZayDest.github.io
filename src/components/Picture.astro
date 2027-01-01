@@ -3,14 +3,15 @@ import { foot, type ShapeName } from '../lib/shapes.ts';
 import Still from './Still.astro';
 /** A 3D picture without a frame. It stands on the lower edge of its place, so whatever follows carries it. It moves while it is in view, and leans towards a mouse. */
 interface Props { shape: ShapeName; sizes?: string; class?: string | (string | undefined | false)[] }
-const { shape, sizes = '(width < 40rem) 92vw, 27rem', class: more } = Astro.props;
+const { shape, sizes = '(width < 40rem) 92vw, (width < 64rem) 47vw, 27rem', class: more } = Astro.props;
 // A class from the list in global.css, because the security policy allows no styles in the markup.
 const down = `translate-y-[${Math.round(foot(shape) * 100)}%]`;
 ---
 
-<span data-card={shape} class:list={['screen relative block overflow-hidden', more]}>
-  {/* What moves is a layer of its own, and the light still is multiplied into it. So it needs the colour of the page as well. */}
-  <span class:list={['absolute inset-0 origin-bottom bg-bg transition-transform duration-500 group-hover:scale-105', down]}>
+<span data-card={shape} class:list={['screen relative block overflow-hidden short:max-h-[75svh]', more]}>
+  {/* What moves is a layer of its own, and the light still is multiplied into it. So it needs the colour of the page as well, also a little
+      above the picture, or a fine light line shows there. */}
+  <span class:list={['absolute inset-0 origin-bottom bg-bg before:absolute before:inset-x-0 before:-top-1 before:h-2 before:bg-bg transition-transform duration-500 group-hover:scale-105', down]}>
     <Still shape={shape} sizes={sizes} class="absolute inset-0 size-full object-contain object-bottom" />
     <canvas aria-hidden="true" class="absolute inset-0 size-full"></canvas>
   </span>
