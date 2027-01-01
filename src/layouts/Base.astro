@@ -53,7 +53,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
 
     <header class="sticky top-0 z-20 border-b border-line bg-bg">
       <div class="wrap flex h-16 items-center gap-2">
-        <a href="/" class="mr-auto flex min-h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
+        <a href="/" class="mr-auto flex min-h-11 min-w-0 items-center gap-2.5 overflow-hidden font-semibold tracking-tight whitespace-nowrap">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" class="shrink-0 max-[22rem]:hidden">
             <path d="M1.5 18H7c5 0 4.5-11 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55" />
             <circle cx="18.5" cy="7" r="3.7" class="fill-accent" />
