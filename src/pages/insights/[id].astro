@@ -29,7 +29,7 @@ const schema = {
 
 <Base title={`${title} | Abdul Zaid`} description={summary} type="article" schema={schema} noindex={draft}>
   <article>
-    <header class="glow border-b border-line">
+    <header class="border-b border-line">
       <div class="wrap pt-12 pb-12 wide:pt-16">
         {draft && <p class="mb-6 inline-block rounded-lg border border-edge px-3.5 py-2 text-sm font-medium">Draft. Visitors can't see this until you set draft to false.</p>}
         <p class="flex flex-wrap gap-x-5 text-[0.9375rem] text-muted"><span>{topic}</span><time datetime={day}>{formatDate(published)}</time><span>{readingTime(entry.body)}</span></p>
