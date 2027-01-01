@@ -2,6 +2,9 @@
 title: Teaching a network to forge handwriting
 summary: Training two networks against each other until one can draw digits that the other struggles to tell from real ones.
 field: Generative models
+order: 2
+shape: gate
+caption: "Random noise goes in and something like handwriting comes out. A person judged the result by eye."
 date: 2022-12-12
 repo: https://github.com/ZayDest/Handwritten_Digit_GAN
 data: MNIST, split into 50,000 training, 10,000 validation and 10,000 test images
