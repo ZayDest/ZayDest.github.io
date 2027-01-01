@@ -14,13 +14,13 @@ export async function getStaticPaths() {
   return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, next: [1, 2, 3].map((n) => all[(i + n) % all.length]) } }));
 }
 const { entry, next } = Astro.props;
-const { title, hook, summary, industry, status, stack, shape, diagram } = entry.data;
+const { title, hook, summary, industry, status, stack, shape, caption, diagram } = entry.data;
 const [label, meaning] = statuses[status];
 const { Content, headings } = await render(entry);
 ---
 
-<Base title={`${title} | Abdul Zaid`} description={summary}>
-  <PageHead shape={shape} title={hook} lead={summary} text={title} />
+<Base title={`${title} | Abdul Zaid`} description={`${label}: ${summary}`}>
+  <PageHead shape={shape} name={`${label}: ${title}`} title={hook} lead={summary} text={caption} />
 
   <section class="wrap" aria-label="At a glance">
     <dl class="panel grid gap-x-10 gap-y-6 p-6 sm:p-8 wide:grid-cols-[1.5fr_1fr_1.5fr] [&_dt]:text-sm [&_dt]:text-faint">
@@ -34,8 +34,8 @@ const { Content, headings } = await render(entry);
   </section>
 
   <section class="wrap section" aria-labelledby="flow">
-    <Head id="flow" title="Architecture and data flow" text="Follow the normal route, then see what happens when something goes wrong. The maroon step is where a person decides." />
-    <Trace client:visible legend="Choose a route" {...diagram} />
+    <Head id="flow" title="Architecture and data flow" text="Follow the normal route, then choose the other one to see what happens when something goes wrong. Wherever a person decides, the step is maroon." />
+    <div data-rise><Trace client:visible legend="Choose a route" {...diagram} /></div>
   </section>
 
   <article class="wrap grid gap-x-16 gap-y-10 pb-[clamp(3.25rem,2rem+5vw,6rem)] wide:grid-cols-[15rem_1fr]">
@@ -46,8 +46,8 @@ const { Content, headings } = await render(entry);
     </div>
   </article>
 
-  <section class="border-t border-line bg-surface">
-    <div class="wrap section" aria-labelledby="next">
+  <section class="border-t border-line bg-surface" aria-labelledby="next">
+    <div class="wrap section">
       <Head id="next" title="More designs" link={['See all eight', '/case-studies/#designs']} />
       <ul class="grid gap-5 sm:grid-cols-2 wide:grid-cols-3 wide:gap-6 sm:max-wide:[&>li:last-child]:hidden">
         {next.map(({ id, data }) => <CaseCard href={`/case-studies/${id}/`} shape={data.shape} title={data.hook} text={data.title} foot={statuses[data.status][0]} />)}
