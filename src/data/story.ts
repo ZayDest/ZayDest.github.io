@@ -178,7 +178,7 @@ export const chapters: Chapter[] = [
     link: ['Use case: An AI agent that works from live data', '/case-studies/#ai-agent'],
     shape: 'relay',
     tags: [
-      { text: 'Reads', at: [-1.02, -0.27, 0] },
+      { text: 'Reads', at: [-1.02, -0.12, 0] },
       { text: 'Drafts', at: [1.02, -0.05, 0] },
       { text: 'Approval required', at: [0, -0.15, 1.02], person: true },
     ],

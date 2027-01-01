@@ -120,7 +120,7 @@ export const useCases: UseCase[] = [
     more: ['How I would test an AI feature before release', '/case-studies/ai-evaluation/'],
     shape: 'relay',
     tags: [
-      { text: 'Live data', at: [0, -0.17, -1.02] },
+      { text: 'Live data', at: [0, -0.06, -1.02] },
       { text: 'Analysis', at: [1.02, -0.05, 0] },
       { text: 'People decide', at: [0, -0.15, 1.02], person: true },
     ],
@@ -143,7 +143,7 @@ export const useCases: UseCase[] = [
     more: ['How I approach predictive analytics', '/solutions/#predictive-analytics'],
     shape: 'crew',
     tags: [
-      { text: 'Plan for this role', at: [0, 0.215, -0.23], person: true },
+      { text: 'Plan for this role', at: [0, 1.03, -0.42], person: true },
     ],
   },
   {
