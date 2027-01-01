@@ -64,7 +64,7 @@ export default function Qubit() {
         <p role="status" className="mt-3 min-h-[3.2em] text-[0.9375rem] text-muted">
           {seen.runs === 0
             ? 'No measurements yet. The upright line marks what theory predicts.'
-            : `The bar is your result: 1 in ${percent(share)} of ${seen.runs.toLocaleString('en-GB')} ${seen.runs === 1 ? 'measurement' : 'measurements'}. The upright line is what theory predicts. At this many runs, an estimate is typically off by about ${(error * 100).toFixed(1)} percentage points.`}
+            : `The bar is your result: ${percent(share)} of ${seen.runs.toLocaleString('en-GB')} ${seen.runs === 1 ? 'measurement' : 'measurements'} read 1. The upright line is what theory predicts. At this many runs, an estimate is typically off by about ${(error * 100).toFixed(1)} percentage points.`}
         </p>
       </div>
     </div>
