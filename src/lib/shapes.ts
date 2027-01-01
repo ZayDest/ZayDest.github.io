@@ -387,7 +387,7 @@ const funnel: Shape = () => [
   ball([0, ground + 0.21, 0], 0.2, { person: true, rough: 0.18 }),
 ];
 
-/** Every version of a report is kept, like folders in a drawer. One older folder explains what changed. */
+/** Every version of a record is kept, like folders in a drawer. One of them needs a person to decide. */
 const shells: Shape = () => count(6, (i) => i).flatMap((i) => {
   const [y, z] = [ground + 0.42 + i * 0.13, 0.75 - i * 0.3], look: Look = { q: upright, shade: 0.96 - i * 0.15, rough: 0.42 };
   return [
