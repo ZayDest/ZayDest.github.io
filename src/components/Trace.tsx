@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { Diagram, Stop } from '../lib/diagram.ts';
 
 const column = ['wide:col-start-1', 'wide:col-start-2', 'wide:col-start-3', 'wide:col-start-4', 'wide:col-start-5', 'wide:col-start-6'];
@@ -26,13 +26,16 @@ type Props = Diagram & { legend: string };
 export default function Trace({ legend, columns, nodes, routes }: Props) {
   const group = useId();
   const [picked, setPicked] = useState(0);
+  const set = useRef<HTMLFieldSetElement>(null);
+  // On a slow line somebody may have chosen before this was ready.
+  useEffect(() => { setPicked(Math.max(0, [...set.current!.querySelectorAll('input')].findIndex(({ checked }) => checked))); }, []);
   const { steps } = routes[picked];
   const stops = steps.map(({ at }) => nodes[at]);
   const rows = Math.max(...Object.values(nodes).map((stop) => stop.row)) + 1;
 
   return (
     <div className="panel p-5 sm:p-7">
-      <fieldset>
+      <fieldset ref={set}>
         <legend className="mb-3 text-[0.9375rem] text-muted">{legend}</legend>
         <div className="grid gap-2 wide:auto-cols-fr wide:grid-flow-col">
           {routes.map(({ name }, i) => (
