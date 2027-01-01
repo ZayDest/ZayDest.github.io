@@ -31,7 +31,7 @@ export const mentoring = {
 
 export const education: { degree: string; at: string; link?: [string, string] }[] = [
   { degree: "Master's degree in Data Science", at: 'Christ University, Bengaluru' },
-  { degree: 'BSc (Hons) in Physics', at: 'Jamia Millia Islamia, New Delhi', link: ['My quantum AI research', '/quantum-ai/'] },
+  { degree: 'BSc (Hons) in Physics', at: 'Jamia Millia Islamia, New Delhi', link: ['My interest in quantum AI', '/quantum-ai/'] },
 ];
 
 /** The name as it appears on the certificate, and who issued it. */

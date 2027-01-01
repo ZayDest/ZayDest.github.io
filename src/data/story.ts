@@ -1,6 +1,6 @@
 import type { ShapeName } from '../lib/shapes.ts';
 
-/** A label in the 3D picture, at a point in the form's own space. One of them marks where a person comes in. */
+/** A label in the 3D picture, at a point in the picture's own space. One of them marks where a person comes in. */
 type Tag = { text: string; at: [x: number, y: number, z: number]; person?: true };
 export type Scene = { shape: ShapeName; tags: Tag[] };
 type Chapter = Scene & {
@@ -13,16 +13,21 @@ type Chapter = Scene & {
   link: [label: string, href: string];
 };
 
+/** The picture beside the name. */
+export const first: Scene = {
+  shape: 'gate',
+  tags: [{ text: 'Your decision', at: [1.06, 0.16, 0], person: true }],
+};
+
 export const opening: Scene & { title: string; lead: string; text: string } = {
   title: 'From dust to decision',
-  lead: "Sales in one system, stock in another, the rest in somebody's spreadsheet. Most projects start here, so this page does too.",
+  lead: "Sales in one system, stock in another, the rest in somebody's spreadsheet. Most projects start here, so this story does too.",
   text: 'As you scroll, nine steps show how I take that data to a decision you can defend. Maroon marks each point where a person stays in control.',
   shape: 'dust',
   tags: [
-    { text: 'Sales', at: [-0.86, 0.78, 0] },
-    { text: 'Stock', at: [0.86, 0.84, 0] },
-    { text: "Somebody's spreadsheet", at: [0.1, -0.92, 0.1] },
-    { text: 'Which one is right?', at: [0.02, 0.32, 0.4], person: true },
+    { text: 'Sales', at: [-1.06, 0.94, 0] },
+    { text: 'Stock', at: [1.08, 0.96, -0.12] },
+    { text: 'Which is right?', at: [0.03, 0.36, 0.2], person: true },
   ],
 };
 
@@ -36,18 +41,17 @@ export const chapters: Chapter[] = [
       'A record that fails a quality check is held for review, with the reason attached. Everything else continues, so one faulty entry does not delay the morning reports.',
     ],
     terms: [
-      ['Lakehouse', 'A single store for files and tables, built on Microsoft Fabric and OneLake.'],
+      ['Lakehouse', 'A single store for files and tables, on Microsoft Fabric or the cloud you already use.'],
       ['Data pipelines', 'PySpark and SQL processes that load only what has changed and report any failure.'],
       ['SCD Type 2', 'Earlier versions are kept with their dates, so a past report can be reproduced.'],
-      ['Row-level security', 'Each person sees only the records they are authorised to see.'],
+      ['Row-level security', 'Each person sees only the records they are authorized to see.'],
     ],
     link: ['Use case: One platform in place of scattered sources', '/case-studies/#data-platform'],
     shape: 'layers',
     tags: [
-      { text: 'As received', at: [-1.1, -0.3, 0.3] },
-      { text: 'Cleaned', at: [-1.02, 0.25, 0.3] },
-      { text: 'Ready to report', at: [-0.9, 0.92, 0] },
-      { text: 'Held for review', at: [1.15, 0.52, 0], person: true },
+      { text: 'As received', at: [-1.25, -0.92, 0.72] },
+      { text: 'Ready to report', at: [-0.96, 0.66, 0.5] },
+      { text: 'Held for review', at: [1.14, 0.25, -0.81], person: true },
     ],
   },
   {
@@ -67,8 +71,8 @@ export const chapters: Chapter[] = [
     link: ['Use case: Five systems, one set of KPIs', '/case-studies/#kpi-warehouse'],
     shape: 'months',
     tags: [
-      { text: 'Target', at: [-1.22, 0.2, 0.17] },
-      { text: 'Ask why', at: [0.32, 0.2, 0.25], person: true },
+      { text: 'Target', at: [-1.42, 0.12, 0.2] },
+      { text: 'Ask why', at: [0.35, -0.21, 0.1], person: true },
     ],
   },
   {
@@ -88,9 +92,9 @@ export const chapters: Chapter[] = [
     link: ['Use case: Seeing the next vacancy before it opens', '/case-studies/#workforce-planning'],
     shape: 'split',
     tags: [
-      { text: 'Pays late', at: [-0.85, -0.74, 0.42] },
-      { text: 'Pays on time', at: [0.85, -0.74, -0.42] },
-      { text: 'Too close to call', at: [0.1, 0.54, 0], person: true },
+      { text: 'Pays late', at: [-0.82, 0.12, 0] },
+      { text: 'Pays on time', at: [0.84, 0.18, 0] },
+      { text: 'Too close to call', at: [0, -1.12, 0.34], person: true },
     ],
   },
   {
@@ -110,9 +114,9 @@ export const chapters: Chapter[] = [
     link: ['Use case: The right stock for a jewellery shop', '/case-studies/#jewellery-stock'],
     shape: 'cone',
     tags: [
-      { text: 'Actual results', at: [-0.95, 0.36, 0] },
-      { text: 'Forecast range', at: [0.85, 0.72, 0] },
-      { text: 'You decide here', at: [-0.15, -0.44, 0], person: true },
+      { text: 'Results so far', at: [-1.0, 0.36, 0] },
+      { text: 'Likely range', at: [1.26, 0.96, 0] },
+      { text: 'You decide here', at: [-0.3, -0.42, 0], person: true },
     ],
   },
   {
@@ -120,7 +124,7 @@ export const chapters: Chapter[] = [
     name: 'Computer vision',
     title: 'Every image held to one standard',
     text: [
-      'Photographs of shelves, products or parts are checked on arrival. Unusable images are returned at once. The rest are read item by item and compared with what was agreed.',
+      'Photographs of shelves, products or parts are checked on arrival. Unusable images are returned at once. The rest are read item by item and compared with the agreed layout or specification.',
       'When the model is uncertain, it refers the image to a reviewer. Each answer is kept and helps to train the next version.',
     ],
     terms: [
@@ -132,8 +136,8 @@ export const chapters: Chapter[] = [
     link: ['Use case: Spotting the missing helmet', '/case-studies/#helmet-detection'],
     shape: 'shelf',
     tags: [
-      { text: 'Recognised', at: [-0.88, 1.08, 0.17] },
-      { text: 'Sent to a reviewer', at: [0.52, 0.56, 0.4], person: true },
+      { text: 'Recognized', at: [-0.86, 0.96, 0] },
+      { text: 'Sent to a reviewer', at: [0.52, 0.49, 0.1], person: true },
     ],
   },
   {
@@ -141,7 +145,7 @@ export const chapters: Chapter[] = [
     name: 'Generative AI',
     title: 'Answers with their source attached',
     text: [
-      'Staff ask a question in plain language. The assistant searches the documents they are authorised to open, selects the relevant passages and answers from those alone.',
+      'Staff ask a question in plain language. The assistant searches the documents they are authorized to open, selects the relevant passages and answers from those alone.',
       'Each answer cites its source, so it can be verified in one click. If the documents hold no answer, the assistant says so.',
     ],
     terms: [
@@ -153,9 +157,8 @@ export const chapters: Chapter[] = [
     link: ['Use case: A dashboard that takes questions', '/case-studies/#dashboard-copilot'],
     shape: 'answer',
     tags: [
-      { text: 'Your documents', at: [-0.95, 1.1, 0] },
-      { text: 'The answer', at: [0.76, -0.74, 0.7] },
-      { text: 'The cited passage', at: [0.05, 0.52, -0.3], person: true },
+      { text: 'The cited passage', at: [0, 0.48, 0], person: true },
+      { text: 'The answer', at: [0.78, -0.72, 0.62] },
     ],
   },
   {
@@ -175,16 +178,15 @@ export const chapters: Chapter[] = [
     link: ['Use case: An AI agent that works from live data', '/case-studies/#ai-agent'],
     shape: 'relay',
     tags: [
-      { text: 'Read', at: [-0.95, 0.24, 0] },
-      { text: 'Look up', at: [0.92, 0.5, -0.95] },
-      { text: 'Draft', at: [0.95, 0.24, 0] },
-      { text: 'Approval required', at: [0, -0.26, 0.95], person: true },
+      { text: 'Reads', at: [-1.02, -0.27, 0] },
+      { text: 'Drafts', at: [1.02, -0.05, 0] },
+      { text: 'Approval required', at: [0, -0.15, 1.02], person: true },
     ],
   },
   {
     id: 'evaluation-and-governance',
     name: 'Evaluation and governance',
-    title: 'Reliable after launch as well',
+    title: 'Still reliable after launch',
     text: [
       'Models lose accuracy as prices, customers and markets change. An answer that was right in spring can be wrong by autumn, with no visible failure.',
       'I test on real cases before launch and continue to measure afterwards. When results leave the expected range, the owner is alerted and the last approved version can be restored.',
@@ -198,9 +200,8 @@ export const chapters: Chapter[] = [
     link: ['Design: The prompt fix that broke something else', '/case-studies/ai-evaluation/'],
     shape: 'band',
     tags: [
-      { text: 'Expected range', at: [-0.8, 0.62, 0] },
-      { text: 'Live results', at: [-0.8, 0.22, 0.12] },
-      { text: 'Owner alerted', at: [0.62, 0.72, 0.12], person: true },
+      { text: 'Expected range', at: [-0.75, -0.2, 0] },
+      { text: 'Owner alerted', at: [0.72, -0.5, 0.78], person: true },
     ],
   },
   {
@@ -215,10 +216,7 @@ export const chapters: Chapter[] = [
     link: ['Discuss a decision', '/contact/'],
     shape: 'decision',
     tags: [
-      { text: 'Numbers', at: [-1.1, 0.75, 0.4] },
-      { text: 'Forecasts', at: [0.2, 0.78, -1.1] },
-      { text: 'Documents', at: [1.15, -0.05, 0.1] },
-      { text: 'Your decision', at: [0, 0.48, 0], person: true },
+      { text: 'Your decision', at: [0, 0.47, 0], person: true },
     ],
   },
 ];

@@ -14,7 +14,7 @@ export const platform: Diagram = {
     access: { label: 'Permission filter', col: 3, row: 1 },
     model: { label: 'Forecast model', col: 4, row: 0 },
     llm: { label: 'Language model', col: 4, row: 1 },
-    leader: { label: 'Leader decides', col: 5, row: 0, person: true },
+    leader: { label: 'A person decides', col: 5, row: 0, person: true },
     reader: { label: 'Reader checks source', col: 5, row: 1, person: true },
   },
   routes: [
