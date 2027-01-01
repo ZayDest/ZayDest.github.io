@@ -35,7 +35,7 @@ export const platform: Diagram = {
         { at: 'docs', text: 'The signed contract, two amendments and the email that moved a date.' },
         { at: 'parse', text: 'Clauses and tables are extracted along with their page positions.' },
         { at: 'index', text: 'Clauses can be found by exact wording and by meaning. Legal terms need both.' },
-        { at: 'access', text: "Anything this person isn't allowed to open is removed first." },
+        { at: 'access', text: "Anything this person is not allowed to open is removed first." },
         { at: 'llm', text: 'The answer is written from those clauses only, and each one is cited.' },
         { at: 'reader', text: 'The reader opens the clause beside the answer and judges it for themselves.' },
       ],
