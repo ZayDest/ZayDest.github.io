@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowUpRight, Award, GraduationCap } from '@lucide/astro';
 import Head from '../components/Head.astro';
 import PageHead from '../components/PageHead.astro';
+import Talk from '../components/Talk.astro';
 import { certifications, education, journey, mentoring } from '../data/journey.ts';
 import { profile } from '../data/profile.ts';
 import Base from '../layouts/Base.astro';
@@ -15,7 +16,7 @@ import Base from '../layouts/Base.astro';
     shape="growth"
     title="Professional journey"
     lead="From models I trained to learn the craft, to platforms and AI systems that other people depend on."
-    text="Time runs left to right. Each ring is the start of a role."
+    text="Time runs left to right, and each step up is the start of a role. The ball stands at today."
   />
 
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-label="Timeline">
@@ -23,7 +24,7 @@ import Base from '../layouts/Base.astro';
       {
         journey.map(({ from, to, title, text, link }, i) => (
           <li class="relative grid gap-x-12 gap-y-1.5 py-7 pl-9 before:absolute before:top-0 before:bottom-0 before:left-[0.4375rem] before:w-px before:bg-edge first:before:top-10 last:before:bottom-[calc(100%-2.5rem)] md:grid-cols-[15rem_1fr]">
-            <span aria-hidden="true" class:list={['absolute top-[2.125rem] left-0 size-[0.9375rem] rounded-full border-2', i === 0 ? 'border-accent bg-accent' : 'border-faint bg-surface']}></span>
+            <span aria-hidden="true" class:list={['absolute top-[2.125rem] left-0 size-[0.9375rem] rounded-full border-2', i === 0 ? 'border-text bg-text' : 'border-faint bg-surface']}></span>
             <p class="text-[0.9375rem] leading-7 text-muted">{to ? `${from} to ${to}` : from}</p>
             <div>
               <h2 class="text-[1.25rem]! leading-7!">{title}</h2>
@@ -34,7 +35,10 @@ import Base from '../layouts/Base.astro';
         ))
       }
     </ol>
-    <p class="mt-6"><a class="more" href={profile.linkedin} rel="noopener me" target="_blank">Full history on LinkedIn<ArrowUpRight size={16} aria-hidden="true" /></a></p>
+    <p class="mt-6 flex flex-wrap gap-x-8">
+      <a class="more" href="/case-studies/">Use cases I’ve solved<ArrowRight size={16} aria-hidden="true" /></a>
+      <a class="more" href={profile.linkedin} rel="noopener me" target="_blank">Full history on LinkedIn<ArrowUpRight size={16} aria-hidden="true" /></a>
+    </p>
   </section>
 
   <section class="border-y border-line bg-surface" aria-labelledby="mentoring">
@@ -49,13 +53,13 @@ import Base from '../layouts/Base.astro';
         ))}
       </ul>
       <h3 id="subjects" class="mt-9">Subjects I have taught</h3>
-      <ul aria-labelledby="subjects" class="mt-3.5 flex flex-wrap gap-2">
-        {mentoring.subjects.map((subject) => <li class="rounded-lg border border-line bg-bg px-3.5 py-1.5 text-[0.9375rem] text-muted">{subject}</li>)}
+      <ul aria-labelledby="subjects" class="mt-3.5 flex flex-wrap gap-1.5">
+        {mentoring.subjects.map((subject) => <li class="rounded-md border border-line bg-bg px-2.5 py-1 text-sm text-muted">{subject}</li>)}
       </ul>
     </div>
   </section>
 
-  <div class="wrap section grid gap-14 wide:grid-cols-[1fr_1.25fr]">
+  <div class="wrap grid gap-14 pt-[clamp(3.25rem,2rem+5vw,6rem)] wide:grid-cols-[1fr_1.25fr]">
     <section aria-labelledby="education">
       <h2 id="education">Education</h2>
       <ul class="mt-7 grid gap-4">
@@ -77,7 +81,7 @@ import Base from '../layouts/Base.astro';
         {certifications.map(([name, issuer]) => (
           <li class="flex items-start gap-3.5 border-t border-line py-3.5 first:border-0">
             <Award size={18} stroke-width={1.75} aria-hidden="true" class="mt-0.5 shrink-0 text-faint" />
-            <span class="flex flex-1 flex-wrap justify-between gap-x-6">
+            <span class="flex flex-1 justify-between gap-x-6 max-sm:flex-col">
               <span class="font-medium">{name}</span>
               {issuer && <span class="text-[0.9375rem] text-muted">{issuer}</span>}
             </span>
@@ -86,4 +90,6 @@ import Base from '../layouts/Base.astro';
       </ul>
     </section>
   </div>
+
+  <Talk />
 </Base>
