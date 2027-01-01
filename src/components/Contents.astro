@@ -1,8 +1,21 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import { ChevronDown } from '@lucide/astro';
 interface Props { headings: MarkdownHeading[] }
 const items = Astro.props.headings.filter(({ depth }) => depth === 2);
 ---
+
+{/* On a phone the list folds out. A short text doesn't need it there. */}
+{items.length > 4 && (
+  <details class="group/list panel px-5 py-1 wide:hidden">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">On this page<ChevronDown size={18} aria-hidden="true" class="transition-transform group-open/list:rotate-180" /></summary>
+    <nav aria-label="On this page" class="pb-2">
+      <ul>
+        {items.map(({ slug, text }) => <li><a href={`#${slug}`} class="flex min-h-11 items-center text-[0.9375rem] leading-snug text-muted hover:text-text">{text}</a></li>)}
+      </ul>
+    </nav>
+  </details>
+)}
 
 <nav aria-label="On this page" class="hidden wide:block">
   <div class="sticky top-24">

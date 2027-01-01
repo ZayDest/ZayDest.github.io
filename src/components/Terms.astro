@@ -1,0 +1,14 @@
+---
+/** Terms people hear in meetings, in plain words. */
+interface Props { terms: [term: string, meaning: string][]; class?: string }
+const { terms, class: more } = Astro.props;
+---
+
+<dl class:list={['grid gap-x-8 gap-y-5 text-[0.9375rem] stacked:sm:grid-cols-2 wide:grid-cols-2', more]}>
+  {terms.map(([term, meaning]) => (
+    <div>
+      <dt class="font-semibold">{term}</dt>
+      <dd class="mt-1 leading-normal text-pretty text-muted">{meaning}</dd>
+    </div>
+  ))}
+</dl>

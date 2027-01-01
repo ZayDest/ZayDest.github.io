@@ -1,14 +1,16 @@
 ---
 import type { ShapeName } from '../lib/shapes.ts';
 import Viewer from './Viewer.astro';
-interface Props { title: string; lead: string; shape: ShapeName; text: string }
-const { title, lead, shape, text } = Astro.props;
+/** The name stands above a title that doesn't say by itself what the page is about. The text explains the picture. */
+interface Props { title: string; lead: string; shape: ShapeName; text: string; name?: string }
+const { title, lead, shape, text, name } = Astro.props;
 ---
 
-<section class="glow">
-  <div class="wrap grid items-center gap-x-8 gap-y-9 pt-10 pb-12 sm:grid-cols-[1.3fr_1fr] md:gap-x-12 wide:gap-x-16 wide:pt-16 wide:pb-20">
-    <div>
-      <h1>{title}</h1>
+<section>
+  <div class="wrap grid items-center gap-y-6 pt-10 pb-12 wide:grid-cols-[1fr_1.15fr] wide:gap-x-14 wide:pt-0">
+    <div class="wide:py-10">
+      {name && <p class="mb-4 text-[0.9375rem] font-medium text-muted">{name}</p>}
+      <h1 class="wide:text-[clamp(2.75rem,0.4rem+3.85vw,3.9rem)]">{title}</h1>
       <p class="lead mt-5">{lead}</p>
       <slot />
     </div>

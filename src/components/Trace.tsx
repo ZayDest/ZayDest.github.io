@@ -13,8 +13,8 @@ const link = (a: Stop, b: Stop) => {
 };
 const path = (stops: Stop[]) => stops.slice(1).map((stop, i) => link(stops[i], stop)).join('');
 
-const Person = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" className="shrink-0">
+const Person = ({ className = 'mr-1.5 inline-block align-[-0.15em]' }) => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" className={className}>
     <circle cx="8" cy="5" r="2.6" />
     <path d="M2.8 14c.6-3 2.7-4.4 5.2-4.4s4.6 1.4 5.2 4.4" />
   </svg>
@@ -38,7 +38,7 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
           {routes.map(({ name }, i) => (
             <label
               key={name}
-              className="flex min-h-11 cursor-pointer items-center rounded-lg border border-line bg-bg px-4 py-2 leading-snug font-medium text-muted hover:border-edge hover:text-text has-checked:border-accent has-checked:bg-solid has-checked:text-on-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-3"
+              className="flex min-h-11 cursor-pointer items-center rounded-lg border border-line bg-bg px-4 py-2 leading-snug font-medium text-muted hover:border-edge hover:text-text has-checked:border-text has-checked:bg-raised has-checked:text-text forced-colors:has-checked:bg-[Highlight] has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-text"
             >
               <input type="radio" name={group} checked={i === picked} onChange={() => setPicked(i)} className="sr-only" />
               {name}
@@ -69,8 +69,7 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
                   : 'border-faint bg-raised font-medium text-text';
               return (
                 <div key={id} className={`mx-[8%] my-3.5 flex items-center justify-center gap-1.5 rounded-lg border px-2 text-center text-sm leading-tight transition-colors duration-300 ${look} ${column[stop.col]} ${row[stop.row]}`}>
-                  {stop.person && <Person />}
-                  {stop.label}
+                  <span>{stop.person && <Person />}{stop.label}</span>
                 </div>
               );
             })}
@@ -88,9 +87,9 @@ export default function Trace({ legend, columns, nodes, routes }: Props) {
               aria-hidden="true"
               className={`absolute top-0 left-0 grid size-[1.6875rem] place-items-center rounded-full border text-xs font-semibold wide:hidden ${nodes[at].person ? 'border-solid bg-solid text-on-solid' : 'border-edge bg-raised text-text'}`}
             >
-              {nodes[at].person ? <Person /> : i + 1}
+              {nodes[at].person ? <Person className="" /> : i + 1}
             </span>
-            <strong className="block font-semibold wide:text-sm">{nodes[at].label}</strong>
+            <strong className="block font-semibold wide:text-sm">{nodes[at].person && <span className="sr-only">Person: </span>}{nodes[at].label}</strong>
             <span className="mt-1 block max-w-prose text-[0.9375rem] leading-normal text-muted wide:text-sm">{text}</span>
           </li>
         ))}
