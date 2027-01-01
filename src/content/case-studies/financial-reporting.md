@@ -6,7 +6,7 @@ industry: Finance teams in project and services businesses
 status: proposed
 order: 2
 shape: bars
-caption: "The figures of a closed month. The controller explains the maroon one."
+caption: "The figures of a closed month. One needs an explanation, and the controller signs it off."
 stack: [Microsoft Fabric, PySpark, SQL, DAX, Power BI, Azure AI Foundry, Python]
 diagram:
   columns: [Records, Preparation, KPI layer, Analysis, Draft, Who acts]
@@ -70,7 +70,7 @@ Analysts spend their time on the movements that matter, and a director who asks 
 
 Entity-level access is enforced in the semantic model. Draft commentary stays inside finance until sign-off. Prompts and outputs are logged with the data version, which gives auditors a trail, and financial data stays in the company's own cloud tenant.
 
-## Lessons learned, applied here
+## Lessons learned
 
 - Settle the definitions before building anything. Many reporting arguments are about what a word means.
 - Give the model a short, ranked table. Handing it the whole ledger produces longer commentary that says less.

@@ -72,7 +72,7 @@ Meetings move on from whose number is right. New sources take less effort becaus
 
 Row-level security sits in the semantic model, so it covers every report built on it. Pipelines run under workspace identities or service principals instead of personal accounts. Lineage shows which reports sit downstream of a table before anyone changes it.
 
-## Lessons learned, applied here
+## Lessons learned
 
 - Move one report from end to end before moving every table. That brings up the questions about security, naming and ownership while they're cheap to answer.
 - Run old and new side by side until each difference has an explanation. Some of them turn out to be errors in the old report.

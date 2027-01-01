@@ -6,7 +6,7 @@ industry: Software and platform teams with AI in production
 status: proposed
 order: 7
 shape: loop
-caption: "Each change goes round through the same tests. A person decides when it is good enough."
+caption: "Each change goes round through the same tests. A person reviews what fails."
 stack: [Python, Azure AI Foundry, GitHub Actions, SQL, Power BI]
 diagram:
   columns: [Change, Test set, Scoring, Gate, Release, Follow-up]
@@ -69,7 +69,7 @@ Releases speed up because arguments about quality can be settled with evidence. 
 
 Production samples are masked before they enter the test set, and access to raw conversations is limited and logged. The evaluation record shows who approved each release and on what evidence. That helps with documentation duties under rules such as the EU AI Act.
 
-## Lessons learned, applied here
+## Lessons learned
 
 - A small set of well-chosen cases is worth more than a large generated one.
 - Write the failing test before the fix. The test stays useful long after the fix is forgotten.

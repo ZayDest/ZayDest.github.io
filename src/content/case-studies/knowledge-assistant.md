@@ -69,7 +69,7 @@ People lose less time searching and make fewer decisions from an outdated versio
 
 Access is checked against the reader's identity on every query, so the model never receives a passage that person couldn't open. Text inside documents is treated as content and cannot trigger actions, which limits prompt injection. Logs are kept for a set period with personal data masked.
 
-## Lessons learned, applied here
+## Lessons learned
 
 - Most wrong answers start in the search step. Look at the retrieved passages before editing the prompt.
 - Retire old versions first. An assistant built on duplicate policies will quote the wrong one with a perfect citation.

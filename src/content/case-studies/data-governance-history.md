@@ -6,7 +6,7 @@ industry: Organizations whose structure, clients or regions change often
 status: proposed
 order: 8
 shape: shells
-caption: "Every version of a report is kept. The maroon tab marks the one a person checks."
+caption: "Every version of a record is kept. The maroon tab marks the one a person decides on."
 stack: [Microsoft Fabric, Delta Lake, PySpark, SQL, Microsoft Purview, Power BI]
 diagram:
   columns: [Source change, Detection, Validation, History, Use, Who gets it]
@@ -68,7 +68,7 @@ Someone who asks the same question twice gets the same figure, and reorganizatio
 
 Only fields with a reporting need are tracked, because the history of personal data is still personal data. Retention and erasure rules apply to old versions too. Access follows the current structure, so someone who moves team doesn't keep their old view.
 
-## Lessons learned, applied here
+## Lessons learned
 
 - Choose which fields deserve history. Tracking everything makes tables larger and questions harder.
 - Ask which view people want before building. "As it was" and "as it is now" are both right, and mixing them in one chart is where confusion starts.
