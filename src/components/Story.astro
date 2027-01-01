@@ -24,8 +24,8 @@ import Terms from './Terms.astro';
         {text.map((paragraph) => <p class="mt-4 max-w-[36em] text-[1.0625rem] leading-[1.65] text-muted">{paragraph}</p>)}
         {/* On a phone the four terms fold away, so the way to the use case stays short. */}
         {terms.length > 0 ? (
-          <Terms terms={terms} class="stacked:hidden mt-7 border-t border-line pt-6" />
-          <details class="group/terms mt-7 border-y border-line side:hidden">
+          <Terms terms={terms} class="stacked:hidden print:grid! mt-7 border-t border-line pt-6" />
+          <details class="group/terms mt-7 border-y border-line side:hidden print:hidden">
             <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between text-[0.9375rem] font-semibold [&::-webkit-details-marker]:hidden">Four terms in plain words<ChevronDown size={18} aria-hidden="true" class="transition-transform group-open/terms:rotate-180" /></summary>
             <Terms terms={terms} class="pt-2 pb-6" />
           </details>

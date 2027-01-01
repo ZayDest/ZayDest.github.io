@@ -7,7 +7,7 @@ const items = Astro.props.headings.filter(({ depth }) => depth === 2);
 
 {/* On a phone the list folds out. A short text doesn't need it there. */}
 {items.length > 4 && (
-  <details class="group/list panel px-5 py-1 wide:hidden">
+  <details class="group/list panel px-5 py-1 wide:hidden print:hidden">
     <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between font-semibold [&::-webkit-details-marker]:hidden">On this page<ChevronDown size={18} aria-hidden="true" class="transition-transform group-open/list:rotate-180" /></summary>
     <nav aria-label="On this page" class="pb-2">
       <ul>
