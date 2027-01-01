@@ -20,6 +20,7 @@ Open http://localhost:4321. Drafts are visible here and nowhere else.
 | `npm run preview` | Serves `dist/` the way visitors will see it |
 | `npm run check` | Finds type errors |
 | `npm test` | Checks links, page details, privacy and the enquiry logic. Build first. |
+| `npm run stills` | Draws the stills of the 3D pictures again. Needed after a change in `src/lib/shapes.ts`. |
 
 ## Change the content
 
@@ -46,19 +47,24 @@ You can make any of these edits on github.com with the pencil button. Every chan
 
 ### Publish an experiment
 
-Add a Markdown file to `src/content/research/`, using the three there as a pattern. Include the method, results and limitations. If the test set has 400 samples or fewer, add `tested: { right: 7, total: 9 }` to draw one dot per sample.
+Add a Markdown file to `src/content/research/`, using the three there as a pattern. Include the method, results and limitations. `order` sets its place in the AI Lab, `shape` is the 3D picture at the top, and `caption` says in one sentence what that picture shows. If the test set has 400 samples or fewer, add `tested: { right: 7, total: 9 }` to draw one dot per sample.
 
 ### Add a use case
 
-Copy a block in `src/data/useCases.ts`. Describe the client by type, never by name, and leave out the names of their systems. The last step is always the person who uses the result. `shape` is the 3D form beside it, and each label in `tags` is pinned to a point in that form. One label has `person: true`, for the point where a person takes over. The tests stop a label that covers another one.
+Copy a block in `src/data/useCases.ts`. Describe the client by type, never by name, and leave out the names of their systems. The last step is always the person who uses the result. `shape` is the 3D picture beside it, and each label in `tags` is pinned to a point in that picture. Three labels are the most a picture can carry. One label has `person: true`, for the point where a person takes over. The tests stop a label that covers another one.
 
 ### Add a design
 
-Designs are the detailed proposals in `src/content/case-studies/`. Copy a file there. Three fields need care:
+Designs are the detailed proposals in `src/content/case-studies/`. Copy a file there. Four fields need care:
 
 - `status` is `implemented`, `prototype`, `concept` or `proposed`. The page explains to readers what the choice means.
 - `diagram` describes the interactive drawing. Give each node a column and a row, and mark the points where someone decides with `person: true`. Routes must move right at every step. The build stops with a message if one doesn't.
-- `shape` is the 3D form. The options are at the end of `src/lib/shapes.ts`, and each needs a picture of the same name in `src/assets/forms/`.
+- `shape` is the 3D picture. The options are at the end of `src/lib/shapes.ts`.
+- `caption` says in one sentence what the picture shows, and what its maroon piece stands for.
+
+### Change a 3D picture
+
+Each picture is a short list of solid pieces in `src/lib/shapes.ts`, and `views` in the same file says how it is seen. Afterwards run `npm run stills` and open the address it prints. Your browser draws every picture once, and the stills in `src/assets/forms/` are replaced. The home page has nine steps and the use cases eight, and their labels are pinned to points in the pictures, so look at those as well.
 
 ## Deploy, and undo a deployment
 
@@ -76,17 +82,18 @@ src/content.config.ts   The rules each Markdown file has to meet
 src/data/        Everything else you might want to edit
 src/pages/       One file per page
 src/components/  Trace (diagrams), Qubit, EnquiryForm, and the layout pieces
-src/lib/shapes.ts       The 3D forms, one short function each
-src/lib/scene.ts        Draws and moves them with WebGL
-src/assets/forms/       Still pictures of the forms, for cards and slower machines
+src/lib/shapes.ts       The 3D pictures, each a short list of solid pieces
+src/lib/scene.ts        Lights and draws them with WebGL, and turns one into the next
+src/assets/forms/       Stills of the pictures, for the first moment and for slower machines
 src/styles/global.css   Colours and type
+tools/stills.mjs        Draws the stills again after a picture has changed
 tests/           Run on every change
 ```
 
-- **The 3D viewer** draws one cloud of particles that changes form. Maroon particles mark the point where a person makes the decision, as they do in the diagrams. It starts after the page has loaded and been drawn, so it never holds up the text. Without hardware graphics the still pictures stay.
-- **The story** on the home page and **the use cases** share one component, `Stage`. The picture stays in view and changes form as the reader scrolls, and each label is pinned to a point in the form (`at` in the data files).
-- **Motion** follows the visitor's reduced-motion setting.
-- **Colour** is black, warm greys and maroon, set at the top of `src/styles/global.css` for the dark and light themes.
+- **The 3D pictures** are built from one kind of solid piece, which size and rounding turn into a box, a ball, a card, a drum or a rod. Maroon pieces mark the point where a person makes the decision, as they do in the diagrams. Studio light, soft shadows and a polished floor come from a few small shaders, without a 3D library. It all starts after the page has loaded and been drawn, so it never holds up the text. The pictures on cards share one hidden canvas and start when the first of them comes close. Without hardware graphics the stills stay, and they return if a device takes its graphics away for a while.
+- **The story** on the home page and **the use cases** share one component, `Stage`. The picture stays in view and changes as the reader scrolls, and each label is pinned to a point in it (`at` in the data files).
+- **Motion:** when a picture changes, its surfaces turn to dust from left to right, and the dust becomes the next picture. Each picture turns slowly and follows the reader's scrolling. A device that can't keep up gets a coarser picture instead of a slower one. Headings and cards that start below the window rise into place, through a short script in `src/layouts/Base.astro`. Visitors who ask their device for less motion see none of this.
+- **Colour** is black, warm greys and maroon, set at the top of `src/styles/global.css` for the dark and light themes. Maroon has one meaning: the main action, and every point where a person decides. What is merely selected is white.
 - **React** is used for three interactive parts: the diagrams, the qubit and the enquiry form. Everything else is plain HTML.
 - **The enquiry form** writes an email for the visitor to send. The site can't send or store anything itself, and the form says so.
 - **Security:** each page has a content security policy that allows only this site's own files. Dependabot proposes dependency updates every month.
