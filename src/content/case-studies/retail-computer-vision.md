@@ -6,6 +6,7 @@ industry: Consumer goods brands and retailers
 status: proposed
 order: 6
 shape: shelf
+caption: "Every product on the shelf is recognized, except one. A reviewer names it."
 stack: [Python, TensorFlow, OpenCV, Vector search, Azure]
 diagram:
   columns: [Photo, Quality gate, Detection, Recognition, Decision, Who gets it]
@@ -68,7 +69,7 @@ Field teams get an answer during the visit, when the display can still be correc
 
 Faces and number plates are blurred before storage. Location is kept at store level only. Images are deleted on a schedule agreed with the retailer.
 
-## Lessons learned
+## Lessons learned, applied here
 
 - Fix the photo at the moment it's taken. A prompt to step back costs less than any improvement to the model.
 - Report accuracy for each product. An average hides the small variants the brand cares about.

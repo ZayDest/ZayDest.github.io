@@ -1,11 +1,12 @@
 ---
 title: Enterprise data platform modernization on Microsoft Fabric
-hook: "Two teams, one month, three revenue numbers"
+hook: "Two teams, one month, three revenue numbers"
 summary: Replacing a web of scheduled extracts with one governed lakehouse, so every report reads the same tables and a failed load is visible before anyone opens a dashboard.
 industry: Professional services and other project-based businesses
 status: proposed
 order: 1
 shape: layers
+caption: "Records as received, cleaned and ready to report. The maroon one waits for its owner."
 stack: [Microsoft Fabric, OneLake, Data Factory pipelines, PySpark, Delta Lake, Direct Lake, Power BI, Microsoft Purview]
 diagram:
   columns: [Sources, Ingestion, Raw layer, Checks, Outcome, Who acts]
@@ -71,7 +72,7 @@ Meetings move on from whose number is right. New sources take less effort becaus
 
 Row-level security sits in the semantic model, so it covers every report built on it. Pipelines run under workspace identities or service principals instead of personal accounts. Lineage shows which reports sit downstream of a table before anyone changes it.
 
-## Lessons learned
+## Lessons learned, applied here
 
 - Move one report from end to end before moving every table. That brings up the questions about security, naming and ownership while they're cheap to answer.
 - Run old and new side by side until each difference has an explanation. Some of them turn out to be errors in the old report.

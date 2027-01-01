@@ -6,6 +6,7 @@ industry: Vehicle manufacturers and dealer groups
 status: proposed
 order: 5
 shape: funnel
+caption: "Many enquiries at the top, fewer at every step, and one that needs a call."
 stack: [Microsoft Fabric, PySpark, SQL, Python, scikit-learn, Power BI]
 diagram:
   columns: [Touchpoints, Matching, Funnel, Signal, Action, Who acts]
@@ -70,7 +71,7 @@ Advisers spend their calls on enquiries that are still alive, and the manufactur
 
 Contact data is used only for the purposes the customer agreed to, with consent status held on the record. Protected characteristics and their close proxies stay out of the model. Each dealer sees only its own customers. Consent and retention rules differ between the EU, the Gulf and India, so they are set per market.
 
-## Lessons learned
+## Lessons learned, applied here
 
 - Check the timestamps before modelling. If follow-ups are entered in one batch on a Friday, every dealer looks slow.
 - An alert for stalled stages is often useful before the model is ready.

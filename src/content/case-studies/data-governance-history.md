@@ -2,10 +2,11 @@
 title: Enterprise data governance and historical data management
 hook: "Why last year's report changed overnight"
 summary: Keeping every version of key business records with the dates they applied, so a report can be reproduced as it was and the reason for a change can be found.
-industry: Organisations whose structure, clients or regions change often
+industry: Organizations whose structure, clients or regions change often
 status: proposed
 order: 8
 shape: shells
+caption: "Every version of a report is kept. The maroon tab marks the one a person checks."
 stack: [Microsoft Fabric, Delta Lake, PySpark, SQL, Microsoft Purview, Power BI]
 diagram:
   columns: [Source change, Detection, Validation, History, Use, Who gets it]
@@ -61,13 +62,13 @@ Type 2 dimensions keep a row for every version of a record, with the dates it wa
 
 ## Business value
 
-Someone who asks the same question twice gets the same figure, and reorganisations stop breaking trend lines. Useful measures are the share of restatements that can be explained, the number of unresolved ownership conflicts, and the time it takes to answer "why did this change?"
+Someone who asks the same question twice gets the same figure, and reorganizations stop breaking trend lines. Useful measures are the share of restatements that can be explained, the number of unresolved ownership conflicts, and the time it takes to answer "why did this change?"
 
 ## Security and governance
 
 Only fields with a reporting need are tracked, because the history of personal data is still personal data. Retention and erasure rules apply to old versions too. Access follows the current structure, so someone who moves team doesn't keep their old view.
 
-## Lessons learned
+## Lessons learned, applied here
 
 - Choose which fields deserve history. Tracking everything makes tables larger and questions harder.
 - Ask which view people want before building. "As it was" and "as it is now" are both right, and mixing them in one chart is where confusion starts.

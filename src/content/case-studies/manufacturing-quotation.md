@@ -6,6 +6,7 @@ industry: Made-to-order and engineer-to-order manufacturing
 status: proposed
 order: 4
 shape: gear
+caption: "A machine part as it is quoted. An estimator signs off the price."
 stack: [Python, Azure AI Foundry, Azure AI Document Intelligence, SQL, Vector search, ERP integration]
 diagram:
   columns: [Enquiry, Reading, History, Pricing, Drafting, Who acts]
@@ -68,7 +69,7 @@ Routine enquiries get a quicker reply, prices are consistent, and estimators hav
 
 Customer drawings stay in the company's own tenant and are not used to train shared models. Margin rules are visible only to the roles that need them. Every quote keeps its inputs, the rule version and the name of the approver.
 
-## Lessons learned
+## Lessons learned, applied here
 
 - Start with the job types that repeat. One-off engineering work is the wrong place to prove the idea.
 - Clean up past quotes before searching them. A badly priced job makes a poor precedent.
