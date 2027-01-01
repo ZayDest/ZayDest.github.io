@@ -51,10 +51,10 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
   <body class="font-sans">
     <a href="#main" class="btn btn-main sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:px-4">Skip to content</a>
 
-    <header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md in-[[data-theme=light]]:bg-bg">
+    <header class="sticky top-0 z-20 border-b border-line bg-bg">
       <div class="wrap flex h-16 items-center gap-2">
         <a href="/" class="mr-auto flex min-h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" class="shrink-0 max-[22rem]:hidden">
             <path d="M1.5 18H7c5 0 4.5-11 10-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55" />
             <circle cx="18.5" cy="7" r="3.7" class="fill-accent" />
           </svg>
@@ -67,7 +67,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
             ))}
           </ul>
         </nav>
-        <button id="theme" type="button" title="Light theme" aria-label="Light theme" aria-pressed="false" class="icon-btn group">
+        <button id="theme" type="button" title="Switch between light and dark" aria-label="Light theme" aria-pressed="false" class="icon-btn group">
           <Sun size={19} aria-hidden="true" class="group-aria-pressed:hidden" />
           <Moon size={19} aria-hidden="true" class="hidden group-aria-pressed:block" />
         </button>
@@ -96,7 +96,6 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
         <div class="col-span-full wide:col-span-1">
           <p class="font-semibold">{profile.name}</p>
           <p class="mt-1.5 max-w-xs text-[0.9375rem] text-muted">{profile.title}. Enterprise AI, data platforms and applied machine learning.</p>
-          <p class="mt-4 max-w-xs text-sm text-faint">No cookies, no trackers, and nothing loaded from other companies.</p>
         </div>
         {footer.map(([heading, links]) => (
           <nav aria-label={heading}>
@@ -160,9 +159,11 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
           // Everything above the window counts as reached, also what the reader jumped over.
         }, { rootMargin: '99999px 0px -5%' });
         for (const found of document.querySelectorAll<HTMLElement>('main :is([data-rise], h2, .h2, .card, .panel)')) {
-          // A card moves by itself when someone points at it, so here its list item does the moving.
+          // A card moves by itself when someone points at it, so here the element around it does the moving.
           const block = found.matches('.card') ? found.parentElement! : found;
-          if (block.closest('astro-island') || block.parentElement!.closest('[data-rise], .panel') || block.getBoundingClientRect().top < innerHeight) continue;
+          const above = block.previousElementSibling;
+          // A block that carries a picture stays under it.
+          if (block.closest('astro-island') || block.parentElement!.closest('[data-rise], .panel') || above?.matches('[data-card]') || above?.querySelector('[data-card]') || block.getBoundingClientRect().top < innerHeight) continue;
           block.dataset.rise = 'wait';
           arrivals.observe(block);
         }
@@ -182,8 +183,9 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
         close.disconnect();
         startCards(cards);
       }, { rootMargin: '500px' });
-      const begin = () => requestAnimationFrame(() => setTimeout(() => {
-        viewers.forEach(startScene);
+      const begin = () => requestAnimationFrame(() => setTimeout(async () => {
+        // The large picture goes first. Preparing both at once would delay it.
+        await Promise.all([...viewers].map(startScene));
         cards.forEach((card) => close.observe(card));
       }, 200));
       if (document.readyState === 'complete') begin();
