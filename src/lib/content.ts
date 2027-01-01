@@ -15,7 +15,7 @@ export const statuses = {
   implemented: ['Implemented project', 'This describes a system that was built and used. Details that could identify the client have been removed.'],
   prototype: ['Prototype', 'This was built and tested. It has not run in production.'],
   concept: ['Conceptual solution', 'This is an idea worked through on paper. Nothing has been built yet.'],
-  proposed: ['Proposed architecture', "This is how I'd design it. It isn't a record of delivered client work, so there are no results to report."],
+  proposed: ['Proposed architecture', "This is how I would design it. It is not a record of delivered client work, so there are no results to report."],
 } as const;
 
 export const formatDate = (date: Date) =>
