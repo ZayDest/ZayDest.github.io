@@ -5,7 +5,7 @@ import PageHead from '../../components/PageHead.astro';
 import { plans } from '../../data/plans.ts';
 import { profile } from '../../data/profile.ts';
 import Base from '../../layouts/Base.astro';
-import { experiments, formatDate } from '../../lib/content.ts';
+import { experiments } from '../../lib/content.ts';
 ---
 
 <Base
@@ -15,8 +15,8 @@ import { experiments, formatDate } from '../../lib/content.ts';
   <PageHead
     shape="loop"
     title="AI Lab"
-    lead="Experiments with the method, the result and the part that didn't work. The last one is usually the most useful."
-    text="Build, test, learn, repeat."
+    lead="Each experiment comes with its method, its result and its limitations, which are usually the most useful part."
+    text="Build, test, learn, repeat. A person decides when it is good enough."
   />
 
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="done">
@@ -26,10 +26,10 @@ import { experiments, formatDate } from '../../lib/content.ts';
         (await experiments()).map(({ id, data }) => (
           <li>
             <a href={`/lab/${id}/`} class="card group flex h-full flex-col p-6">
-              <span class="text-sm text-faint">{data.field}, {formatDate(data.date)}</span>
-              <span class="mt-3 text-xl leading-snug font-semibold tracking-tight">{data.title}</span>
-              <span class="mt-2 text-[0.9375rem] leading-normal text-muted">{data.summary}</span>
-              <span class="mt-auto flex items-end justify-between gap-4 pt-6 text-[0.9375rem] leading-snug font-medium">{data.result}<ArrowRight size={18} aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-1" /></span>
+              <p class="text-sm text-faint">{data.field}</p>
+              <h3 class="mt-3 text-xl! leading-snug!">{data.title}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-normal text-muted">{data.summary}</p>
+              <span class="mt-auto flex items-end justify-between gap-4 pt-6 text-[0.9375rem] leading-snug font-medium text-balance">{data.result}<ArrowRight size={18} aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-1" /></span>
             </a>
           </li>
         ))
@@ -37,11 +37,11 @@ import { experiments, formatDate } from '../../lib/content.ts';
     </ul>
   </section>
 
-  <section class="border-t border-line bg-surface">
-    <div class="wrap section" aria-labelledby="planned">
-      <Head id="planned" title="Planned research" text="None of these has started. Each will be published with its code, tests, results and limitations." link={['My public lab on GitHub', `${profile.github}/Project_Daily`]} />
+  <section class="border-t border-line bg-surface" aria-labelledby="planned">
+    <div class="wrap section">
+      <Head id="planned" title="Planned research" text="None of these has started. Each will be published with its code, tests, results and limitations." link={['My GitHub profile', profile.github]} />
       <dl class="grid gap-4 sm:grid-cols-2 wide:grid-cols-4">
-        {plans.map(([field, question]) => <div class="rounded-2xl border border-line p-5"><dt class="font-semibold">{field}</dt><dd class="mt-2 text-[0.9375rem] leading-normal text-muted">{question}</dd></div>)}
+        {plans.map(([field, question]) => <div data-rise class="rounded-2xl border border-line p-5"><dt class="font-semibold">{field}</dt><dd class="mt-2 text-[0.9375rem] leading-normal text-muted">{question}</dd></div>)}
       </dl>
     </div>
   </section>
