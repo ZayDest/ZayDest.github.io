@@ -9,7 +9,7 @@ export const articles = async () =>
     (a, b) => +b.data.published - +a.data.published,
   );
 
-export const experiments = async () => (await getCollection('research')).sort((a, b) => +b.data.date - +a.data.date);
+export const experiments = async () => (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 
 export const statuses = {
   implemented: ['Implemented project', 'This describes a system that was built and used. Details that could identify the client have been removed.'],

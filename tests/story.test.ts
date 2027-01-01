@@ -1,20 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chapters, opening } from '../src/data/story.ts';
+import { chapters, first, opening } from '../src/data/story.ts';
 import { opening as work, useCases } from '../src/data/useCases.ts';
-import { project, reach, views } from '../src/lib/shapes.ts';
+import { pose, project, reach, room } from '../src/lib/shapes.ts';
 
-const scenes = [opening, ...chapters, work, ...useCases];
-// The picture on a phone, a tablet and a laptop.
-const sizes = [[348, 316], [645, 276], [565, 513]];
+const scenes = [first, opening, ...chapters, work, ...useCases];
+// The picture on phones, a tablet upright and lying down, and two laptops.
+const sizes = [[375, 300], [390, 312], [697, 336], [590, 664], [737, 616], [830, 796]];
 
-test('labels in the 3D pictures never touch, also while the picture sways', () => {
+test('labels in the 3D pictures never touch, also while the picture turns', () => {
   const touching = new Set<string>();
   for (const { shape, tags } of scenes) {
-    const { still = 0.5, pitch = 0.2 } = views[shape] ?? {};
-    for (const [width, height] of sizes) for (const sway of [-0.2, 0, 0.2]) {
-      const boxes = tags.map(({ text, at }) => {
-        const [x, y] = project(at, still + sway, pitch).map((v) => v * reach(shape, width, height));
+    const { still = 0.5, pitch, lift } = pose(shape);
+    for (const [width, height] of sizes) for (const turn of [-0.41, -0.2, 0, 0.2, 0.41]) {
+      const boxes = tags.map(({ text, at: [x0, y0, z0] }) => {
+        const [x, y] = project([x0 * room(shape, width, height), y0, z0], still + turn, pitch).map((v, k) => (v + (k ? lift : 0)) * reach(shape, width, height));
         // A little wider than the text really is.
         const half = (text.length * 7 + 18) / 2;
         const left = Math.max(half + 8, Math.min(width - half - 8, width / 2 + x));

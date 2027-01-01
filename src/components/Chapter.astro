@@ -1,12 +1,12 @@
 ---
 /** One chapter beside a Stage. The picture changes as it passes. */
-interface Props { id: string; number: number; name: string }
-const { id, number, name } = Astro.props;
+interface Props { id: string; number: number; scene?: number; name: string }
+const { id, number, scene = number, name } = Astro.props;
 ---
 
-<li id={id} data-chapter={number} class="group/chapter scroll-mt-[calc(38svh+1.5rem)] border-t border-line py-12 max-wide:min-h-[52svh] wide:flex wide:min-h-[92svh] wide:-scroll-mt-7 wide:flex-col wide:justify-center wide:border-0 wide:py-14">
-  <p class="flex items-center gap-3 text-[0.9375rem] font-medium text-muted">
-    <span class="grid size-7 shrink-0 place-items-center rounded-full border border-edge text-xs font-semibold transition-colors duration-500 group-data-on/chapter:border-solid group-data-on/chapter:bg-solid group-data-on/chapter:text-on-solid">{number}</span>
+<li id={id} data-chapter={scene} class="group/chapter scroll-mt-[calc(var(--picture)-2.5rem)] stacked:short:-scroll-mt-4 border-t border-line py-12 stacked:min-h-[52svh] side:flex side:min-h-[92svh] side:-scroll-mt-7 side:flex-col side:justify-center side:border-0 side:py-14">
+  <p data-rise class="flex items-center gap-3 text-[0.9375rem] font-medium text-muted">
+    <span class="grid size-7 shrink-0 place-items-center rounded-full border border-edge text-xs font-semibold transition-colors duration-500 group-data-on/chapter:border-text group-data-on/chapter:bg-text group-data-on/chapter:text-bg">{number}</span>
     {name}
   </p>
   <slot />

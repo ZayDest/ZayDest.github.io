@@ -1,4 +1,4 @@
-// What you offer as professional expertise.
+// What you offer as professional expertise. Each field ends with a use case that shows it.
 export const expertise = [
   {
     id: 'artificial-intelligence',
@@ -8,6 +8,7 @@ export const expertise = [
       'Generative AI', 'Agentic AI', 'Large language models', 'Retrieval-augmented generation', 'Multi-agent systems',
       'AI evaluation frameworks', 'AI governance', 'Prompt engineering', 'Human-in-the-loop systems', 'Enterprise AI assistants',
     ],
+    proof: ['Use case: An AI agent that works from live data', '/case-studies/#ai-agent'],
   },
   {
     id: 'data-science',
@@ -17,15 +18,17 @@ export const expertise = [
       'Predictive analytics', 'Statistical modelling', 'Deep learning', 'Natural language processing', 'Computer vision',
       'Forecasting', 'Anomaly detection', 'Optimization', 'Model evaluation', 'MLOps',
     ],
+    proof: ['Use case: Seeing the next vacancy before it opens', '/case-studies/#workforce-planning'],
   },
   {
     id: 'data-engineering',
     name: 'Enterprise data engineering',
     line: 'The platform underneath: ingestion, history, quality and who is allowed to see what.',
     skills: [
-      'Microsoft Fabric', 'Azure AI Foundry', 'OneLake', 'Lakehouse architecture', 'PySpark', 'Apache Spark', 'SQL', 'Data pipelines',
+      'Microsoft Fabric', 'Azure AI Foundry', 'OneLake', 'Amazon S3 and Redshift', 'Lakehouse architecture', 'PySpark', 'Apache Spark', 'SQL', 'Data pipelines',
       'ETL and ELT', 'SCD Type 2', 'Data quality and governance', 'Enterprise data modelling', 'Row-level security',
     ],
+    proof: ['Use case: One platform in place of scattered sources', '/case-studies/#data-platform'],
   },
   {
     id: 'decision-intelligence',
@@ -33,8 +36,9 @@ export const expertise = [
     line: 'The figures leaders act on, from an agreed definition through to the monthly pack.',
     skills: [
       'Financial analytics', 'Enterprise KPI frameworks', 'Revenue and profitability analytics', 'Resource utilization analytics',
-      'Executive dashboards', 'Business performance monitoring', 'Automated management reporting',
+      'Executive dashboards', 'Power BI and Tableau', 'Business performance monitoring', 'Automated management reporting',
     ],
+    proof: ['Use case: Five systems, one set of KPIs', '/case-studies/#kpi-warehouse'],
   },
 ];
 

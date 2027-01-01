@@ -3,39 +3,34 @@ import { ArrowRight, UserRound } from '@lucide/astro';
 import ArrowLink from '../../components/ArrowLink.astro';
 import Chapter from '../../components/Chapter.astro';
 import Head from '../../components/Head.astro';
+import Jump from '../../components/Jump.astro';
+import Row from '../../components/Row.astro';
 import Stage from '../../components/Stage.astro';
 import { opening, useCases } from '../../data/useCases.ts';
 import Base from '../../layouts/Base.astro';
 import { caseStudies } from '../../lib/content.ts';
-
-// The steps light up one after another, from the first record to the person at the end.
-const delays = ['delay-150', 'delay-300', 'delay-450', 'delay-600', 'delay-750'];
 ---
 
 <Base
   title="Use cases solved with data, analytics and AI | Abdul Zaid"
-  description="Eight business problems solved by Abdul Zaid: a Microsoft Fabric platform, a KPI warehouse, AI copilots, workforce planning, stock forecasting, helmet detection and interview feedback."
+  description="Eight business problems solved: a Microsoft Fabric platform, a KPI warehouse, a dashboard copilot, an AI agent, workforce planning, stock forecasting, helmet detection and interview feedback."
 >
   <Stage scenes={[opening, ...useCases]} chapters={useCases.map(({ id, title }) => ({ id, name: title }))} label="Use cases">
     <Fragment slot="opening">
       <h1>{opening.title}</h1>
       <p class="lead mt-5">{opening.lead}</p>
       <p class="mt-4 max-w-[36em] text-[1.0625rem] leading-[1.65]">{opening.text}</p>
-      <ol class="mt-8 grid gap-x-8 border-t border-line pt-3 sm:grid-cols-2">
-        {useCases.map(({ id, title }, i) => (
-          <li><a href={`#${id}`} class="flex min-h-11 items-baseline gap-3 py-2.5 text-[0.9375rem] leading-snug font-medium text-muted transition-colors hover:text-text"><span class="w-3 shrink-0 text-sm text-faint">{i + 1}</span>{title}</a></li>
-        ))}
-      </ol>
+      <Jump items={useCases.map(({ id, title }) => ({ id, name: title }))} class="mt-8 stacked:sm:grid-cols-2 wide:grid-cols-2" />
     </Fragment>
 
-    <ol class="wide:col-start-1">
+    <ol class="side:col-start-1">
       {useCases.map(({ id, name, title, problem, built, steps, result, tools, more }, i) => (
         <Chapter id={id} number={i + 1} name={name}>
           <h2 class="mt-4">{title}</h2>
-          <dl class="mt-6 text-[1.0625rem] leading-[1.6] *:grid *:gap-y-1 *:border-t *:border-line *:py-4 sm:*:grid-cols-[6.5rem_1fr] [&_dt]:text-[0.9375rem] [&_dt]:leading-[1.7] [&_dt]:font-semibold">
+          <dl class="mt-6 text-[1.0625rem] leading-[1.6] *:grid *:gap-y-1 *:border-t *:border-line *:py-4 stacked:sm:*:grid-cols-[6.5rem_1fr] wide:*:grid-cols-[6.5rem_1fr] [&_dt]:text-[0.9375rem] [&_dt]:leading-[1.7] [&_dt]:font-semibold">
             <div><dt>Problem</dt><dd class="text-muted">{problem}</dd></div>
             <div>
-              <dt>What I built</dt>
+              <dt>Solution</dt>
               <dd class="text-muted">
                 {built}
                 <ol class="mt-4 text-[0.9375rem] leading-normal">
@@ -43,7 +38,7 @@ const delays = ['delay-150', 'delay-300', 'delay-450', 'delay-600', 'delay-750']
                     const person = s === steps.length - 1;
                     return (
                       <li class="relative pb-3 pl-9 before:absolute before:top-6 before:bottom-0 before:left-[0.6875rem] before:w-px before:bg-edge last:pb-0 last:before:hidden">
-                        <span aria-hidden="true" class:list={['absolute top-0 left-0 grid size-[1.4375rem] place-items-center rounded-full border border-edge text-xs font-semibold transition-colors duration-500', delays[s], person ? 'group-data-on/chapter:border-solid group-data-on/chapter:bg-solid group-data-on/chapter:text-on-solid' : 'group-data-on/chapter:border-faint group-data-on/chapter:text-text']}>{person ? <UserRound size={13} stroke-width={2.4} /> : s + 1}</span>
+                        <span aria-hidden="true" class:list={['absolute top-0 left-0 grid size-[1.4375rem] place-items-center rounded-full border border-edge text-xs font-semibold transition-colors duration-500', person ? 'group-data-on/chapter:border-solid group-data-on/chapter:bg-solid group-data-on/chapter:text-on-solid' : 'group-data-on/chapter:border-faint group-data-on/chapter:text-text']}>{person ? <UserRound size={13} stroke-width={2.4} /> : s + 1}</span>
                         <strong class="font-semibold text-text">{step}.</strong> {text}
                       </li>
                     );
@@ -52,31 +47,21 @@ const delays = ['delay-150', 'delay-300', 'delay-450', 'delay-600', 'delay-750']
               </dd>
             </div>
             <div><dt>Result</dt><dd>{result}</dd></div>
-            <div><dt id={`${id}-tools`}>Built with</dt><dd><ul aria-labelledby={`${id}-tools`} class="flex flex-wrap gap-1.5">{tools.map((tool) => <li class="rounded-md border border-line bg-surface px-2.5 py-1 text-sm leading-normal text-muted">{tool}</li>)}</ul></dd></div>
+            <div><dt id={`${id}-tools`}>Methods and tools</dt><dd><ul aria-labelledby={`${id}-tools`} class="flex flex-wrap gap-1.5">{tools.map((tool) => <li class="rounded-md border border-line bg-surface px-2.5 py-1 text-sm leading-normal text-muted">{tool}</li>)}</ul></dd></div>
           </dl>
           {more && <ArrowLink label={more[0]} href={more[1]} />}
         </Chapter>
       ))}
     </ol>
 
-    <p class="border-t border-line pt-10 pb-6 wide:col-start-1 wide:border-0 wide:pt-0 wide:pb-24"><a class="btn btn-main" href="/contact/">Discuss a problem like these<ArrowRight size={18} aria-hidden="true" /></a></p>
+    <p class="border-t border-line pt-10 pb-6 side:col-start-1 side:border-0 side:pt-0 side:pb-24"><a class="btn btn-main" href="/contact/">Discuss a problem like these<ArrowRight size={18} aria-hidden="true" /></a></p>
   </Stage>
 
-  <section class="border-t border-line bg-surface">
-    <div class="wrap section" aria-labelledby="designs">
+  <section class="border-t border-line bg-surface" aria-labelledby="designs">
+    <div class="wrap section">
       <Head id="designs" title="Designs in detail" text="How I would approach eight common problems today. Each has an interactive diagram that also shows what happens when a check fails. These are proposals, not delivered work." />
       <ul class="grid gap-x-14 sm:grid-cols-2">
-        {(await caseStudies()).map(({ id, data }) => (
-          <li class="border-t border-line">
-            <a href={`/case-studies/${id}/`} class="group flex h-full items-start justify-between gap-6 py-5">
-              <span>
-                <span class="block text-[1.125rem] leading-snug font-semibold tracking-tight">{data.hook}</span>
-                <span class="mt-1.5 block text-[0.9375rem] leading-normal text-muted">{data.title}</span>
-              </span>
-              <ArrowRight size={18} aria-hidden="true" class="mt-1 shrink-0 transition-transform group-hover:translate-x-1" />
-            </a>
-          </li>
-        ))}
+        {(await caseStudies()).map(({ id, data }) => <Row href={`/case-studies/${id}/`} title={data.hook} text={data.title} />)}
       </ul>
     </div>
   </section>

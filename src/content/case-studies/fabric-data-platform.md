@@ -1,11 +1,12 @@
 ---
 title: Enterprise data platform modernization on Microsoft Fabric
-hook: "Two teams, one month, three revenue numbers"
+hook: "Two teams, one month, three revenue numbers"
 summary: Replacing a web of scheduled extracts with one governed lakehouse, so every report reads the same tables and a failed load is visible before anyone opens a dashboard.
 industry: Professional services and other project-based businesses
 status: proposed
 order: 1
 shape: layers
+caption: "Records as received, cleaned and ready to report. The maroon one waits for its owner."
 stack: [Microsoft Fabric, OneLake, Data Factory pipelines, PySpark, Delta Lake, Direct Lake, Power BI, Microsoft Purview]
 diagram:
   columns: [Sources, Ingestion, Raw layer, Checks, Outcome, Who acts]

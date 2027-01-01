@@ -1,11 +1,12 @@
 ---
 title: Enterprise knowledge assistant with RAG and LLMs
 hook: "The policy everyone quotes and nobody can find"
-summary: An assistant that answers from company documents, shows the passage behind each answer, respects existing permissions, and passes the question to a person when the evidence is thin.
-industry: Regulated and document-heavy organisations
+summary: An assistant that answers from company documents, shows the passage behind each answer, respects permissions, and passes the question to a person when the evidence is thin.
+industry: Regulated and document-heavy organizations
 status: proposed
 order: 3
 shape: sheets
+caption: "Company documents around the answer somebody will act on."
 stack: [Azure AI Foundry, Azure AI Search, Python, SharePoint, Microsoft Entra ID]
 diagram:
   columns: [Content, Preparation, Index, Access, Response, Who gets it]
@@ -47,7 +48,7 @@ Staff know an answer exists and can't find it. Keyword search returns every vers
 
 ## Existing process
 
-Documents sit in shared drives and SharePoint sites organised by department. Several versions of the same procedure are live at once, and nobody keeps a record of the questions that went unanswered.
+Documents sit in shared drives and SharePoint sites organized by department. Several versions of the same procedure are live at once, and nobody keeps a record of the questions that went unanswered.
 
 ## Proposed architecture
 
@@ -62,7 +63,7 @@ Documents are parsed by structure, indexed for both exact wording and meaning, a
 
 ## Business value
 
-People lose less time searching and make fewer decisions from an outdated version. The organisation also gets a running list of what its documentation is missing. Useful measures are the share of questions answered with a correct source, the share passed to an expert, and repeat questions by topic.
+People lose less time searching and make fewer decisions from an outdated version. The organization also gets a running list of what its documentation is missing. Useful measures are the share of questions answered with a correct source, the share passed to an expert, and repeat questions by topic.
 
 ## Security and governance
 

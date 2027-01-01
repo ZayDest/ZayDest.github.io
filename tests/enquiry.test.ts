@@ -6,7 +6,12 @@ import { compose, mailLink } from '../src/lib/enquiry.ts';
 test('an enquiry lists only the answers that were given', () => {
   const { subject, body } = compose({ name: ' Asha ', company: 'Müller & Co', engagement: 'AI consulting', budget: '  ', requirements: 'One\nTwo' });
   assert.equal(subject, 'AI consulting enquiry from Müller & Co');
-  assert.equal(body, 'Name: Asha\nCompany: Müller & Co\nType of engagement: AI consulting\nProject requirements: One\nTwo');
+  assert.equal(body, 'Project requirements: One\nTwo\nName: Asha\nCompany: Müller & Co\nType of engagement: AI consulting');
+});
+
+test('the subject names the service a visitor came from', () => {
+  assert.equal(compose({ name: 'Asha' }, 'Computer vision').subject, 'Computer vision enquiry from Asha');
+  assert.equal(compose({ name: 'Asha', engagement: '' }).subject, 'Project enquiry from Asha');
 });
 
 test('a mail link survives symbols, line breaks and other alphabets', () => {

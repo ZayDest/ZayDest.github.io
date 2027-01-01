@@ -7,18 +7,19 @@ interface Props { href: string; shape: ShapeName; title: string; text: string; f
 const { href, shape, title, text, foot } = Astro.props;
 ---
 
-<li class="settle">
+<li>
   <a href={href} class="card group flex h-full flex-col overflow-hidden">
-    <span class="screen block aspect-[16/9] overflow-hidden border-b border-line">
-      <Image src={forms[shape]} alt="" quality={55} widths={[480, 800]} sizes="(width < 40rem) 92vw, 36rem" class="size-full object-contain transition-transform duration-500 group-hover:scale-105" />
+    <span data-card={shape} class="screen relative block aspect-[3/2] overflow-hidden border-b border-line">
+      <Image src={forms[shape]} alt="" quality={70} widths={[480, 1000]} sizes="(width < 40rem) 92vw, 36rem" class="size-full object-contain transition-transform duration-500 group-hover:scale-105" />
+      <canvas aria-hidden="true" class="absolute inset-0 size-full transition duration-500 group-hover:scale-105"></canvas>
     </span>
-    <span class="flex flex-1 flex-col p-5 sm:p-6">
-      <span class="text-xl leading-snug font-semibold tracking-tight">{title}</span>
-      <span class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</span>
+    <div class="flex flex-1 flex-col p-5 sm:p-6">
+      <h3 class="text-xl! leading-snug!">{title}</h3>
+      <p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p>
       <span class="mt-auto flex items-end justify-between gap-4 pt-5 text-[0.9375rem] leading-snug font-medium">
         {foot}
         <ArrowRight size={18} aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-1" />
       </span>
-    </span>
+    </div>
   </a>
 </li>

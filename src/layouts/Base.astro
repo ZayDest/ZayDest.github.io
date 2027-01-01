@@ -44,14 +44,14 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}, ${profile.title}`} />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.title}. ${profile.headline}`} />
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
   </head>
   <body class="font-sans">
-    <a href="#main" class="btn btn-main sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30">Skip to content</a>
+    <a href="#main" class="btn btn-main sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:px-4">Skip to content</a>
 
-    <header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
+    <header class="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md in-[[data-theme=light]]:bg-bg">
       <div class="wrap flex h-16 items-center gap-2">
         <a href="/" class="mr-auto flex min-h-11 items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
@@ -92,8 +92,8 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     <main id="main" tabindex="-1" class="outline-none"><slot /></main>
 
     <footer class="border-t border-line bg-surface">
-      <div class="wrap grid gap-x-12 gap-y-10 py-12 sm:grid-cols-2 wide:grid-cols-[1.6fr_1fr_1fr_1fr] wide:py-16">
-        <div class="sm:col-span-2 wide:col-span-1">
+      <div class="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 sm:gap-x-12 wide:grid-cols-[1.6fr_1fr_1fr_1fr] wide:py-16">
+        <div class="col-span-full wide:col-span-1">
           <p class="font-semibold">{profile.name}</p>
           <p class="mt-1.5 max-w-xs text-[0.9375rem] text-muted">{profile.title}. Enterprise AI, data platforms and applied machine learning.</p>
           <p class="mt-4 max-w-xs text-sm text-faint">No cookies, no trackers, and nothing loaded from other companies.</p>
@@ -108,9 +108,9 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
             </ul>
           </nav>
         ))}
-        <div>
+        <div class="max-sm:col-span-2">
           <p class="text-sm font-semibold">Connect</p>
-          <ul class="mt-2">
+          <ul class="mt-2 max-sm:flex max-sm:flex-wrap max-sm:gap-x-7">
             <li><a href="/contact/" class="inline-flex min-h-10 items-center text-[0.9375rem] text-muted hover:text-text">Discuss a project</a></li>
             {profile.email && <li><a href={`mailto:${profile.email}`} class="inline-flex min-h-10 items-center text-[0.9375rem] text-muted hover:text-text">{profile.email}</a></li>}
             {[['LinkedIn', profile.linkedin], ['GitHub', profile.github]].map(([label, href]) => (
@@ -122,7 +122,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
     </footer>
 
     <script>
-      import { startScene } from '../lib/scene.ts';
+      import { startCards, startScene } from '../lib/scene.ts';
 
       const root = document.documentElement;
       const themeButton = document.getElementById('theme')!;
@@ -139,10 +139,53 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' 
         show();
       });
       show();
+      // Going back shows a page as it was left. The phone menu should be closed then, and the theme the one chosen since.
+      addEventListener('pageshow', ({ persisted }) => {
+        if (!persisted) return;
+        document.querySelector('header details')!.removeAttribute('open');
+        try { root.dataset.theme = localStorage.getItem('theme') ?? root.dataset.theme; } catch {}
+        show();
+      });
+
+      // Headings and cards below the window rise into place as the reader reaches them. What is in view on arrival never moves.
+      // Without this script, or for people who prefer less motion, everything simply stands there.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const arrivals = new IntersectionObserver((entries) => {
+          entries.filter(({ isIntersecting }) => isIntersecting).forEach(({ target }, i) => {
+            const block = target as HTMLElement;
+            block.style.transitionDelay = `${Math.min(i, 5) * 70}ms`;
+            block.dataset.rise = 'in';
+            arrivals.unobserve(block);
+          });
+          // Everything above the window counts as reached, also what the reader jumped over.
+        }, { rootMargin: '99999px 0px -5%' });
+        for (const found of document.querySelectorAll<HTMLElement>('main :is([data-rise], h2, .h2, .card, .panel)')) {
+          // A card moves by itself when someone points at it, so here its list item does the moving.
+          const block = found.matches('.card') ? found.parentElement! : found;
+          if (block.closest('astro-island') || block.parentElement!.closest('[data-rise], .panel') || block.getBoundingClientRect().top < innerHeight) continue;
+          block.dataset.rise = 'wait';
+          arrivals.observe(block);
+        }
+        // Someone moving by keyboard sees where they are at once.
+        document.addEventListener('focusin', ({ target }) => {
+          const block = (target as Element).closest<HTMLElement>('[data-rise="wait"]');
+          if (block) block.dataset.rise = 'in';
+        });
+      }
 
       // Text and pictures come first. Starting the 3D can hold up the browser, so it waits until the page has loaded and been drawn.
       const viewers = document.querySelectorAll<HTMLElement>('[data-viewer]');
-      const begin = () => requestAnimationFrame(() => setTimeout(() => viewers.forEach(startScene), 200));
+      // The pictures on cards start when the first of them comes close. Who prefers less motion keeps the still ones.
+      const cards = [...document.querySelectorAll<HTMLElement>('[data-card]')];
+      const close = new IntersectionObserver((entries) => {
+        if (!entries.some(({ isIntersecting }) => isIntersecting) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        close.disconnect();
+        startCards(cards);
+      }, { rootMargin: '500px' });
+      const begin = () => requestAnimationFrame(() => setTimeout(() => {
+        viewers.forEach(startScene);
+        cards.forEach((card) => close.observe(card));
+      }, 200));
       if (document.readyState === 'complete') begin();
       else addEventListener('load', begin, { once: true });
     </script>

@@ -6,6 +6,7 @@ industry: Finance teams in project and services businesses
 status: proposed
 order: 2
 shape: bars
+caption: "The figures of a closed month. One needs an explanation, and the controller signs it off."
 stack: [Microsoft Fabric, PySpark, SQL, DAX, Power BI, Azure AI Foundry, Python]
 diagram:
   columns: [Records, Preparation, KPI layer, Analysis, Draft, Who acts]
@@ -25,7 +26,7 @@ diagram:
       steps:
         - { at: gl, text: "Postings for the period are loaded with their entity, project and currency." }
         - { at: prep, text: "Loaded totals are compared with the ledger's own control totals." }
-        - { at: kpi, text: "Margin, utilisation and realised rate are calculated from one agreed formula each." }
+        - { at: kpi, text: "Margin, utilization and realized rate are calculated from one agreed formula each." }
         - { at: variance, text: "Movements against budget and prior period are ranked by size and cause." }
         - { at: draft, text: "A language model turns the ranked table into sentences. It does no arithmetic." }
         - { at: sign, text: "The controller edits and approves. Nothing is distributed before that." }
@@ -40,7 +41,7 @@ diagram:
 
 ## Industry context
 
-Services businesses are judged on a handful of figures: revenue, margin, utilisation, realised rate and work in progress. All of them depend on joining the ledger to timesheets and project data.
+Services businesses are judged on a handful of figures: revenue, margin, utilization, realized rate and work in progress. All of them depend on joining the ledger to timesheets and project data.
 
 ## Business challenge
 

@@ -1,7 +1,9 @@
 ---
 import { ArrowRight, Check } from '@lucide/astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import Jump from '../components/Jump.astro';
 import PageHead from '../components/PageHead.astro';
-import ServiceIcon from '../components/ServiceIcon.astro';
+import Talk from '../components/Talk.astro';
 import { profile } from '../data/profile.ts';
 import { services } from '../data/services.ts';
 import Base from '../layouts/Base.astro';
@@ -29,38 +31,44 @@ const schema = {
     shape="orbits8"
     title="Solutions"
     lead="Eight problems companies bring to a data team, and what I'd do about each. I take enquiries from India, the UAE, Saudi Arabia, Qatar, the UK, Germany, the Netherlands and the rest of Europe."
-    text="Eight services around one problem."
+    text="Eight services around your decision."
   />
 
-  <div class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]">
-    <nav aria-label="Services" class="mb-8">
-      <ul class="flex flex-wrap gap-2">
-        {services.map(({ id, name }) => <li><a class="flex min-h-10 items-center rounded-lg border border-line bg-surface px-3.5 text-[0.9375rem] text-muted transition-colors hover:border-edge hover:text-text" href={`#${id}`}>{name}</a></li>)}
-      </ul>
+  <div class="wrap">
+    <nav aria-label="Services" class="mb-9">
+      <Jump items={services} class="sm:grid-cols-2 wide:grid-cols-4" />
     </nav>
     <div class="grid gap-5 wide:gap-6">
       {
-        services.map((service) => (
-          <section id={service.id} class="panel grid scroll-mt-24 gap-x-14 gap-y-8 p-6 sm:p-8 wide:grid-cols-[1fr_1.7fr] wide:p-10" aria-labelledby={`${service.id}-title`}>
-            <div class="flex flex-col items-start">
-              <ServiceIcon id={service.id} />
+        services.map((service, i) => (
+          <section id={service.id} class="panel grid gap-x-14 gap-y-7 p-6 sm:p-8 wide:grid-cols-[1fr_1.7fr] wide:grid-rows-[auto_auto_1fr] wide:p-10 [&_dd]:mt-1.5 [&_dd]:text-pretty [&_dd]:text-muted [&_dt]:text-[0.9375rem] [&_dt]:font-semibold" aria-labelledby={`${service.id}-title`}>
+            <div>
+              <span class="grid size-8 place-items-center rounded-full border border-edge text-sm font-semibold" aria-hidden="true">{i + 1}</span>
               <h2 id={`${service.id}-title`} class="mt-5 text-[1.5rem]!">{service.name}</h2>
               <p class="mt-2.5 text-muted">{service.when}</p>
-              <a class="btn btn-quiet mt-6" href={`/contact/?type=${encodeURIComponent(service.engagement)}`}>
-                Ask about this<span class="sr-only">: {service.name}</span><ArrowRight size={17} aria-hidden="true" />
-              </a>
             </div>
-            <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2 [&_dd]:mt-1.5 [&_dd]:text-muted [&_dt]:text-[0.9375rem] [&_dt]:font-semibold">
-              <div class="sm:col-span-2"><dt>The problem</dt><dd>{service.problem}</dd></div>
-              <div class="sm:col-span-2"><dt>What I'd do</dt><dd>{service.solution}</dd></div>
-              <div class="sm:col-span-2"><dt>What it could be worth</dt><dd>{service.value}</dd></div>
-              <div class="border-line sm:row-span-2 sm:border-t sm:pt-6"><dt>What you'd receive</dt><dd><ul class="grid gap-1.5">{service.deliverables.map((item) => <li class="flex items-start gap-2.5"><Check size={16} aria-hidden="true" class="mt-1 shrink-0 text-faint" />{item}</li>)}</ul></dd></div>
-              <div class="border-line sm:border-t sm:pt-6"><dt>Typical industries</dt><dd>{service.industries}</dd></div>
+            <dl class="grid content-start gap-y-6 wide:col-start-2 wide:row-span-3 wide:row-start-1">
+              <div><dt>The problem</dt><dd>{service.problem}</dd></div>
+              <div><dt>What I'd do</dt><dd>{service.solution}</dd></div>
+              <div><dt>What it could be worth</dt><dd>{service.value}</dd></div>
+              <div class="border-t border-line pt-6"><dt>What you'd receive</dt><dd><ul class="grid gap-x-10 gap-y-1.5 sm:grid-cols-2">{service.deliverables.map((item) => <li class="flex items-start gap-2.5"><Check size={16} aria-hidden="true" class="mt-1 shrink-0 text-faint" />{item}</li>)}</ul></dd></div>
+            </dl>
+            <dl class="grid gap-x-10 gap-y-5 border-line max-wide:border-t max-wide:pt-6 sm:max-wide:grid-cols-2 wide:col-start-1 wide:row-start-3 wide:self-end">
+              <div><dt>Typical industries</dt><dd>{service.industries}</dd></div>
               <div><dt>Technology</dt><dd>{service.stack}</dd></div>
             </dl>
+            {/* On a phone the button ends the card, where the reader has made up their mind. */}
+            <div class="wide:col-start-1 wide:row-start-2 [&>p]:mt-4">
+              <a class="btn btn-quiet" href={`/contact/?type=${encodeURIComponent(service.engagement)}&about=${encodeURIComponent(service.name)}`}>
+                Ask about this<span class="sr-only">: {service.name}</span><ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <ArrowLink label={service.proof[0]} href={service.proof[1]} />
+            </div>
           </section>
         ))
       }
     </div>
   </div>
+
+  <Talk />
 </Base>

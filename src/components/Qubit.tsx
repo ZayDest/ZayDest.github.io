@@ -24,7 +24,7 @@ export default function Qubit() {
         <ellipse cx="130" cy="130" rx="100" ry="26" className="stroke-edge" strokeWidth="1.5" />
         <path d="M130 30V230" className="stroke-edge" strokeWidth="1.5" />
         <path d={`M130 130L${tip.x} ${tip.y}`} className="stroke-text" strokeWidth="3" strokeLinecap="round" />
-        <circle cx={tip.x} cy={tip.y} r="8" className="fill-accent" />
+        <circle cx={tip.x} cy={tip.y} r="8" className="fill-text" />
         <g className="fill-muted" fontSize="17" fontWeight="600" textAnchor="middle">
           <text x="130" y="20">0</text>
           <text x="130" y="254">1</text>
@@ -50,7 +50,7 @@ export default function Qubit() {
           Theory says <strong>{percent(chance)}</strong> of measurements read 1.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-2.5">
+        <div className="mt-6 flex flex-wrap gap-2.5 max-wide:*:w-full">
           <button type="button" className="btn btn-quiet" onClick={() => measure(1)}>Measure once</button>
           <button type="button" className="btn btn-main" onClick={() => measure(100)}>Measure 100 times</button>
           <button type="button" className="btn text-muted hover:text-text" onClick={() => setSeen({ ones: 0, runs: 0 })}>Start again</button>
@@ -64,7 +64,7 @@ export default function Qubit() {
         <p role="status" className="mt-3 min-h-[3.2em] text-[0.9375rem] text-muted">
           {seen.runs === 0
             ? 'No measurements yet. The upright line marks what theory predicts.'
-            : `You measured ${seen.runs.toLocaleString('en-GB')} ${seen.runs === 1 ? 'time' : 'times'} and read 1 in ${percent(share)} of them. At this many runs, an estimate is typically off by about ${(error * 100).toFixed(1)} percentage points.`}
+            : `The bar is your result: ${percent(share)} of ${seen.runs.toLocaleString('en-GB')} ${seen.runs === 1 ? 'measurement' : 'measurements'} read 1. The upright line is what theory predicts. At this many runs, an estimate is typically off by about ${(error * 100).toFixed(1)} percentage points.`}
         </p>
       </div>
     </div>

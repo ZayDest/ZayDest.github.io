@@ -11,7 +11,7 @@ export const engagementTypes = [
 type Service = {
   id: string;
   name: string;
-  /** The situation a client would recognise, in their words. */
+  /** The situation a client would recognize, in their words. */
   when: string;
   problem: string;
   solution: string;
@@ -20,6 +20,8 @@ type Service = {
   deliverables: string[];
   stack: string;
   engagement: (typeof engagementTypes)[number];
+  /** Where this site shows the same kind of work. */
+  proof: [label: string, href: string];
 };
 
 export const services: Service[] = [
@@ -35,6 +37,7 @@ export const services: Service[] = [
     deliverables: ['Readiness assessment', 'Scored list of use cases', 'AI strategy and roadmap', 'Governance model', 'Adoption plan'],
     stack: 'Microsoft Fabric, Azure AI Foundry, Power BI, and the cloud and identity setup you already have',
     engagement: 'AI consulting',
+    proof: ['All eight use cases', '/case-studies/'],
   },
   {
     id: 'agentic-automation',
@@ -48,6 +51,7 @@ export const services: Service[] = [
     deliverables: ['Process map and shortlist', 'Agent and tool design', 'Approval and escalation rules', 'Evaluation suite', 'Production rollout'],
     stack: 'Azure AI Foundry, large and small language models, Python, SQL, ERP and CRM APIs',
     engagement: 'Project implementation',
+    proof: ['Use case: An AI agent that works from live data', '/case-studies/#ai-agent'],
   },
   {
     id: 'knowledge-intelligence',
@@ -61,6 +65,7 @@ export const services: Service[] = [
     deliverables: ['Content and permission audit', 'Search design', 'Assistant with citations', 'Test set of real questions', 'Operating guide'],
     stack: 'Azure AI Foundry, Azure AI Search, retrieval-augmented generation, Python, SharePoint',
     engagement: 'Project implementation',
+    proof: ['Design: The policy everyone quotes and nobody can find', '/case-studies/knowledge-assistant/'],
   },
   {
     id: 'data-platform',
@@ -74,6 +79,7 @@ export const services: Service[] = [
     deliverables: ['Architecture and migration plan', 'Lakehouse and pipelines', 'Quality rules and monitoring', 'Semantic model with row-level security', 'Handover and training'],
     stack: 'Microsoft Fabric, OneLake, PySpark, Delta Lake, SQL, Power BI',
     engagement: 'Data platform modernization',
+    proof: ['Use case: One platform in place of scattered sources', '/case-studies/#data-platform'],
   },
   {
     id: 'predictive-analytics',
@@ -87,6 +93,7 @@ export const services: Service[] = [
     deliverables: ['Data and baseline review', 'Tested model with error analysis', 'Scheduled scoring pipeline', 'Dashboard or system integration', 'Monitoring and retraining plan'],
     stack: 'Python, scikit-learn, PySpark, Microsoft Fabric, Power BI',
     engagement: 'Project implementation',
+    proof: ['Use case: The right stock for a jewellery shop', '/case-studies/#jewellery-stock'],
   },
   {
     id: 'computer-vision',
@@ -100,6 +107,7 @@ export const services: Service[] = [
     deliverables: ['Image audit and labelling guide', 'Detection and recognition models', 'Review screen for uncertain cases', 'Accuracy report by product', 'Cloud or on-device deployment'],
     stack: 'Python, TensorFlow, OpenCV, Azure',
     engagement: 'Project implementation',
+    proof: ['Use case: Spotting the missing helmet', '/case-studies/#helmet-detection'],
   },
   {
     id: 'product-development',
@@ -113,6 +121,7 @@ export const services: Service[] = [
     deliverables: ['Problem and user brief', 'Proof of concept with measured results', 'MVP', 'Production architecture and cost model', 'Launch and handover'],
     stack: 'Python, Azure AI Foundry, SQL, web and API services',
     engagement: 'AI product development',
+    proof: ['Use case: Mock interviews, real feedback', '/case-studies/#interview-practice'],
   },
   {
     id: 'technical-advisory',
@@ -126,5 +135,6 @@ export const services: Service[] = [
     deliverables: ['Written review with ranked findings', 'Feasibility or due-diligence report', 'Cost-reduction options', 'Implementation plan'],
     stack: 'Whatever you run today, with most depth in Microsoft Fabric and Azure',
     engagement: 'Technical advisory',
+    proof: ['Eight designs in detail', '/case-studies/#designs'],
   },
 ];

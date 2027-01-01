@@ -39,8 +39,10 @@ export const collections = {
       status: z.enum(['implemented', 'prototype', 'concept', 'proposed']),
       order: z.number(),
       stack: z.array(z.string()),
-      // The 3D form shown with this case study. The options are listed at the end of src/lib/shapes.ts.
+      // The 3D picture shown with this case study. The options are listed at the end of src/lib/shapes.ts.
       shape,
+      // One sentence about what the picture shows.
+      caption: z.string(),
       diagram,
     }),
   }),
@@ -68,6 +70,10 @@ export const collections = {
       title: z.string(),
       summary: z.string(),
       field: z.string(),
+      order: z.number(),
+      // The 3D picture at the top, and one sentence about what it shows.
+      shape,
+      caption: z.string(),
       date: z.coerce.date(),
       repo: z.url(),
       data: z.string(),

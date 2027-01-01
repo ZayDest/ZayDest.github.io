@@ -2,10 +2,11 @@
 title: Enterprise data governance and historical data management
 hook: "Why last year's report changed overnight"
 summary: Keeping every version of key business records with the dates they applied, so a report can be reproduced as it was and the reason for a change can be found.
-industry: Organisations whose structure, clients or regions change often
+industry: Organizations whose structure, clients or regions change often
 status: proposed
 order: 8
 shape: shells
+caption: "Every version of a record is kept. The maroon tab marks the one a person decides on."
 stack: [Microsoft Fabric, Delta Lake, PySpark, SQL, Microsoft Purview, Power BI]
 diagram:
   columns: [Source change, Detection, Validation, History, Use, Who gets it]
@@ -61,7 +62,7 @@ Type 2 dimensions keep a row for every version of a record, with the dates it wa
 
 ## Business value
 
-Someone who asks the same question twice gets the same figure, and reorganisations stop breaking trend lines. Useful measures are the share of restatements that can be explained, the number of unresolved ownership conflicts, and the time it takes to answer "why did this change?"
+Someone who asks the same question twice gets the same figure, and reorganizations stop breaking trend lines. Useful measures are the share of restatements that can be explained, the number of unresolved ownership conflicts, and the time it takes to answer "why did this change?"
 
 ## Security and governance
 

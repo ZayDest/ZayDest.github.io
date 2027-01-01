@@ -2,6 +2,9 @@
 title: Letting a swarm choose the genes
 summary: Can a particle swarm pick a smaller set of genes and still separate cancer types with a simple nearest-neighbour model?
 field: Feature selection
+order: 1
+shape: split
+caption: "Most samples are easy to place. One was not."
 date: 2022-12-12
 repo: https://github.com/ZayDest/Cancer_Classification_PSO_KNN
 data: 801 samples with 20,531 gene-expression features each

@@ -19,12 +19,11 @@ type UseCase = Scene & {
 
 export const opening: Scene & { title: string; lead: string; text: string } = {
   title: 'Use cases I’ve solved',
-  lead: 'Eight business problems, each shown from start to finish: what stood in the way, what I built, and what it made possible.',
-  text: 'Clients are described, never named. In each picture, maroon marks the point where a person takes over.',
+  lead: 'Eight business problems, each shown from start to finish: what stood in the way, how I solved it, and what it made possible.',
+  text: 'Clients stay unnamed. In each picture, maroon marks the point where a person takes over.',
   shape: 'decision',
   tags: [
-    { text: 'Source data', at: [-1.1, 0.75, 0.4] },
-    { text: 'A decision', at: [0, 0.48, 0], person: true },
+    { text: 'A decision', at: [0, 0.47, 0], person: true },
   ],
 };
 
@@ -49,10 +48,9 @@ export const useCases: UseCase[] = [
     more: ['How I would design it today', '/case-studies/fabric-data-platform/'],
     shape: 'layers',
     tags: [
-      { text: 'Storage', at: [-1.1, -0.3, 0.3] },
-      { text: 'Processing', at: [-1.02, 0.25, 0.3] },
-      { text: 'Analytics', at: [-0.9, 0.92, 0] },
-      { text: 'Data owner', at: [1.12, 0.52, 0], person: true },
+      { text: 'Storage', at: [-1.25, -0.92, 0.72] },
+      { text: 'Analytics', at: [-0.96, 0.66, 0.5] },
+      { text: 'Data owner', at: [1.14, 0.25, -0.81], person: true },
     ],
   },
   {
@@ -75,10 +73,8 @@ export const useCases: UseCase[] = [
     more: ['How I would automate the month-end pack', '/case-studies/financial-reporting/'],
     shape: 'store',
     tags: [
-      { text: 'Hotels', at: [-1.12, 0.92, 0] },
-      { text: 'Restaurants', at: [0, 1.12, 0] },
-      { text: 'Finance', at: [1.12, 0.92, 0] },
-      { text: 'One set of KPIs', at: [0, -0.62, 0.5], person: true },
+      { text: 'Five systems', at: [0, 0.93, -0.55] },
+      { text: 'One set of KPIs', at: [0, -0.64, 0.3], person: true },
     ],
   },
   {
@@ -95,13 +91,13 @@ export const useCases: UseCase[] = [
       ['Show', 'The answer appears as a chart.'],
       ['Explore', 'The reader follows up with the next question.'],
     ],
-    result: 'Teams can follow a question through to its answer themselves, without waiting for a new report.',
+    result: 'The design lets teams follow a question through to its answer themselves, without waiting for a new report.',
     tools: ['Generative AI', 'Self-service analytics'],
     more: ['How I would build an assistant that cites its sources', '/case-studies/knowledge-assistant/'],
     shape: 'ask',
     tags: [
-      { text: 'The answer, as a chart', at: [0.62, 0.92, 0] },
-      { text: 'Why did sales dip in March?', at: [0, -0.86, 0.42], person: true },
+      { text: 'The answer, as a chart', at: [0, 0.99, -0.15] },
+      { text: 'Why did sales dip in March?', at: [0, -0.44, 0.62], person: true },
     ],
   },
   {
@@ -124,10 +120,9 @@ export const useCases: UseCase[] = [
     more: ['How I would test an agent before release', '/case-studies/ai-evaluation/'],
     shape: 'relay',
     tags: [
-      { text: 'Live data', at: [-0.95, 0.24, 0] },
-      { text: 'Analysis', at: [0.92, 0.5, -0.95] },
-      { text: 'Action', at: [0.95, 0.24, 0] },
-      { text: 'People decide', at: [0, -0.26, 0.95], person: true },
+      { text: 'Live data', at: [0, -0.17, -1.02] },
+      { text: 'Analysis', at: [1.02, -0.05, 0] },
+      { text: 'People decide', at: [0, -0.15, 1.02], person: true },
     ],
   },
   {
@@ -135,23 +130,20 @@ export const useCases: UseCase[] = [
     name: 'Predictive analytics',
     title: 'Seeing the next vacancy before it opens',
     problem:
-      'Retirements and promotions leave gaps that take time to fill. Planning often starts only once the place is already empty.',
+      'Retirements and promotions leave gaps that take time to fill. Planning often starts only once the role is already empty.',
     built:
       'I created a machine learning model in Python and TensorFlow that predicts recruitment, retirement and promotion trends.',
     steps: [
       ['Learn', 'The model studies past workforce records.'],
       ['Predict', 'It estimates how many people will join, move up and retire.'],
-      ['Plan', 'HR prepares for the places that will open.'],
+      ['Plan', 'HR prepares for the roles that will open.'],
     ],
     result: 'Workforce planning can start from expected changes, ahead of the vacancies they create.',
     tools: ['Python', 'TensorFlow'],
     more: ['How I approach predictive analytics', '/solutions/#predictive-analytics'],
     shape: 'crew',
     tags: [
-      { text: 'Joining', at: [-1.05, -0.38, 0] },
-      { text: 'Moving up', at: [1.02, 0.24, 0] },
-      { text: 'Retiring', at: [1.2, 0.74, 0] },
-      { text: 'Plan for this place', at: [0.21, 1.06, 0], person: true },
+      { text: 'Plan for this role', at: [0, 0.84, -0.42], person: true },
     ],
   },
   {
@@ -171,9 +163,8 @@ export const useCases: UseCase[] = [
     more: ['How I approach predictive analytics', '/solutions/#predictive-analytics'],
     shape: 'gems',
     tags: [
-      { text: 'Sold', at: [-0.95, 0.32, 0] },
-      { text: 'Expected', at: [0.98, 0.62, 0] },
-      { text: 'Order these', at: [0.38, 0.96, 0], person: true },
+      { text: 'Sold', at: [-1.2, 0.28, 0] },
+      { text: 'Order these', at: [0.4, 0.94, 0], person: true },
     ],
   },
   {
@@ -193,8 +184,7 @@ export const useCases: UseCase[] = [
     more: ['How I would check images at scale', '/case-studies/retail-computer-vision/'],
     shape: 'helmets',
     tags: [
-      { text: 'Helmet on', at: [-0.44, 0.84, 0.3] },
-      { text: 'No helmet: step in', at: [0.88, 0.84, 0.3], person: true },
+      { text: 'No helmet: step in', at: [0.8, 0.52, 0.3], person: true },
     ],
   },
   {
@@ -203,7 +193,7 @@ export const useCases: UseCase[] = [
     title: 'Mock interviews, real feedback',
     problem: 'Candidates often rehearse alone and rarely learn how their answers come across.',
     built:
-      'I created an AI proctor for mock interviews. It uses natural language processing and deep learning to assess each response.',
+      'I created an AI assessor for mock interviews. It uses natural language processing and deep learning to judge each response.',
     steps: [
       ['Answer', 'The candidate responds to an interview question.'],
       ['Read', 'Language processing picks out what was said.'],
@@ -214,9 +204,7 @@ export const useCases: UseCase[] = [
     tools: ['Natural language processing', 'Deep learning'],
     shape: 'voice',
     tags: [
-      { text: 'Answer 1', at: [-0.92, 0.82, 0.1] },
-      { text: 'Answer 2', at: [-0.05, 0.98, 0.3] },
-      { text: 'Practise this one', at: [0.86, 0.78, 0.1], person: true },
+      { text: 'Practise this one', at: [0.84, 0.71, 0.24], person: true },
     ],
   },
 ];

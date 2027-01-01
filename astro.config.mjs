@@ -20,7 +20,7 @@ export default defineConfig({
     csp: {
       scriptDirective: { hashes: [hash('./src/lib/theme.js')] },
       styleDirective: { hashes: [hash('./src/lib/fade.css')] },
-      directives: ["default-src 'self'", "img-src 'self' data:", "object-src 'none'", "base-uri 'self'"],
+      directives: ["default-src 'self'", "img-src 'self' data:", "object-src 'none'", "base-uri 'self'", "form-action 'none'"],
     },
   },
   // Small files stay files. Embedding them as data: addresses would break the content security policy.

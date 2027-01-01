@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import CaseCard from '../components/CaseCard.astro';
 import Head from '../components/Head.astro';
-import ServiceIcon from '../components/ServiceIcon.astro';
+import Row from '../components/Row.astro';
 import Story from '../components/Story.astro';
+import Talk from '../components/Talk.astro';
 import Trace from '../components/Trace.tsx';
 import { platform } from '../data/platform.ts';
 import { profile } from '../data/profile.ts';
@@ -25,28 +26,32 @@ const person = {
 
 // Each figure can be checked on this site.
 const figures = [
-  ['240 of 241', 'test samples classified correctly in my gene-expression experiment', '/lab/gene-selection/'],
   ['8', 'use cases solved, each shown from problem to result', '/case-studies/'],
-  ['3', 'published experiments, with code and limitations', '/lab/'],
+  ['5', 'source systems brought into one set of KPIs', '/case-studies/#kpi-warehouse'],
+  ['20+', 'seminars on data science at colleges and universities', '/journey/#mentoring'],
   ['2021', 'the year I started working in data science', '/journey/'],
 ];
 ---
 
 <Base
   title="Abdul Zaid | Lead Data Scientist, Enterprise AI and Data Platforms"
-  description="Abdul Zaid is a Lead Data Scientist working on enterprise AI, agentic automation and Microsoft Fabric data platforms, with research in quantum machine learning."
+  description="Abdul Zaid is a Lead Data Scientist working on enterprise AI, agentic automation and Microsoft Fabric data platforms, with a research interest in quantum machine learning."
   schema={person}
 >
   <Story>
     <h1>{profile.name}</h1>
-    <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{[profile.title, ...profile.focus].join('\u00a0| ')}</p>
-    <p class="mt-7 max-w-[24em] text-[1.4rem] leading-[1.32] font-semibold tracking-tight sm:text-[1.7rem]">{profile.headline}</p>
-    <p class="lead mt-4">{profile.intro}</p>
-    <div class="mt-8 flex flex-wrap gap-3">
+    <p class="mt-1.5 font-medium side:mt-3 side:text-[1.1875rem]">{profile.title}</p>
+    {/* Each bar belongs to the field after it and is hidden at the start of a row. */}
+    <div class="mt-2 overflow-x-clip text-sm text-muted side:text-[0.9375rem]">
+      <ul class="-ml-[calc(0.625rem+1px)] flex flex-wrap gap-y-2">{profile.focus.map((field) => <li class="border-l border-faint px-2.5 leading-none">{field}</li>)}</ul>
+    </div>
+    <p class="mt-3 text-[1.25rem] leading-[1.32] font-semibold tracking-tight sm:text-[1.45rem] side:mt-7 side:max-w-[24em] wide:text-[1.7rem]">{profile.headline.split(/(?<=\.) /).map((sentence) => <><span class="inline-block">{sentence}</span>{' '}</>)}</p>
+    <p class="lead mt-4 stacked:order-1">{profile.intro}</p>
+    <div class="mt-4 flex flex-wrap gap-3 max-sm:*:w-full side:mt-8">
       <a class="btn btn-main" href="/contact/">Discuss an AI project<ArrowRight size={18} aria-hidden="true" /></a>
       <a class="btn btn-quiet" href="/case-studies/">Explore my work</a>
     </div>
-    <p class="mt-5 flex flex-wrap gap-x-6 text-[0.9375rem] text-muted">
+    <p class="mt-3 flex flex-wrap gap-x-6 text-[0.9375rem] text-muted stacked:order-2 side:mt-5">
       <a class="inline-flex min-h-11 items-center gap-1 hover:text-text" href={profile.linkedin} rel="noopener me" target="_blank">Connect on LinkedIn<ArrowUpRight size={15} aria-hidden="true" /></a>
       <a class="inline-flex min-h-11 items-center gap-1 hover:text-text" href={profile.github} rel="noopener me" target="_blank">View GitHub<ArrowUpRight size={15} aria-hidden="true" /></a>
     </p>
@@ -55,10 +60,10 @@ const figures = [
   <section class="border-t border-line bg-surface" aria-label="In numbers">
     <ul class="wrap grid grid-cols-2 px-0! wide:grid-cols-4">
       {figures.map(([figure, text, href], i) => (
-        <li class:list={['border-line', i % 2 && 'border-l', i > 1 && 'border-t wide:border-t-0', i === 2 && 'wide:border-l']}>
+        <li data-rise class:list={['border-line', i % 2 && 'border-l', i > 1 && 'border-t wide:border-t-0', i === 2 && 'wide:border-l']}>
           <a href={href} class="block h-full px-[clamp(1.25rem,4vw,2rem)] py-6 transition-colors hover:bg-raised sm:py-8">
-            <span class="block text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{figure}</span>
-            <span class="mt-1 block text-sm leading-normal text-muted">{text}</span>
+            <span class="block text-2xl leading-none font-semibold tracking-tight sm:text-[1.75rem] wide:text-[clamp(2rem,3vw,2.75rem)]">{figure}</span>
+            <span class="mt-2.5 block text-sm leading-normal text-muted wide:mt-3.5 wide:text-[0.9375rem]">{text}</span>
           </a>
         </li>
       ))}
@@ -74,21 +79,13 @@ const figures = [
 
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="trace">
     <Head id="trace" title="Follow a question to a decision" text="Three business questions, one shared platform. The maroon step is where a person has the final say." />
-    <Trace client:visible legend="Pick a question" {...platform} />
+    <div data-rise><Trace client:visible legend="Pick a question" {...platform} /></div>
   </section>
 
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="help">
     <Head id="help" title="How I can help" text="Eight services, each described by the problem it starts from." link={['See the solutions', '/solutions/']} />
-    <ul class="grid gap-4 sm:grid-cols-2 wide:grid-cols-4">
-      {services.map(({ id, when, name }) => (
-        <li class="settle">
-          <a href={`/solutions/#${id}`} class="card flex h-full flex-col p-5">
-            <ServiceIcon id={id} />
-            <h3 class="mt-5 text-[1.0625rem]!">{name}</h3>
-            <p class="mt-1.5 text-[0.9375rem] leading-normal text-muted">{when}</p>
-          </a>
-        </li>
-      ))}
+    <ul class="grid gap-x-14 sm:grid-cols-2">
+      {services.map(({ id, when, name }) => <Row href={`/solutions/#${id}`} title={when} text={name} />)}
     </ul>
   </section>
 
@@ -98,20 +95,14 @@ const figures = [
         <h2 id="quantum">Quantum AI, held to a fair test</h2>
         <p class="mt-4 text-muted">I study where quantum models could help with real learning problems. My one rule: the classical model gets tuned just as hard before anyone declares a winner. It's research, and I keep it separate from what I offer clients.</p>
         <a class="btn btn-quiet mt-7" href="/quantum-ai/">Measure a qubit yourself<ArrowRight size={17} aria-hidden="true" /></a>
+        <p class="mt-7 text-sm leading-normal text-faint">The picture shows an electron orbital. Each ball marks a place where a measurement could find the electron.</p>
       </div>
-      <div class="screen order-first min-h-64 border-line max-md:border-b md:order-none md:border-l">
-        <Image src={forms.orbital} alt="" quality={55} widths={[480, 800]} sizes="(width < 48rem) 92vw, 36rem" class="size-full object-cover" />
+      <div data-card="orbital" class="screen relative order-first min-h-72 border-line max-md:border-b md:order-none md:border-l">
+        <Image src={forms.orbital} alt="" quality={70} widths={[480, 1000]} sizes="(width < 48rem) 92vw, 36rem" class="absolute inset-0 size-full object-contain" />
+        <canvas aria-hidden="true" class="absolute inset-0 size-full transition duration-500"></canvas>
       </div>
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="talk">
-    <div class="panel flex flex-wrap items-center justify-between gap-x-10 gap-y-6 p-6 sm:p-9 wide:px-12">
-      <div class="max-w-xl">
-        <h2 id="talk">Have a data or AI problem worth solving?</h2>
-        <p class="mt-3 text-muted">Tell me what's stuck and what you've tried. A few lines are enough to start.</p>
-      </div>
-      <a class="btn btn-main" href="/contact/">Discuss a project<ArrowRight size={18} aria-hidden="true" /></a>
-    </div>
-  </section>
+  <Talk large />
 </Base>

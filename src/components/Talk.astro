@@ -1,0 +1,12 @@
+---
+import { ArrowRight } from '@lucide/astro';
+/** The invitation at the end of a page about work. The home page says it louder. */
+interface Props { large?: boolean }
+const { large } = Astro.props;
+---
+
+<section class="wrap section" aria-labelledby="talk">
+  <h2 id="talk" class:list={['max-w-[15em]', large && 'text-[clamp(2rem,1.45rem+2.2vw,3.4rem)]! leading-[1.08]!']}>Have a data or AI problem worth solving?</h2>
+  <p class="lead mt-4">Tell me what's stuck and what you've tried. A few lines are enough to start.</p>
+  <p class="mt-7"><a class="btn btn-main" href="/contact/">Discuss a project<ArrowRight size={18} aria-hidden="true" /></a></p>
+</section>

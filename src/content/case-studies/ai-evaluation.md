@@ -6,6 +6,7 @@ industry: Software and platform teams with AI in production
 status: proposed
 order: 7
 shape: loop
+caption: "Each change goes round through the same tests. A person reviews what fails."
 stack: [Python, Azure AI Foundry, GitHub Actions, SQL, Power BI]
 diagram:
   columns: [Change, Test set, Scoring, Gate, Release, Follow-up]
@@ -22,7 +23,7 @@ diagram:
     - name: A change that improves things
       steps:
         - { at: change, text: "Someone proposes a shorter prompt and a cheaper model." }
-        - { at: cases, text: "The change runs on real, anonymised cases grouped by task." }
+        - { at: cases, text: "The change runs on real, anonymized cases grouped by task." }
         - { at: score, text: "Code checks format, figures and citations. A judge model scores the rest." }
         - { at: gate, text: "Every group has to hold its score. An average isn't enough." }
         - { at: small, text: "A small share of traffic gets the new version first." }
@@ -51,7 +52,7 @@ A few people try their favourite questions before each release and decide by fee
 
 ## Proposed architecture
 
-Live traffic is sampled, anonymised and labelled to build an evaluation set. Every change to a prompt, model or data source runs against it. A gate compares the result with the current version, group by group. What passes goes to a small share of traffic first, and failures found in production become permanent test cases.
+Live traffic is sampled, anonymized and labelled to build an evaluation set. Every change to a prompt, model or data source runs against it. A gate compares the result with the current version, group by group. What passes goes to a small share of traffic first, and failures found in production become permanent test cases.
 
 ## Technical implementation
 

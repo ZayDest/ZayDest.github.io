@@ -1,0 +1,11 @@
+---
+/** A numbered list that leads to the parts of a page. */
+interface Props { items: { id: string; name: string }[]; class?: string }
+const { items, class: more } = Astro.props;
+---
+
+<ol class:list={['grid gap-x-8 border-t border-line pt-3', more]}>
+  {items.map(({ id, name }, i) => (
+    <li><a href={`#${id}`} class="flex min-h-11 items-baseline gap-3 py-2.5 text-[0.9375rem] leading-snug font-medium text-muted transition-colors hover:text-text"><span class="w-3 shrink-0 text-sm text-faint">{i + 1}</span>{name}</a></li>
+  ))}
+</ol>

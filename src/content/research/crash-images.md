@@ -2,6 +2,9 @@
 title: Spotting car crashes in 329 photos
 summary: How far does a pretrained image network get when there are only a few hundred examples to learn from?
 field: Computer vision
+order: 3
+shape: sheets
+caption: "Photos around one decision: crash or no crash?"
 date: 2022-12-12
 repo: https://github.com/ZayDest/Car_Accident_Classification
 data: 329 photos in two classes, crash and no crash

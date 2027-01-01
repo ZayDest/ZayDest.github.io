@@ -6,6 +6,7 @@ industry: Vehicle manufacturers and dealer groups
 status: proposed
 order: 5
 shape: funnel
+caption: "Many enquiries at the top, fewer at every step, and one that needs a call."
 stack: [Microsoft Fabric, PySpark, SQL, Python, scikit-learn, Power BI]
 diagram:
   columns: [Touchpoints, Matching, Funnel, Signal, Action, Who acts]

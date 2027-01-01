@@ -20,7 +20,7 @@ On a lakehouse, a merge can do this in one operation. It compares a hash of the 
 
 ## What it means for a business
 
-Reorganisations stop rewriting the past. Finance can show the year as it was reported and also restate it in today's structure, and can say which of the two is on the slide.
+Reorganizations stop rewriting the past. Finance can show the year as it was reported and also restate it in today's structure, and can say which of the two is on the slide.
 
 There is a cost. Tables grow, queries need a date, and someone has to own the decision about which fields to track.
 

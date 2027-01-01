@@ -9,7 +9,7 @@ topic: Enterprise AI
 published: 2027-01-15
 draft: true
 references:
-  - { title: Name of the source, source: "Author or organisation, year", url: "https://example.com/" }
+  - { title: Name of the source, source: "Author or organization, year", url: "https://example.com/" }
 ---
 
 ## The technical part

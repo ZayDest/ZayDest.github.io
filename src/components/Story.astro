@@ -1,35 +1,34 @@
 ---
-import { ArrowDown, ArrowRight } from '@lucide/astro';
-import { chapters, opening } from '../data/story.ts';
+import { ArrowDown, ArrowRight, ChevronDown } from '@lucide/astro';
+import { chapters, first, opening } from '../data/story.ts';
 import ArrowLink from './ArrowLink.astro';
 import Chapter from './Chapter.astro';
 import Stage from './Stage.astro';
+import Terms from './Terms.astro';
 ---
 
-<Stage scenes={[opening, ...chapters]} chapters={chapters} label="Chapters">
+<Stage scenes={[first, opening, ...chapters]} chapters={chapters} label="Chapters">
   <slot slot="opening" />
 
-  <header id="story" data-chapter="0" class="scroll-mt-[calc(38svh+1.5rem)] border-t border-line py-12 max-wide:min-h-[46svh] wide:col-start-1 wide:-scroll-mt-7 wide:flex wide:min-h-[86svh] wide:flex-col wide:justify-center wide:border-0">
+  <header id="story" data-chapter="1" class="scroll-mt-[calc(var(--picture)-2.5rem)] stacked:short:-scroll-mt-4 border-t border-line py-12 stacked:min-h-[46svh] side:col-start-1 side:-scroll-mt-7 side:flex side:min-h-[86svh] side:flex-col side:justify-center side:border-0">
     <h2>{opening.title}</h2>
     <p class="lead mt-5">{opening.lead}</p>
     <p class="mt-4 max-w-[36em] text-[1.0625rem] leading-[1.65]">{opening.text}</p>
-    <p class="mt-4"><a class="more text-muted hover:text-text" href="#work">Skip to the use cases<ArrowDown size={16} aria-hidden="true" /></a></p>
+    <p class="mt-7"><a class="btn btn-quiet" href="#work">Skip to the use cases<ArrowDown size={16} aria-hidden="true" /></a></p>
   </header>
 
-  <ol class="wide:col-start-1">
+  <ol class="side:col-start-1">
     {chapters.map(({ id, name, title, text, terms, link }, i) => (
-      <Chapter id={id} number={i + 1} name={name}>
+      <Chapter id={id} number={i + 1} scene={i + 2} name={name}>
         <h3 class="h2 mt-4">{title}</h3>
         {text.map((paragraph) => <p class="mt-4 max-w-[36em] text-[1.0625rem] leading-[1.65] text-muted">{paragraph}</p>)}
+        {/* On a phone the four terms fold away, so the way to the use case stays short. */}
         {terms.length > 0 ? (
-          <dl class="mt-7 grid gap-x-8 gap-y-5 border-t border-line pt-6 text-[0.9375rem] sm:grid-cols-2">
-            {terms.map(([term, meaning]) => (
-              <div>
-                <dt class="font-semibold">{term}</dt>
-                <dd class="mt-1 leading-normal text-pretty text-muted">{meaning}</dd>
-              </div>
-            ))}
-          </dl>
+          <Terms terms={terms} class="stacked:hidden print:grid! mt-7 border-t border-line pt-6" />
+          <details class="group/terms mt-7 border-y border-line side:hidden print:hidden">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between text-[0.9375rem] font-semibold [&::-webkit-details-marker]:hidden">Four terms in plain words<ChevronDown size={18} aria-hidden="true" class="transition-transform group-open/terms:rotate-180" /></summary>
+            <Terms terms={terms} class="pt-2 pb-6" />
+          </details>
           <ArrowLink label={link[0]} href={link[1]} />
         ) : (
           <p class="mt-7"><a class="btn btn-main" href={link[1]}>{link[0]}<ArrowRight size={16} aria-hidden="true" /></a></p>
