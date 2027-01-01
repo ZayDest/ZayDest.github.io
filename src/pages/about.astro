@@ -2,26 +2,29 @@
 import ArrowLink from '../components/ArrowLink.astro';
 import Head from '../components/Head.astro';
 import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
 import Talk from '../components/Talk.astro';
 import Base from '../layouts/Base.astro';
 
-// The four steps are quoted from your GitHub profile.
+// The four steps are quoted from your GitHub profile. Each has a picture that shows what it means.
 const steps = [
-  ['Start with the problem', 'Before choosing a model, I want to know which decision changes if it works.'],
-  ['Establish a baseline', "A rule of thumb or last year's number is the thing to beat. Sometimes it wins."],
-  ['Measure the result', 'On data the model has never seen, and then in use, with a metric the business already tracks.'],
-  ['Document the limitations', 'Where it fails, who it fails for, and when a person should step in.'],
-];
+  ['dust', 'Start with the problem', 'Before choosing a model, I want to know which decision changes if it works.'],
+  ['months', 'Establish a baseline', "Last year’s figure or a simple rule sets the standard. It stays unless a model does better."],
+  ['band', 'Measure the result', 'On data the model has never seen, and then in use, with a metric the business already tracks.'],
+  ['split', 'Document the limitations', 'Where it fails, who it fails for, and when a person should step in.'],
+] as const;
 const areas = [
-  ['Leading the work', "Leading data science is mostly a matter of choices: which problem to take on, what to leave out, and when to stop. I set the approach, review the work, and keep the people who asked the question involved until it's answered."],
-  ['Enterprise data architecture', 'Most of the AI problems I worry about are data problems first. So I design the platform layer too: lakehouse structure, incremental pipelines, history, quality checks and access rules, mainly on Microsoft Fabric and Azure.'],
-  ['Business and decision intelligence', 'A dashboard earns its place when somebody does something differently after reading it. I work on KPI frameworks, profitability, utilization and automated management reporting, where one shared definition is often worth more than another chart.'],
-  ['Generative and agentic AI', "I build with language models for retrieval, assistants and workflows with several steps. They're useful, and they can be wrong in a confident voice. That's why I design the evidence, the limits and the handover to a person at the same time as the prompt."],
+  ['Leading the work', "Leading data science is mostly a matter of choices: which problem to take on, what to leave out, and when to stop. I set the approach, review the work, and keep the people who asked the question involved until it is answered."],
+  ['Enterprise data architecture', 'Many AI problems are data problems first, so I design the platform as well: lakehouse structure, incremental pipelines, history, quality checks and access rules, mainly on Microsoft Fabric and Azure.'],
+  ['Business and decision intelligence', 'A dashboard matters when it changes a decision. I work on KPI frameworks, profitability, utilization and automated management reporting, where one shared definition is often worth more than another chart.'],
+  ['Generative and agentic AI', "I build with language models for retrieval, assistants and workflows with several steps. A model can state an error as firmly as a fact, so I plan the sources, the limits and the handover to a person at the same time as the prompt."],
   ['Production machine learning', 'A model in production needs scheduling, monitoring, retraining and someone to call when its results drift. I plan for those from the first version.'],
   ['From prototype to product', 'A prototype shows that something can work. A product also has to answer what each use costs, who supports it, and why anyone would choose it. I ask those questions early because the answers change the design.'],
   ['Mentoring', 'I share what I learn through reviews, written notes and public experiments. Explaining a design to someone new to it is the quickest way I know to find its weak points.'],
   ['Requirements that can be checked', 'A requirement usually arrives as one sentence. I turn it into a metric, a description of the data it needs and a test for acceptance, so both sides can see when the work is done.'],
 ];
+// The first subject is what I do in every project. Three that clients ask for follow, and then four in brief.
+const [lead, ...rest] = areas;
 ---
 
 <Base
@@ -30,32 +33,42 @@ const areas = [
 >
   <PageHead
     shape="web"
+    name="About"
     title="What will you do with the answer?"
-    lead="I'm Abdul Zaid, a Lead Data Scientist working across data engineering, analytics and applied AI. That question is the first thing I ask. It decides what gets built, what gets measured, and sometimes whether to build anything at all."
+    lead="I am Abdul Zaid, a Lead Data Scientist working across data engineering, analytics and applied AI. This is the first question I ask. Your reply determines what to build and how to measure it, and sometimes shows that no model is needed."
     text="Business records, the links between them, and the decision in the middle."
   >
     <ArrowLink label="My professional journey" href="/journey/" />
   </PageHead>
 
-  <section class="border-y border-line bg-surface" aria-labelledby="steps">
-    <div class="wrap section">
-      <Head id="steps" title="How I work" />
-      <ol class="grid gap-4 sm:grid-cols-2 wide:grid-cols-4">
-        {steps.map(([title, text], i) => (
-          <li class="panel p-5 sm:p-6">
-            <span class="grid size-8 place-items-center rounded-full border border-edge text-sm font-semibold" aria-hidden="true">{i + 1}</span>
-            <h3 class="mt-5">{title}</h3>
-            <p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p>
+  <section class="wrap section" aria-labelledby="steps">
+      <h2 id="steps">How I work</h2>
+      <ol class="mt-3 grid gap-x-5 gap-y-9 sm:grid-cols-2 wide:grid-cols-4">
+        {steps.map(([shape, title, text], i) => (
+          <li class="flex flex-col">
+            <Picture shape={shape} sizes="(width < 40rem) 92vw, 22rem" class="-mb-0.5 aspect-[3/2]" />
+            <div class="panel relative flex-1 p-5 sm:p-6">
+              <h3>{i + 1}. {title}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p>
+            </div>
           </li>
         ))}
       </ol>
-    </div>
   </section>
 
-  <section class="wrap pt-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="areas">
-    <Head id="areas" title="What that looks like in practice" link={['See my expertise', '/expertise/']} />
-    <div class="grid gap-x-14 md:grid-cols-2">
-      {areas.map(([title, text]) => <div class="border-t border-line pt-6 pb-8"><h3>{title}</h3><p class="mt-2.5 text-muted">{text}</p></div>)}
+  <section class="border-y border-line bg-surface" aria-labelledby="areas">
+    <div class="wrap section">
+      <Head id="areas" title="What my work covers" link={['See my expertise', '/expertise/']} />
+      <div class="grid gap-x-10 gap-y-3 border-t border-line py-8 sm:grid-cols-3 wide:py-10">
+        <h3 class="text-[clamp(1.5rem,1.2rem+1vw,1.9rem)]! leading-[1.2]!">{lead[0]}</h3>
+        <p class="max-w-[38em] text-[clamp(1.0625rem,1rem+0.3vw,1.1875rem)] leading-[1.62] sm:col-span-2">{lead[1]}</p>
+      </div>
+      <div class="grid gap-x-10 border-t border-line wide:grid-cols-3">
+        {rest.slice(0, 3).map(([title, text]) => <div class="gap-x-10 border-line py-7 max-wide:not-first:border-t sm:max-wide:grid sm:max-wide:grid-cols-3"><h3 class="text-[1.25rem]!">{title}</h3><p class="mt-2.5 text-muted sm:max-wide:col-span-2 sm:max-wide:mt-0">{text}</p></div>)}
+      </div>
+      <div class="grid gap-x-10 border-t border-line sm:grid-cols-2 wide:grid-cols-4">
+        {rest.slice(3).map(([title, text]) => <div class="border-line py-6 max-sm:not-first:border-t sm:max-wide:nth-[n+3]:border-t"><h3 class="text-[1.0625rem]!">{title}</h3><p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p></div>)}
+      </div>
     </div>
   </section>
 

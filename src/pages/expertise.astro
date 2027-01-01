@@ -1,43 +1,42 @@
 ---
-import { ArrowRight, BrainCircuit, Database, Target, TrendingUp } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import ArrowLink from '../components/ArrowLink.astro';
 import PageHead from '../components/PageHead.astro';
+import Picture from '../components/Picture.astro';
 import Talk from '../components/Talk.astro';
 import { expertise, interests } from '../data/expertise.ts';
 import Base from '../layouts/Base.astro';
-
-const icons = [BrainCircuit, TrendingUp, Database, Target];
 ---
 
 <Base
   title="Expertise in enterprise AI, machine learning and Microsoft Fabric | Abdul Zaid"
-  description="Abdul Zaid's expertise: agentic and generative AI, machine learning, Microsoft Fabric data engineering and decision intelligence, with research interests listed separately."
+  description="Abdul Zaid’s expertise: agentic and generative AI, machine learning, Microsoft Fabric data engineering and decision intelligence, with research interests listed separately."
 >
   <PageHead
     shape="orbits4"
-    title="Expertise"
-    lead="Four areas I work in, and a separate list of topics I'm still researching. I keep the two apart so you always know which is which."
+    name="Expertise"
+    title="Finished work in every field"
+    lead="I work in artificial intelligence, data science, data engineering and decision intelligence. Research topics are listed separately, so interest is never mistaken for experience."
     text="Four fields that meet at one decision."
   >
-    <p class="mt-4"><a class="more" href="/#story">See them at work, step by step<ArrowRight size={16} aria-hidden="true" /></a></p>
+    <p class="mt-4"><a class="more" href="/#story">See the four fields at work, step by step<ArrowRight size={16} aria-hidden="true" /></a></p>
   </PageHead>
 
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-label="Areas of expertise">
-    <div class="grid gap-5 md:grid-cols-2 wide:gap-6">
-      {expertise.map(({ id, name, line, skills, proof }, i) => {
-        const Icon = icons[i];
-        return (
-          <section id={id} class="panel flex flex-col p-6 sm:p-8" aria-labelledby={`${id}-title`}>
-            <span class="icon-box"><Icon size={20} stroke-width={1.75} aria-hidden="true" /></span>
-            <h2 id={`${id}-title`} class="mt-5 text-[1.4rem]!">{name}</h2>
-            <p class="mt-2 text-muted">{line}</p>
+    <div class="grid gap-x-5 gap-y-9 md:grid-cols-2 wide:gap-x-6 wide:gap-y-12">
+      {expertise.map(({ id, name, line, skills, proof, shape }) => (
+        <section id={id} class="flex flex-col" aria-labelledby={`${id}-title`}>
+          <Picture shape={shape} sizes="(width < 48rem) 92vw, 40rem" class="-mb-0.5 aspect-[3/2]" />
+          <div class="panel relative flex flex-1 flex-col p-6 sm:p-8">
+            <h2 id={`${id}-title`} class="text-[clamp(1.4rem,1.2rem+0.7vw,1.75rem)]!">{name}</h2>
+            <p class="mt-2.5 text-muted">{line}</p>
             <ul class="mt-6 flex flex-wrap gap-1.5 border-t border-line pt-6">
               {skills.map((skill) => <li class="rounded-md border border-line bg-bg px-2.5 py-1 text-[0.9375rem]">{skill}</li>)}
             </ul>
             <div class="mt-auto"><ArrowLink label={proof[0]} href={proof[1]} /></div>
-          </section>
-        );
-      })}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 

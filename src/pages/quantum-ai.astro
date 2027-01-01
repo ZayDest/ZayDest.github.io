@@ -11,23 +11,23 @@ const headings = [
   { depth: 2, slug: 'what-it-means', text: 'What it means' },
   { depth: 2, slug: 'where-it-could-matter', text: 'Where it could matter' },
   { depth: 2, slug: 'what-stands-in-the-way', text: 'What stands in the way' },
-  { depth: 2, slug: 'how-id-test-a-claim', text: "How I'd test a claim" },
+  { depth: 2, slug: 'how-id-test-a-claim', text: "How I would test a claim" },
 ];
 ---
 
 <Base
   title="Quantum AI and quantum machine learning research | Abdul Zaid"
-  description="Abdul Zaid's research interest in quantum AI: what quantum machine learning is, where it could matter, what stands in the way, and how to test it fairly. Includes a qubit you can measure."
+  description="Abdul Zaid’s research interest in quantum AI: what quantum machine learning is, where it could matter, what stands in the way, and how to test it fairly. Includes a qubit you can measure."
 >
   <PageHead
     shape="orbital"
-    title="Quantum AI"
-    lead="I study which learning problems a quantum model could handle better. I trust a result only after a well-tuned classical model has had the same chance. This research stays separate from client work."
-    text="An electron orbital. Each ball marks a place where a measurement could find the electron."
+    name="Quantum AI" title="Most companies do not need a quantum computer yet"
+    lead="I study which machine learning problems a quantum model could handle better. I trust a result only after a well-tuned classical model has had the same chance. This research stays separate from client work."
+    text="An electron orbital. Each ball marks a place where a measurement could find the electron. Once it is measured, only one is left."
   />
 
   <section class="wrap" aria-labelledby="qubit">
-    <Head id="qubit" title="Measure a qubit" text="A qubit can sit anywhere between 0 and 1, but every measurement returns one or the other. You learn the odds only by measuring many times. This one is simulated in your browser." />
+    <Head id="qubit" title="Measure a qubit" text="A qubit can be anywhere between 0 and 1, but every measurement returns one or the other. You learn the odds only by measuring many times. This qubit is simulated." />
     <div data-rise><Qubit client:visible /></div>
   </section>
 
@@ -35,7 +35,7 @@ const headings = [
     <Contents headings={headings} />
     <div class="prose">
       <h2 id="what-a-business-should-do-now">What a business should do now</h2>
-      <p>Most companies don't need a quantum computer yet, and two pieces of preparation are worth the effort. The first is a list of the optimization and simulation problems where a better answer would be worth money, so there's something ready to test. The second is a plan for post-quantum cryptography. NIST published its <a href={sources[4].url} rel="noopener" target="_blank">first three standards in August 2024</a>, and encrypted data copied today could be read later by a machine that doesn't exist yet.</p>
+      <p>Two steps are worth the effort today. The first is a list of the optimization and simulation problems where a better answer would be worth money, so that a real case is ready to test. The second is a plan for post-quantum cryptography. NIST published its <a href={sources[4].url} rel="noopener" target="_blank">first three standards in August 2024</a>, and encrypted data copied today could be read later by a machine that does not exist yet.</p>
 
       <h2 id="what-it-means">What it means</h2>
       <p>In quantum machine learning, part of the model is a circuit acting on qubits. Data goes in as rotations, adjustable gates play the part of weights, and measurement turns the result back into numbers. A classical computer usually still runs the training loop around that circuit, so most of these systems are hybrids.</p>
@@ -44,7 +44,7 @@ const headings = [
       <ul>
         <li><strong>Molecules and materials.</strong> The systems being studied are quantum already, which makes them a natural fit.</li>
         <li><strong>Small datasets with structure.</strong> A <a href={sources[2].url} rel="noopener" target="_blank">quantum kernel</a> compares data points in a space that can be hard to compute classically. Whether that helps on ordinary business data is an open question.</li>
-        <li><strong>Scheduling and portfolios.</strong> Quantum optimization is being tried on both. Good classical solvers set a high bar.</li>
+        <li><strong>Scheduling and portfolios.</strong> Quantum optimization is being tried on both. Good classical solvers are hard to beat.</li>
       </ul>
 
       <h2 id="what-stands-in-the-way">What stands in the way</h2>
@@ -55,11 +55,11 @@ const headings = [
         <li><strong>Loading data takes time.</strong> Reading a large table into a quantum state can cancel out the speed gained afterwards.</li>
       </ul>
 
-      <h2 id="how-id-test-a-claim">How I'd test a claim</h2>
+      <h2 id="how-id-test-a-claim">How I would test a claim</h2>
       <ol>
         <li>Start from a real problem and the baseline a good practitioner would use.</li>
         <li>Give both sides the same data splits and the same tuning effort.</li>
-        <li>Remove the entanglement and run it again. If the score holds, the quantum part wasn't doing the work.</li>
+        <li>Remove the entanglement and run it again. If the score stays the same, the quantum part made no difference.</li>
         <li>Count the measurements and the cost, and say whether a simulator or real hardware produced the result.</li>
         <li>Publish the outcome either way.</li>
       </ol>
@@ -68,9 +68,9 @@ const headings = [
 
   <section class="border-t border-line bg-surface" aria-labelledby="plans">
     <div class="wrap section">
-      <Head id="plans" title="Planned experiments" text="None of these has been run yet. Results will appear in the AI Lab, including the ones that don't work." link={['AI Lab', '/lab/']} />
-      <ul class="grid gap-4 md:grid-cols-3">
-        {plans.map(([title, text]) => <li data-rise class="rounded-2xl border border-line p-6"><h3>{title}</h3><p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p></li>)}
+      <Head id="plans" title="Planned experiments" text="None of these has been run yet. Results will appear in the AI Lab, including the negative ones." link={['AI Lab', '/lab/']} />
+      <ul class="grid gap-x-14 md:grid-cols-3">
+        {plans.map(([title, text]) => <li class="border-t border-line py-6"><h3>{title}</h3><p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p></li>)}
       </ul>
       <h2 class="mt-14 text-[1.25rem]!">Sources</h2>
       <ul class="mt-4 grid gap-2.5 text-[0.9375rem]">

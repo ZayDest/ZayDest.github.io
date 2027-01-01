@@ -1,9 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import CaseCard from '../components/CaseCard.astro';
 import Head from '../components/Head.astro';
+import Lead from '../components/Lead.astro';
+import Picture from '../components/Picture.astro';
 import Row from '../components/Row.astro';
+import Stand from '../components/Stand.astro';
 import Story from '../components/Story.astro';
 import Talk from '../components/Talk.astro';
 import Trace from '../components/Trace.tsx';
@@ -12,7 +14,6 @@ import { profile } from '../data/profile.ts';
 import { services } from '../data/services.ts';
 import { useCases } from '../data/useCases.ts';
 import Base from '../layouts/Base.astro';
-import { forms } from '../lib/forms.ts';
 
 const person = {
   '@context': 'https://schema.org',
@@ -24,13 +25,15 @@ const person = {
   knowsAbout: [...profile.focus, 'Microsoft Fabric', 'Retrieval-augmented generation', 'Enterprise data architecture', 'Quantum machine learning'],
 };
 
-// Each figure can be checked on this site.
-const figures = [
-  ['8', 'use cases solved, each shown from problem to result', '/case-studies/'],
-  ['5', 'source systems brought into one set of KPIs', '/case-studies/#kpi-warehouse'],
-  ['20+', 'seminars on data science at colleges and universities', '/journey/#mentoring'],
-  ['2021', 'the year I started working in data science', '/journey/'],
+// Each of them can be checked on this site.
+const facts = [
+  ['Eight use cases', 'solved, each shown from problem to result.', '/case-studies/'],
+  ['More than 20 seminars', 'on data science at colleges and universities.', '/journey/#mentoring'],
+  ['Two degrees', 'and seven certifications.', '/journey/#education'],
 ];
+// The story has already shown the pictures of the platform and of the agent. The warehouse is new, so it leads.
+const [platformCase, lead, ...rest] = useCases.slice(0, 4);
+const others = [platformCase, ...rest];
 ---
 
 <Base
@@ -57,50 +60,50 @@ const figures = [
     </p>
   </Story>
 
-  <section class="border-t border-line bg-surface" aria-label="In numbers">
-    <ul class="wrap grid grid-cols-2 px-0! wide:grid-cols-4">
-      {figures.map(([figure, text, href], i) => (
-        <li data-rise class:list={['border-line', i % 2 && 'border-l', i > 1 && 'border-t wide:border-t-0', i === 2 && 'wide:border-l']}>
-          <a href={href} class="block h-full px-[clamp(1.25rem,4vw,2rem)] py-6 transition-colors hover:bg-raised sm:py-8">
-            <span class="block text-2xl leading-none font-semibold tracking-tight sm:text-[1.75rem] wide:text-[clamp(2rem,3vw,2.75rem)]">{figure}</span>
-            <span class="mt-2.5 block text-sm leading-normal text-muted wide:mt-3.5 wide:text-[0.9375rem]">{text}</span>
-          </a>
-        </li>
-      ))}
+  <section class="wrap pt-[clamp(3.25rem,2rem+5vw,6rem)] wide:pb-4" aria-label="In short">
+    <p class="max-w-[31em] text-[clamp(1.5rem,1.05rem+1.9vw,2.5rem)] leading-[1.28] font-semibold tracking-tight text-pretty text-faint">
+      {facts.map(([fact, text, href]) => <><a href={href} class="decoration-edge decoration-2 underline-offset-[0.22em] hover:underline"><strong class="font-semibold text-text">{fact}</strong> {text}</a>{' '}</>)}
+    </p>
+  </section>
+
+  <section id="work" class="wrap section -scroll-mt-12" aria-labelledby="work-title">
+    <Stand shape={lead.shape}>
+      <h2 id="work-title">Use cases I’ve solved</h2>
+      <p class="mt-3 text-[1.0625rem] text-muted">Four of the eight, each with the problem it started from and the result.</p>
+      <p class="mt-3"><a class="more" href="/case-studies/">All eight use cases<ArrowRight size={17} aria-hidden="true" /></a></p>
+    </Stand>
+    <Lead href={`/case-studies/#${lead.id}`} name={lead.name} title={lead.title} text={lead.problem} foot={lead.result} />
+    <ul class="mt-9 grid gap-x-5 gap-y-9 sm:grid-cols-2 wide:mt-14 wide:grid-cols-3 wide:gap-x-6 sm:max-wide:[&>li:last-child]:col-span-full">
+      {others.map(({ id, shape, name, title, problem, result }) => <CaseCard href={`/case-studies/#${id}`} shape={shape} name={name} title={title} text={problem} foot={result} />)}
     </ul>
   </section>
 
-  <section class="wrap section" aria-labelledby="work">
-    <Head id="work" title="Use cases I’ve solved" text="Four of the eight, each with the problem it started from and the result." link={['All eight use cases', '/case-studies/']} />
-    <ul class="grid gap-5 sm:grid-cols-2 wide:gap-6">
-      {useCases.slice(0, 4).map(({ id, shape, title, problem, result }) => <CaseCard href={`/case-studies/#${id}`} shape={shape} title={title} text={problem} foot={result} />)}
-    </ul>
+  <section class="border-y border-line bg-surface" aria-labelledby="trace">
+    <div class="wrap section">
+      <Head id="trace" title="Follow a question to a decision" text="Three business questions are answered on one shared platform. The maroon step is where a person has the final say." />
+      <div data-rise><Trace client:visible legend="Pick a question" {...platform} /></div>
+    </div>
   </section>
 
-  <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="trace">
-    <Head id="trace" title="Follow a question to a decision" text="Three business questions, one shared platform. The maroon step is where a person has the final say." />
-    <div data-rise><Trace client:visible legend="Pick a question" {...platform} /></div>
-  </section>
-
-  <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="help">
-    <Head id="help" title="How I can help" text="Eight services, each described by the problem it starts from." link={['See the solutions', '/solutions/']} />
-    <ul class="grid gap-x-14 sm:grid-cols-2">
+  <section class="wrap section grid gap-x-14 wide:grid-cols-[1fr_1.25fr]" aria-labelledby="help">
+    <div class="flex flex-col">
+      <h2 id="help">How I can help</h2>
+      <p class="mt-3 text-[1.0625rem] text-muted">Eight services, each described by the problem it starts from.</p>
+      <p class="mt-3"><a class="more" href="/solutions/">See the solutions<ArrowRight size={17} aria-hidden="true" /></a></p>
+      <Picture shape="orbits8" sizes="(width < 64rem) 92vw, 40rem" class="-mx-[clamp(1.25rem,4vw,2rem)] mt-2 -mb-0.5 h-[min(24rem,64vw)] wide:mr-0 wide:mb-0 wide:h-auto wide:min-h-[28rem] wide:flex-1" />
+    </div>
+    <ul data-rise class="relative grid content-start gap-2.5 sm:max-wide:grid-cols-2">
       {services.map(({ id, when, name }) => <Row href={`/solutions/#${id}`} title={when} text={name} />)}
     </ul>
   </section>
 
-  <section class="wrap" aria-labelledby="quantum">
-    <div class="panel grid overflow-hidden md:grid-cols-2">
-      <div class="self-center p-6 sm:p-9 wide:p-12">
-        <h2 id="quantum">Quantum AI, held to a fair test</h2>
-        <p class="mt-4 text-muted">I study where quantum models could help with real learning problems. My one rule: the classical model gets tuned just as hard before anyone declares a winner. It's research, and I keep it separate from what I offer clients.</p>
-        <a class="btn btn-quiet mt-7" href="/quantum-ai/">Measure a qubit yourself<ArrowRight size={17} aria-hidden="true" /></a>
-        <p class="mt-7 text-sm leading-normal text-faint">The picture shows an electron orbital. Each ball marks a place where a measurement could find the electron.</p>
-      </div>
-      <div data-card="orbital" class="screen relative order-first min-h-72 border-line max-md:border-b md:order-none md:border-l">
-        <Image src={forms.orbital} alt="" quality={70} widths={[480, 1000]} sizes="(width < 48rem) 92vw, 36rem" class="absolute inset-0 size-full object-contain" />
-        <canvas aria-hidden="true" class="absolute inset-0 size-full transition duration-500"></canvas>
-      </div>
+  <section class="wrap grid items-center gap-x-16 gap-y-6 pb-[clamp(1rem,2vw,2rem)] wide:grid-cols-[1.1fr_1fr]" aria-labelledby="quantum">
+    <Picture shape="orbital" sizes="(width < 64rem) 92vw, 40rem" class="-mx-[clamp(1.25rem,4vw,2rem)] h-[min(28rem,80vw)] max-wide:order-1 wide:mr-0 wide:h-[34rem]" />
+    <div>
+      <h2 id="quantum">Quantum AI, held to a fair test</h2>
+      <p class="mt-4 max-w-[36em] text-[1.0625rem] leading-[1.65] text-muted">I study where quantum models could help with real machine learning problems. A result counts only after a classical model has been tuned with equal care. This is research, and I keep it separate from what I offer clients.</p>
+      <a class="btn btn-quiet mt-7" href="/quantum-ai/">Measure a qubit yourself<ArrowRight size={17} aria-hidden="true" /></a>
+      <p class="mt-7 max-w-[36em] text-sm leading-normal text-faint">The picture shows an electron orbital. Each ball marks a place where a measurement could find the electron. Once it is measured, only one is left.</p>
     </div>
   </section>
 
