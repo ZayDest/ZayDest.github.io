@@ -97,7 +97,7 @@ export const useCases: UseCase[] = [
     shape: 'ask',
     tags: [
       { text: 'The answer, as a chart', at: [0, 0.99, -0.15] },
-      { text: 'Why did sales dip in March?', at: [0, -0.44, 0.62], person: true },
+      { text: 'How did March compare?', at: [0, -0.44, 0.62], person: true },
     ],
   },
   {
@@ -117,7 +117,7 @@ export const useCases: UseCase[] = [
     ],
     result: 'Routine work is automated, and decisions draw on current data.',
     tools: ['Microsoft Fabric', 'Large language models', 'Real-time ingestion'],
-    more: ['How I would test an agent before release', '/case-studies/ai-evaluation/'],
+    more: ['How I would test an AI feature before release', '/case-studies/ai-evaluation/'],
     shape: 'relay',
     tags: [
       { text: 'Live data', at: [0, -0.17, -1.02] },
@@ -143,7 +143,7 @@ export const useCases: UseCase[] = [
     more: ['How I approach predictive analytics', '/solutions/#predictive-analytics'],
     shape: 'crew',
     tags: [
-      { text: 'Plan for this role', at: [0, 0.84, -0.42], person: true },
+      { text: 'Plan for this role', at: [0, 0.215, -0.23], person: true },
     ],
   },
   {

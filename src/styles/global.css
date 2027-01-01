@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* How far Picture.astro can move a picture down, so that it stands on its block. */
+@source inline("translate-y-[{0..14}%]");
 
 /*
   Black, warm greys and one colour. Surfaces get lighter as they come forward, and maroon is kept for the main action
@@ -49,7 +51,11 @@
     --accent: #c62a4b;
     --on-solid: #ffffff;
     --sheen: rgb(255 255 255 / 0.05);
-    --shade: rgb(0 0 0 / 0.7);
+    /* A block lies above the page: light from the lamp of the pictures on its upper edge, one shadow close to it and one further down. */
+    --plate: linear-gradient(180deg, #281c1f, #181012 13rem);
+    --rim: rgb(255 255 255 / 0.15);
+    --low: 0 0.5rem 1rem -0.5rem rgb(0 0 0 / 0.8);
+    --lift: 0 1.5rem 2.25rem -1.5rem #000;
     /* How high the picture of a story stands when it is above the text. */
     --picture: min(max(46svh, 15rem), 80vw);
   }
@@ -67,7 +73,10 @@
     --accent: #9b2240;
     --on-solid: #ffffff;
     --sheen: rgb(255 255 255 / 0.9);
-    --shade: rgb(20 22 26 / 0.18);
+    --plate: #ffffff;
+    --rim: #ffffff;
+    --low: 0 1px 2px rgb(58 20 30 / 0.1);
+    --lift: 0 1px 2px rgb(58 20 30 / 0.08), 0 1.5rem 2.25rem -1.5rem rgb(58 20 30 / 0.34);
   }
 
   html { background: var(--bg); scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
@@ -99,16 +108,34 @@
 @utility panel {
   border: 1px solid var(--line);
   border-radius: 1rem;
-  background: linear-gradient(180deg, var(--raised), var(--surface) 10rem);
-  box-shadow: inset 0 1px 0 var(--sheen), 0 1.75rem 3rem -2.25rem var(--shade);
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 var(--rim), var(--lift);
 }
+/* A card is a link, or the block in a link whose picture stands on it. */
 @utility card {
   border: 1px solid var(--line);
   border-radius: 1rem;
-  background: linear-gradient(180deg, var(--raised), var(--surface) 10rem);
-  box-shadow: inset 0 1px 0 var(--sheen);
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 var(--rim), var(--lift);
   transition: border-color 0.2s, transform 0.2s;
-  &:hover { border-color: var(--edge); transform: translateY(-2px); }
+  &:hover, a:hover > & { border-color: var(--edge); transform: translateY(-3px); }
+}
+/* Many cards close together. Long shadows would add up to grey stripes between them. */
+@utility card-low {
+  box-shadow: inset 0 1px 0 var(--rim), var(--low);
+}
+/* The maroon ground at the end of a page: its lit upper face, then its front. */
+@utility floor {
+  border-top: 0.625rem solid color-mix(in srgb, var(--solid) 55%, var(--accent));
+  background: linear-gradient(180deg, var(--solid), color-mix(in srgb, var(--solid) 80%, #000));
+  color: var(--on-solid);
+  & :focus-visible { outline-color: var(--on-solid); }
+}
+/* A solid block like those in the pictures: lit from above, with a darker foot. */
+@utility brick {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -0.1875rem 0 rgb(0 0 0 / 0.24), 0 0.75rem 1rem -0.625rem rgb(0 0 0 / 0.6);
+  /* Paper has no backgrounds, and white text would vanish on it. */
+  @media print { border-color: var(--edge) !important; background: none !important; color: var(--text) !important; }
 }
 @utility btn {
   display: inline-flex;
@@ -126,7 +153,13 @@
 @utility btn-main {
   background: var(--solid);
   color: var(--on-solid);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
   &:hover { background: color-mix(in srgb, var(--solid) 82%, #ff8aa0); }
+}
+@utility btn-paper {
+  background: #fff;
+  color: #1b1113;
+  &:hover { background: #f1e4e7; }
 }
 @utility btn-quiet {
   border-color: var(--edge);
@@ -135,6 +168,7 @@
 }
 @utility icon-btn {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
@@ -169,17 +203,20 @@
   & svg { transition: transform 0.2s; }
   &:hover svg { transform: translateX(3px); }
 }
-/* The 3D pictures end in the black of the dark page. In the light theme they stand on a dark ground of their own. */
+/* The ground under the 3D pictures. They end in the colour of the page, in both themes. */
 @utility screen {
-  background: #0a0708;
+  background: var(--bg);
 }
 
 @layer components {
-  /* The still picture stays underneath, so the handover to the moving one never dims. */
+  /* The still picture stays underneath, so the handover to the moving one never dims. On the light page it would show through,
+     so there the moving one takes over in one step. Its first frame looks the same. */
+  [data-theme="light"] [data-live] img { visibility: hidden; }
+  [data-theme="light"] [data-live] canvas { transition: none; }
   [data-viewer] canvas { opacity: 0; transition: opacity 0.4s; }
   [data-viewer][data-live] canvas { opacity: 1; cursor: grab; touch-action: pan-y pinch-zoom; }
   [data-viewer][data-live] canvas:active { cursor: grabbing; }
-  /* On cards the moving picture fades in over the still one. */
+  /* On cards the moving picture takes over in one step, in both themes. */
   [data-card] canvas { opacity: 0; }
   [data-card][data-live] canvas { opacity: 1; }
   /* The picture stays in view above the text, so what gets the keyboard's focus has to stop below it. */
@@ -209,9 +246,10 @@
     padding-right: 2.5rem;
     background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23878e97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.125rem;
   }
+  :root[data-theme="light"] select.field { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357494c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
   .field:focus-visible { outline-offset: 0; border-radius: 0.625rem; }
 
-  .prose { max-width: 44rem; }
+  .prose > * { max-width: 44rem; }
   .prose > h2 { margin-top: 3rem; font-size: 1.5rem; }
   .prose > h2:first-child { margin-top: 0; }
   .prose > p, .prose > ul, .prose > ol { margin-top: 0.9rem; color: var(--muted); font-size: 1.0625rem; line-height: 1.7; }
@@ -222,8 +260,21 @@
   .prose strong { color: var(--text); font-weight: 600; }
   .prose a { color: var(--text); text-decoration: underline 1px var(--edge); text-underline-offset: 0.25em; }
   .prose a:hover { text-decoration-color: currentColor; }
+  /* What was learned, and where it fails, is worth remembering: three columns across the whole width. */
+  .prose > :is(#lessons-learned, #limitations) + ul {
+    @apply panel;
+    display: grid;
+    max-width: none;
+    margin-top: 1.25rem;
+    color: var(--text);
+    @variant wide { grid-template-columns: repeat(3, 1fr); }
+    & > li { margin: 0; padding: 1.5rem; font-size: 1rem; line-height: 1.6; }
+    & > li::before { content: none; }
+    & > li + li { border-top: 1px solid var(--line); @variant wide { border-top: 0; border-left: 1px solid var(--line); } }
+  }
 
-  .flow { stroke-dasharray: 3 9; animation: flow 1.1s linear infinite; }
+  /* With round ends the dashes are beads. */
+  .flow { stroke-dasharray: 0.1 11.9; animation: flow 1.1s linear infinite; }
   @keyframes flow { to { stroke-dashoffset: -24; } }
 
   /* Set by the script in Base.astro on headings and cards that start below the window. */
@@ -246,10 +297,14 @@
   ::view-transition-group(*) { animation: none !important; }
 }
 
-/* Paper is white, and browsers leave backgrounds out. The still picture stands in for the moving one. */
+/* Paper is white, and browsers leave backgrounds out. The still for the light page stands in for the moving picture. */
 @media print {
-  :root, :root[data-theme] { color-scheme: light; --bg: #fff; --surface: #fff; --raised: #fff; --solid: #fff; --line: #e7dfe0; --edge: #cbbcbf; --text: #1b1113; --muted: #57494c; --faint: #70626a; --on-solid: #1b1113; }
+  :root, :root[data-theme] { color-scheme: light; --bg: #fff; --surface: #fff; --raised: #fff; --plate: #fff; --solid: #fff; --line: #e7dfe0; --edge: #cbbcbf; --text: #1b1113; --muted: #57494c; --faint: #70626a; --on-solid: #1b1113; }
   * { animation: none !important; transition: none !important; box-shadow: none !important; }
   [data-rise] { opacity: 1 !important; transform: none !important; }
   canvas, [data-tags] { visibility: hidden; }
+  [data-live] img { visibility: visible; }
+  .floor { border-color: var(--edge); background: none; }
+  /* A card moves to the next page as a whole, or its last lines would be cut off. */
+  .card, .screen { break-inside: avoid; }
 }

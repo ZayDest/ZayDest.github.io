@@ -1,12 +1,12 @@
 ---
 title: AI-powered quotation for made-to-order manufacturing
-hook: "Price the job before they call someone else"
+hook: "A price before the customer looks elsewhere"
 summary: An agent reads the enquiry, finds comparable past jobs and assembles a costed draft. Fixed rules do the pricing, and an estimator approves every quote before it leaves.
 industry: Made-to-order and engineer-to-order manufacturing
 status: proposed
 order: 4
 shape: gear
-caption: "A machine part as it is quoted. An estimator signs off the price."
+caption: "A machine part as it is quoted. The price goes out once an estimator has signed it off."
 stack: [Python, Azure AI Foundry, Azure AI Document Intelligence, SQL, Vector search, ERP integration]
 diagram:
   columns: [Enquiry, Reading, History, Pricing, Drafting, Who acts]
@@ -18,22 +18,22 @@ diagram:
     agent: { label: Drafting agent, col: 4, row: 0 }
     estimator: { label: Estimator approves, col: 5, row: 0, person: true }
     gaps: { label: Missing details, col: 2, row: 1 }
-    ask: { label: Question drafted, col: 3, row: 1 }
-    sales: { label: Sales sends it, col: 4, row: 1, person: true }
+    ask: { label: Question drafted, col: 4, row: 1 }
+    sales: { label: Sales sends it, col: 5, row: 1, person: true }
   routes:
     - name: A complete enquiry
       steps:
         - { at: email, text: "A customer sends a specification and a drawing." }
         - { at: read, text: "Quantities, materials and dates are extracted, each with a confidence score." }
         - { at: past, text: "Jobs with the same material, process and size range are found first." }
-        - { at: rules, text: "Tested code calculates cost from current rates. The model can't change a price." }
+        - { at: rules, text: "Tested code calculates cost from current rates. The model cannot change a price." }
         - { at: agent, text: "The draft is assembled, with every assumption listed at the top." }
         - { at: estimator, text: "The estimator checks, edits and releases the quote." }
     - name: An enquiry with something missing
       steps:
-        - { at: email, text: "The drawing has no surface finish, and the email doesn't mention one." }
-        - { at: read, text: "The field is marked as unknown. It isn't filled with a likely value." }
-        - { at: gaps, text: "Costing doesn't start while a price-critical field is empty." }
+        - { at: email, text: "The drawing has no surface finish, and the email does not mention one." }
+        - { at: read, text: "The field is marked as unknown. It is not filled with a likely value." }
+        - { at: gaps, text: "Costing does not start while a price-critical field is empty." }
         - { at: ask, text: "A short email asks the customer for the missing detail." }
         - { at: sales, text: "The account owner reads it, adjusts the tone and sends it the same day." }
 ---

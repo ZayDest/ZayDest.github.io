@@ -1,6 +1,6 @@
 ---
 title: Enterprise data platform modernization on Microsoft Fabric
-hook: "Two teams, one month, three revenue numbers"
+hook: "Two revenue numbers that both look correct"
 summary: Replacing a web of scheduled extracts with one governed lakehouse, so every report reads the same tables and a failed load is visible before anyone opens a dashboard.
 industry: Professional services and other project-based businesses
 status: proposed
@@ -45,11 +45,11 @@ Groups that grow by acquisition, or by opening new regions, collect systems alon
 
 ## Business challenge
 
-Two teams report different revenue for the same month, and both can show their working. The extracts ran at different times, or applied different filters, or joined on a client name that had been corrected in only one place. People stop trusting the reports long before anyone works out which one is right.
+Two teams report different revenue for the same month, and both can show how they calculated it. The extracts ran at different times, or applied different filters, or joined on a client name that had been corrected in only one place. People stop trusting the reports long before anyone works out which one is right.
 
 ## Existing process
 
-The usual starting point is a set of nightly jobs that copy tables into a database or a shared folder. Analysts pull from there into spreadsheets. Most jobs overwrite whatever was loaded the day before, and a failed run gets noticed when somebody asks why the numbers haven't moved.
+The usual starting point is a set of nightly jobs that copy tables into a database or a shared folder. Analysts pull from there into spreadsheets. Most jobs overwrite whatever was loaded the day before, and a failed run gets noticed when somebody asks why the numbers have not moved.
 
 ## Proposed architecture
 
@@ -74,6 +74,6 @@ Row-level security sits in the semantic model, so it covers every report built o
 
 ## Lessons learned
 
-- Move one report from end to end before moving every table. That brings up the questions about security, naming and ownership while they're cheap to answer.
+- Move one report from end to end before moving every table. That brings up the questions about security, naming and ownership while they are cheap to answer.
 - Run old and new side by side until each difference has an explanation. Some of them turn out to be errors in the old report.
 - Watch capacity from the first week. Idle notebook sessions still use it.

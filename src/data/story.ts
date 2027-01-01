@@ -20,9 +20,9 @@ export const first: Scene = {
 };
 
 export const opening: Scene & { title: string; lead: string; text: string } = {
-  title: 'From dust to decision',
-  lead: "Sales in one system, stock in another, the rest in somebody's spreadsheet. Most projects start here, so this story does too.",
-  text: 'As you scroll, nine steps show how I take that data to a decision you can defend. Maroon marks each point where a person stays in control.',
+  title: 'When your systems disagree',
+  lead: "Sales figures are in one system, stock in another, and the rest in a spreadsheet that one person maintains. Most projects start here.",
+  text: 'Nine steps lead from that data to your decision. Maroon marks each point where a person stays in control.',
   shape: 'dust',
   tags: [
     { text: 'Sales', at: [-1.06, 0.94, 0] },
@@ -35,14 +35,14 @@ export const chapters: Chapter[] = [
   {
     id: 'data-platforms',
     name: 'Data platforms',
-    title: 'A governed home for your data',
+    title: 'Data you can check at every stage',
     text: [
       'I bring your source systems into one platform and keep each record at three stages: as received, cleaned, and ready to report. Any figure can be traced back through those stages to where it came from.',
       'A record that fails a quality check is held for review, with the reason attached. Everything else continues, so one faulty entry does not delay the morning reports.',
     ],
     terms: [
       ['Lakehouse', 'A single store for files and tables, on Microsoft Fabric or the cloud you already use.'],
-      ['Data pipelines', 'PySpark and SQL processes that load only what has changed and report any failure.'],
+      ['Data pipelines', 'Processes that load only what has changed and report any failure.'],
       ['SCD Type 2', 'Earlier versions are kept with their dates, so a past report can be reproduced.'],
       ['Row-level security', 'Each person sees only the records they are authorized to see.'],
     ],
@@ -94,7 +94,7 @@ export const chapters: Chapter[] = [
     tags: [
       { text: 'Pays late', at: [-0.82, 0.12, 0] },
       { text: 'Pays on time', at: [0.84, 0.18, 0] },
-      { text: 'Too close to call', at: [0, -1.12, 0.34], person: true },
+      { text: 'Too close to call', at: [0, -1.12, 0.46], person: true },
     ],
   },
   {
@@ -114,7 +114,7 @@ export const chapters: Chapter[] = [
     link: ['Use case: The right stock for a jewellery shop', '/case-studies/#jewellery-stock'],
     shape: 'cone',
     tags: [
-      { text: 'Results so far', at: [-1.0, 0.36, 0] },
+      { text: 'Results so far', at: [-1.0, 0.42, 0] },
       { text: 'Likely range', at: [1.26, 0.96, 0] },
       { text: 'You decide here', at: [-0.3, -0.42, 0], person: true },
     ],
@@ -137,7 +137,7 @@ export const chapters: Chapter[] = [
     shape: 'shelf',
     tags: [
       { text: 'Recognized', at: [-0.86, 0.96, 0] },
-      { text: 'Sent to a reviewer', at: [0.52, 0.49, 0.1], person: true },
+      { text: 'Sent to a reviewer', at: [0.37, 0.49, 0.45], person: true },
     ],
   },
   {
@@ -150,7 +150,7 @@ export const chapters: Chapter[] = [
     ],
     terms: [
       ['Retrieval (RAG)', 'The model consults your documents before it answers.'],
-      ['Large language models', 'Small or large, selected on test results and running cost.'],
+      ['Large language models', 'Selected on test results and running cost.'],
       ['Prompt engineering', 'Standing instructions, versioned and tested like software.'],
       ['Access rights', 'Existing permissions apply, so nobody gains access to a restricted file.'],
     ],
@@ -197,7 +197,7 @@ export const chapters: Chapter[] = [
       ['Monitoring', 'Live results compared with the expected ones.'],
       ['AI governance', 'Who owns the model, what it may do, and who reviews it.'],
     ],
-    link: ['Design: The prompt fix that broke something else', '/case-studies/ai-evaluation/'],
+    link: ['Design: The correction that caused new errors', '/case-studies/ai-evaluation/'],
     shape: 'band',
     tags: [
       { text: 'Expected range', at: [-0.75, -0.2, 0] },

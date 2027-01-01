@@ -1,6 +1,6 @@
 ---
 title: Automotive sales funnel and conversion intelligence
-hook: "Where car buyers go missing"
+hook: "Where a car sale is lost, and why"
 summary: Joining web, call-centre and showroom records into one timeline per customer, to show where enquiries stall and which ones a sales adviser should call today.
 industry: Vehicle manufacturers and dealer groups
 status: proposed
@@ -28,14 +28,14 @@ diagram:
         - { at: match, text: "Phone and email link the request to a showroom visit last month." }
         - { at: events, text: "Both contacts now sit on one timeline, in the order they happened." }
         - { at: model, text: "The model estimates the chance of a booking from the stages reached so far." }
-        - { at: list, text: "The enquiry goes near the top of today's list, with the reason shown." }
+        - { at: list, text: "The enquiry goes near the top of today’s list, with the reason shown." }
         - { at: adviser, text: "The adviser decides whether to call, and records what happened." }
-    - name: An enquiry going cold
+    - name: An enquiry that stalls
       steps:
         - { at: show, text: "A customer takes a test drive and leaves without a follow-up date." }
         - { at: match, text: "The visit is matched to their earlier web enquiry." }
         - { at: events, text: "The test-drive stage opens. Nothing comes after it." }
-        - { at: stall, text: "The stage passes its usual length for this model and dealer." }
+        - { at: stall, text: "The stage passes its usual length for this car model and dealer." }
         - { at: reason, text: "The adviser picks a cause from a short list, such as price, stock or finance." }
         - { at: manager, text: "The manager sees which causes repeat and decides what to change." }
 ---
@@ -50,7 +50,7 @@ Enquiries drop out between stages, and the monthly report shows only totals. Nob
 
 ## Existing process
 
-Web enquiries are pushed to dealers, and follow-up is logged when there's time. One person can appear as three customers because their phone number was typed three ways.
+Web enquiries are pushed to dealers, and follow-up is logged when there is time. One person can appear as three customers because their phone number was typed three ways.
 
 ## Proposed architecture
 
@@ -65,7 +65,7 @@ Every touchpoint is matched to one customer record and written as a timestamped 
 
 ## Business value
 
-Advisers spend their calls on enquiries that are still alive, and the manufacturer can see which stage leaks by dealer and by model. Useful measures are time to first contact, conversion between stages, and the difference between dealers who use the list and a comparison group who don't yet.
+Advisers spend their calls on enquiries that are still alive, and the manufacturer can see which stage leaks by dealer and by car model. Useful measures are time to first contact, conversion between stages, and the difference between dealers who use the list and a comparison group who do not yet.
 
 ## Security and governance
 

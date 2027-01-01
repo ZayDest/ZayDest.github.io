@@ -1,0 +1,20 @@
+---
+import { ArrowRight } from '@lucide/astro';
+/** The block under a Stand: the one item that leads a section. */
+interface Props { href: string; name?: string; title: string; text: string; foot: string }
+const { href, name, title, text, foot } = Astro.props;
+---
+
+<div class="relative">
+  <a href={href} class="card group grid items-start gap-x-12 gap-y-3 p-6 sm:p-8 wide:grid-cols-[1.1fr_1.3fr_1.45fr] wide:px-10 wide:py-9">
+    <div>
+      {name && <p class="mb-1.5 text-sm text-muted">{name}</p>}
+      <h3 class="text-[clamp(1.375rem,1.1rem+0.9vw,1.75rem)]! leading-[1.2]!">{title}</h3>
+    </div>
+    <p class="leading-relaxed text-muted">{text}</p>
+    <p class="flex h-full items-end justify-between gap-6 leading-relaxed font-medium">
+      <span class="self-start">{foot}</span>
+      <ArrowRight size={20} aria-hidden="true" class="mb-1 shrink-0 transition-transform group-hover:translate-x-1" />
+    </p>
+  </a>
+</div>

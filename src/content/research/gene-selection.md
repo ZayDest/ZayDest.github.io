@@ -24,4 +24,4 @@ The best run kept 10,338 of 20,531 genes and classified 240 of the 241 held-out 
 
 - The swarm was scored on the same 241 samples used for the final figure, so the accuracy is optimistic. A separate validation set would fix that.
 - Keeping about half the genes is close to what a random starting position gives. Ten iterations is a very short search across 20,531 dimensions.
-- The notebook has no result for a model that uses every gene, so it doesn't show how much the selection helped.
+- The notebook has no result for a model that uses every gene, so it does not show how much the selection helped.

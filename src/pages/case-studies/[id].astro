@@ -46,10 +46,10 @@ const { Content, headings } = await render(entry);
     </div>
   </article>
 
-  <section class="border-t border-line bg-surface" aria-labelledby="next">
+  <section class="border-t border-line" aria-labelledby="next">
     <div class="wrap section">
       <Head id="next" title="More designs" link={['See all eight', '/case-studies/#designs']} />
-      <ul class="grid gap-5 sm:grid-cols-2 wide:grid-cols-3 wide:gap-6 sm:max-wide:[&>li:last-child]:hidden">
+      <ul class="grid gap-x-5 gap-y-9 sm:grid-cols-2 wide:grid-cols-3 wide:gap-x-6 sm:max-wide:[&>li:last-child]:hidden">
         {next.map(({ id, data }) => <CaseCard href={`/case-studies/${id}/`} shape={data.shape} title={data.hook} text={data.title} foot={statuses[data.status][0]} />)}
       </ul>
     </div>

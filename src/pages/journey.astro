@@ -1,7 +1,7 @@
 ---
 import { ArrowRight, ArrowUpRight, Award, GraduationCap } from '@lucide/astro';
-import Head from '../components/Head.astro';
 import PageHead from '../components/PageHead.astro';
+import Stand from '../components/Stand.astro';
 import Talk from '../components/Talk.astro';
 import { certifications, education, journey, mentoring } from '../data/journey.ts';
 import { profile } from '../data/profile.ts';
@@ -10,25 +10,24 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="Professional journey | Abdul Zaid, Lead Data Scientist"
-  description="Abdul Zaid's professional journey in data science, from first machine learning projects to Lead Data Scientist, with mentoring, education and certifications."
+  description="Abdul Zaid’s professional journey in data science, from first machine learning projects to Lead Data Scientist, with mentoring, education and certifications."
 >
   <PageHead
     shape="growth"
-    title="Professional journey"
-    lead="From models I trained to learn the craft, to platforms and AI systems that other people depend on."
+    name="Professional journey" title="Physics, then data science, now enterprise AI"
+    lead="I began with single models. Today I work on platforms and AI systems that other people depend on."
     text="Time runs left to right, and each step up is the start of a role. The ball marks the current one."
   />
 
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-label="Timeline">
-    <ol class="panel px-6 py-2 sm:px-9 wide:px-12">
+    <ol>
       {
         journey.map(({ from, to, title, text, link }, i) => (
-          <li class="relative grid gap-x-12 gap-y-1.5 py-7 pl-9 before:absolute before:top-0 before:bottom-0 before:left-[0.4375rem] before:w-px before:bg-edge first:before:top-10 last:before:bottom-[calc(100%-2.5rem)] md:grid-cols-[15rem_1fr]">
-            <span aria-hidden="true" class:list={['absolute top-[2.125rem] left-0 size-[0.9375rem] rounded-full border-2', i === 0 ? 'border-text bg-text' : 'border-faint bg-surface']}></span>
-            <p class="text-[0.9375rem] leading-7 text-muted">{to ? `${from} to ${to}` : from}</p>
+          <li class:list={['grid gap-x-14 gap-y-2 md:grid-cols-[1fr_1.9fr]', i === 0 ? 'panel p-6 sm:p-9 wide:p-12' : 'border-b border-line py-7 sm:px-9 wide:px-12 wide:py-9']}>
+            <p class:list={['text-muted', i === 0 ? 'text-[1.0625rem] wide:pt-2' : 'text-[0.9375rem] leading-7']}>{to ? `${from} to ${to}` : from}</p>
             <div>
-              <h2 class="text-[1.25rem]! leading-7!">{title}</h2>
-              {text && <p class="mt-1.5 max-w-[60ch] text-muted">{text}</p>}
+              <h2 class:list={[i === 0 ? 'text-[clamp(1.75rem,1.4rem+1.6vw,2.6rem)]!' : 'text-[1.3125rem]! leading-7!']}>{title}</h2>
+              {text && <p class:list={['max-w-[60ch] text-muted', i === 0 ? 'mt-3 text-[1.0625rem] leading-relaxed' : 'mt-1.5']}>{text}</p>}
               {link && <a class="more" href={link[1]}>{link[0]}<ArrowRight size={16} aria-hidden="true" /></a>}
             </div>
           </li>
@@ -41,25 +40,25 @@ import Base from '../layouts/Base.astro';
     </p>
   </section>
 
-  <section class="border-y border-line bg-surface" aria-labelledby="mentoring">
-    <div class="wrap section">
-      <Head id="mentoring" title="Mentoring" text={mentoring.text} />
-      <ul class="grid gap-4 md:grid-cols-3">
-        {mentoring.facts.map(([title, text]) => (
-          <li class="panel p-5 sm:p-6">
-            <h3>{title}</h3>
-            <p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p>
-          </li>
-        ))}
+  <section id="mentoring" class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="mentoring-title">
+    <Stand shape="crew">
+      <h2 id="mentoring-title">Mentoring</h2>
+      <p class="mt-3 max-w-[34em] text-[1.0625rem] leading-[1.65] text-muted">{mentoring.text}</p>
+    </Stand>
+    <div class="panel relative">
+      <ul class="grid gap-x-12 gap-y-6 p-6 sm:p-8 md:grid-cols-3 wide:p-10">
+        {mentoring.facts.map(([title, text]) => <li><h3>{title}</h3><p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p></li>)}
       </ul>
-      <h3 id="subjects" class="mt-9">Subjects I have taught</h3>
-      <ul aria-labelledby="subjects" class="mt-3.5 flex flex-wrap gap-1.5">
-        {mentoring.subjects.map((subject) => <li class="rounded-md border border-line bg-bg px-2.5 py-1 text-sm text-muted">{subject}</li>)}
-      </ul>
+      <div class="border-t border-line p-6 sm:p-8 wide:px-10">
+        <h3 id="subjects">Subjects I have taught</h3>
+        <ul aria-labelledby="subjects" class="mt-3.5 flex flex-wrap gap-1.5">
+          {mentoring.subjects.map((subject) => <li class="rounded-md border border-line bg-bg px-2.5 py-1 text-sm text-muted">{subject}</li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
-  <div class="wrap grid gap-14 pt-[clamp(3.25rem,2rem+5vw,6rem)] wide:grid-cols-[1fr_1.25fr]">
+  <div class="wrap grid gap-14 wide:grid-cols-[1fr_1.25fr]">
     <section aria-labelledby="education">
       <h2 id="education">Education</h2>
       <ul class="mt-7 grid gap-4">

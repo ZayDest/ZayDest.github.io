@@ -1,7 +1,7 @@
 import { engagementTypes } from '../data/services.ts';
 
 export const fields = [
-  { name: 'requirements', label: 'Project requirements', hint: "What are you trying to do, and what's in the way?", long: true, required: true },
+  { name: 'requirements', label: 'Project requirements', hint: "What should change, and what have you tried so far?", long: true, required: true },
   { name: 'name', label: 'Name', autoComplete: 'name', required: true },
   { name: 'company', label: 'Company', autoComplete: 'organization' },
   { name: 'email', label: 'Business email', type: 'email', autoComplete: 'email' },

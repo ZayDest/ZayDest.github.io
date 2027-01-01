@@ -1,0 +1,12 @@
+---
+import type { ShapeName } from '../lib/shapes.ts';
+import Picture from './Picture.astro';
+/** The opening of a section: its heading, and a large picture that stands on the block after it. That block needs "relative" to cover the picture's edge. */
+interface Props { shape: ShapeName }
+const { shape } = Astro.props;
+---
+
+<div class="grid break-inside-avoid wide:grid-cols-[1fr_1.15fr] wide:gap-x-10">
+  <div class="wide:self-end wide:pb-14"><slot /></div>
+  <Picture shape={shape} sizes="(width < 64rem) 92vw, 45rem" class="-mx-[clamp(1.25rem,4vw,2rem)] mt-5 -mb-1 h-[min(25rem,66vw)] wide:mt-0 wide:ml-0 wide:h-[min(30rem,37vw,64svh)]" />
+</div>

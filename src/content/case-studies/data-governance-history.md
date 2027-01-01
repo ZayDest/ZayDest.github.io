@@ -1,6 +1,6 @@
 ---
 title: Enterprise data governance and historical data management
-hook: "Why last year's report changed overnight"
+hook: "Why last year’s report changed overnight"
 summary: Keeping every version of key business records with the dates they applied, so a report can be reproduced as it was and the reason for a change can be found.
 industry: Organizations whose structure, clients or regions change often
 status: proposed
@@ -18,16 +18,16 @@ diagram:
     view: { label: Point-in-time view, col: 4, row: 0 }
     reader: { label: Report readers, col: 5, row: 0 }
     conflict: { label: Conflicting record, col: 3, row: 1 }
-    steward: { label: Data steward decides, col: 4, row: 1, person: true }
+    steward: { label: Data owner decides, col: 5, row: 1, person: true }
   routes:
     - name: A routine change
       steps:
         - { at: source, text: "An employee moves from audit to advisory on 1 April." }
         - { at: diff, text: "A hash of the tracked fields differs from the stored version." }
-        - { at: check, text: "The new dates don't overlap with the old ones or leave a gap." }
+        - { at: check, text: "The new dates do not overlap with the old ones or leave a gap." }
         - { at: history, text: "The audit row closes on 31 March, and a new advisory row opens." }
         - { at: view, text: "March hours stay with audit. April hours go to advisory." }
-        - { at: reader, text: "Last year's report still shows last year's structure." }
+        - { at: reader, text: "Last year’s report still shows last year’s structure." }
     - name: Two systems disagree
       steps:
         - { at: source, text: "HR says the move happened on 1 April. The CRM says 15 April." }
@@ -47,7 +47,7 @@ Run last year's report today and it gives a different answer, because the old de
 
 ## Existing process
 
-Dimension tables hold current values only. When history matters, someone goes looking for an old export. It's rarely clear who owns a given field.
+Dimension tables hold current values only. When history matters, someone goes looking for an old export. It is rarely clear who owns a given field.
 
 ## Proposed architecture
 
@@ -66,7 +66,7 @@ Someone who asks the same question twice gets the same figure, and reorganizatio
 
 ## Security and governance
 
-Only fields with a reporting need are tracked, because the history of personal data is still personal data. Retention and erasure rules apply to old versions too. Access follows the current structure, so someone who moves team doesn't keep their old view.
+Only fields with a reporting need are tracked, because the history of personal data is still personal data. Retention and erasure rules apply to old versions too. Access follows the current structure, so someone who moves team does not keep their old view.
 
 ## Lessons learned
 

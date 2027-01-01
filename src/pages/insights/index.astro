@@ -1,5 +1,5 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import CaseCard from '../../components/CaseCard.astro';
 import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
 import { articles, formatDate, readingTime } from '../../lib/content.ts';
@@ -7,10 +7,10 @@ import { articles, formatDate, readingTime } from '../../lib/content.ts';
 const all = await articles();
 // Until the first article is out, the page offers these and promises nothing.
 const reads = [
-  ['Quantum AI', 'Where it could matter, what stands in the way, and how to test a claim fairly.', '/quantum-ai/', 'Research overview'],
-  ['240 out of 241, and why it deserves some doubt', 'A strong result from one of my experiments, with the reasons to be careful with it.', '/lab/gene-selection/', 'Experiment'],
-  ["Why last year's report changed overnight", 'How overwritten records rewrite the past, and what keeps a report reproducible.', '/case-studies/data-governance-history/', 'Proposed architecture'],
-];
+  ['orbital', 'Most companies do not need a quantum computer yet', 'Where quantum AI could matter, what stands in the way, and how to test a claim fairly.', '/quantum-ai/', 'Research overview'],
+  ['split', '240 of 241 correct, and why I question it', 'A strong result from one of my experiments, with the reasons to be careful with it.', '/lab/gene-selection/', 'Experiment'],
+  ['shells', "Why last year’s report changed overnight", 'How overwritten records rewrite the past, and what keeps a report reproducible.', '/case-studies/data-governance-history/', 'Proposed architecture'],
+] as const;
 const topics = [
   'Enterprise AI', 'Generative AI', 'Agentic AI', 'Data science', 'Data engineering', 'Quantum AI',
   'AI governance', 'Production machine learning', 'Technology strategy', 'Business applications of AI',
@@ -21,18 +21,18 @@ const topics = [
   title="Research and insights on enterprise AI and data | Abdul Zaid"
   description={all.length > 0
     ? 'Articles by Abdul Zaid on enterprise AI, generative and agentic AI, data engineering, AI governance and quantum AI, with sources for every claim.'
-    : "Abdul Zaid on enterprise AI, data engineering and quantum AI: a research overview, an experiment whose result deserves some doubt, and why last year's report can change overnight."}
+    : "Abdul Zaid on machine learning, data engineering and quantum AI: a research overview, an experiment whose result deserves some doubt, and why last year’s report can change overnight."}
 >
   <PageHead
     shape="sheets"
-    title="Research and insights"
-    lead={`Short pieces on enterprise AI, data engineering and quantum AI. ${all.length > 0 ? 'Every claim links to its source, and every opinion is marked as mine.' : "Each one separates what is proven from what isn't."}`}
+    name="Research and insights" title="What to check before you trust a number"
+    lead={`Short pieces on machine learning, data engineering and quantum AI. ${all.length > 0 ? 'Every claim links to its source, and every opinion is marked as mine.' : 'Each one states what is proven and what is still open.'}`}
     text="Documents around the decision they support."
   />
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="articles">
     <h2 id="articles" class:list={[all.length > 0 && 'sr-only']}>Start here</h2>
-    {all.length === 0 && <p class="mt-3 mb-8 text-[1.0625rem] text-muted">A research overview, an experiment and a design from this site.</p>}
-    <ul class="grid gap-5 md:grid-cols-3 wide:gap-6">
+    {all.length === 0 && <p class="mt-3 mb-8 text-[1.0625rem] text-muted">A research overview, an experiment and a proposed architecture.</p>}
+    <ul class="grid gap-x-5 gap-y-9 sm:grid-cols-2 wide:grid-cols-3 wide:gap-x-6 sm:max-wide:[&>li:last-child]:col-span-full">
       {
         all.length > 0
           ? all.map(({ id, data, body }) => (
@@ -45,15 +45,7 @@ const topics = [
                 </a>
               </li>
             ))
-          : reads.map(([title, text, href, kind]) => (
-              <li>
-                <a href={href} class="card group flex h-full flex-col p-6">
-                  <h3 class="text-xl! leading-snug!">{title}</h3>
-                  <p class="mt-2 text-[0.9375rem] leading-normal text-muted">{text}</p>
-                  <span class="mt-auto flex items-end justify-between gap-4 pt-6 text-[0.9375rem] leading-snug font-medium">{kind}<ArrowRight size={18} aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-1" /></span>
-                </a>
-              </li>
-            ))
+          : reads.map(([shape, title, text, href, kind]) => <CaseCard href={href} shape={shape} title={title} text={text} foot={kind} />)
       }
     </ul>
     <h2 class="mt-16 text-[1.25rem]!">{all.length > 0 ? 'What I write about' : 'What I plan to write about'}</h2>
