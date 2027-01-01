@@ -216,7 +216,7 @@ const relay: Shape = () => {
     // Every eighth piece is a case. In each round they move on by one station.
     ...circle(n, r, (x, z, angle, i) => cube([x, i % 8 ? y : y + 0.03, z], i % 8 ? 0.05 : 0.085, { q: about(1, -angle), shade: i % 8 ? 0.6 : 1, how: 'turn', start: after(0.7), move: [0, -TAU / 4, 0] })),
     base(-r, 0), base(r, 0), base(0, -r),
-    ...count(6, (i) => card([-r, y + 0.23 + i * 0.05, 0], [0.16, 0.12], { q: turned(0, 0.3 + (i % 3) * 0.16), shade: 0.75 + (i % 2) * 0.2, how: 'visit', start: after(2.8), move: [0, i * 0.035, 0], stay: 0.5 })),
+    ...count(6, (i) => card([-r, y + 0.23 + i * 0.05, 0], [0.16, 0.12], { q: turned(0, 0.3 + (i % 3) * 0.16), shade: 0.75 + (i % 2) * 0.2, how: 'visit', start: after(2.8), move: [0, i * 0.02, 0], stay: 0.5 })),
     ...[0, 1, 2].map((i) => drum([0, y + 0.22 + i * 0.13, -r], 0.17, 0.055, { shade: 0.5 + i * 0.16, how: 'visit', start: after(2.8), move: [0, i * 0.06, 0], stay: 0.5 })),
     card([r, y + 0.42, 0], [0.19, 0.25], { q: page, shade: 0.95 }),
     ...[[0.24, 0.12], [0.24, 0.04], [0.14, -0.04]].map(([long, v], i) => rod(on(-0.13, v), on(long - 0.13, v), 0.014, { shade: 0.3, how: 'grow', start: after(0.7), move: [0, -1, 0], stay: 1.7 + i * 0.35 })),
@@ -272,7 +272,7 @@ const ask: Shape = () => {
   const back = turned(-0.1), on = ([x, y, z]: Vec): Vec => { const p = rotate(back, [x, y, z]); return [p[0], p[1] + 0.22, p[2] - 0.1]; };
   return [
     piece([0, 0.22, -0.1], [1.12, 0.03, 0.62], { R: 0.07, b: 0.018, q: times(back, upright), shade: 0.2, rough: 0.3 }),
-    ...[0.5, 0.58, 0.2, 0.62, 0.7, 0.78, 0.9].map((v, i) => piece(on([(i - 3) * 0.28, v / 2 - 0.47, 0.11]), [0.085, v / 2, 0.06], { R: 0.02, b: 0.016, q: back, shade: i === 2 ? 1 : 0.5, how: 'grow', start: after(0.9), move: [0, -1, 0], stay: i === 2 ? 1.9 : 0.6 + i * 0.16 })),
+    ...[0.5, 0.58, 0.2, 0.62, 0.7, 0.78, 0.9].map((v, i) => piece(on([(i - 3) * 0.28, v / 2 - 0.47, 0.11]), [0.085, v / 2, 0.06], { R: 0.02, b: 0.016, q: back, shade: i === 2 ? 1 : 0.5, how: 'grow', start: after(0.9), move: [0, -0.95, 0], stay: i === 2 ? 1.9 : 0.6 + i * 0.16 })),
     // The question, as a speech bubble.
     piece([0, ground + 0.22, 0.62], [0.42, 0.05, 0.15], { R: 0.1, b: 0.03, q: upright, person: true, rough: 0.24 }),
     piece([-0.24, ground + 0.08, 0.62], [0.06, 0.06, 0.05], { R: 0.02, b: 0.02, q: turned(0, 0, PI / 4), person: true, rough: 0.24 }),
@@ -385,7 +385,7 @@ const orbital: Shape = () => {
 /** One column for every quarter since August 2021. Each step up is the start of a role, and the ball stands where I am now. */
 const steps = [[6, 2, 0.4], [11, 4, 0.62], [5, 7, 0.95]];
 const growth: Shape = () => [
-  ...steps.flatMap(([n, high, shade], role) => count(n, (i) => steps.slice(0, role).reduce((sum, [before]) => sum + before, i)).flatMap((i) => [-1, 0, 1].flatMap((z) => count(high, (k) => piece([(i - 10.5) * 0.132, ground + 0.05 + k * 0.1, z * 0.132], [0.061, 0.046, 0.061], { R: 0.012, b: 0.01, shade, how: 'visit', start: after(0.7 + i * 0.1), move: [0, 0.06 + role * 0.02, 0] }))))),
+  ...steps.flatMap(([n, high, shade], role) => count(n, (i) => steps.slice(0, role).reduce((sum, [before]) => sum + before, i)).flatMap((i) => [-1, 0, 1].flatMap((z) => count(high, (k) => piece([(i - 10.5) * 0.132, ground + 0.05 + k * 0.1, z * 0.132], [0.061, 0.046, 0.061], { R: 0.012, b: 0.01, shade, how: 'visit', start: after(0.7 + i * 0.1), move: [0, k * 0.011, 0] }))))),
   ball([10 * 0.132 - 0.13, ground + 0.86, 0], 0.15, { person: true, rough: 0.18, ...decides(2.58) }),
 ];
 
@@ -428,13 +428,14 @@ const shells: Shape = () => count(6, (i) => i).flatMap((i) => {
   const out = i === 3, [y, z] = [ground + 0.42 + i * 0.13 + (out ? 0.16 : 0), 0.75 - i * 0.3], look: Look = { q: upright, shade: 0.96 - i * 0.15, rough: 0.42, how: out ? 'held' : 'visit', start: after(0.8 + i * 0.3), move: [0, out ? -0.16 : i < 3 ? 0.12 : 0, 0] };
   return [
     piece([0, y, z], [0.95, 0.018, 0.42], { R: 0.04, b: 0.012, ...look }),
-    piece([-0.72 + i * 0.29, y + 0.47, z], [0.16, 0.018, 0.085], { R: 0.03, b: 0.012, ...look, person: i === 3, rough: 0.3 }),
+    // A little thicker than the folder, or the two would flicker where they overlap.
+    piece([-0.72 + i * 0.29, y + 0.47, z], [0.16, 0.021, 0.085], { R: 0.03, b: 0.012, ...look, person: i === 3, rough: 0.3 }),
   ];
 });
 
 /** The figures of a closed month, side by side. One of them needs an explanation. */
 const bars: Shape = () => [
-  ...circle(24, 0.92, (x, z, angle, i) => { const high = (0.26 + 0.86 * abs(sin(i * 1.7) * cos(i * 0.55))) / 2; return piece([x, ground + high, z], [0.085, high, 0.085], { R: 0.02, b: 0.016, q: about(1, -angle), shade: 0.35 + high, person: i === 5, rough: 0.28, how: 'grow', start: after(0.8), move: [0, -1, 0], stay: i === 5 ? 3 : 0.3 + ((i + 18) % 24) * 0.1 }); }),
+  ...circle(24, 0.92, (x, z, angle, i) => { const high = (0.26 + 0.86 * abs(sin(i * 1.7) * cos(i * 0.55))) / 2; return piece([x, ground + high, z], [0.085, high, 0.085], { R: 0.02, b: 0.016, q: about(1, -angle), shade: 0.35 + high, person: i === 5, rough: 0.28, how: 'grow', start: after(0.8), move: [0, -0.94, 0], stay: i === 5 ? 3 : 0.3 + ((i + 18) % 24) * 0.1 }); }),
   drum([0, ground + 0.02, 0], 0.66, 0.02, { shade: 0.14 }),
 ];
 
@@ -473,7 +474,7 @@ export const views: Record<ShapeName, View> = {
   helmets: { pitch: 0.12, still: 0.2, span: [1.28, 0.98], lift: 0.22 }, voice: { pitch: 0.16, still: 0.25, span: [1.33, 0.93], lift: 0.17 },
   web: { span: [1.27, 0.93], lift: 0.05 }, orbits4: { pitch: 0.44, span: [1.43, 1], lift: 0.87 }, orbits8: { pitch: 0.4, span: [1.17, 0.94], lift: 0.64 },
   orbital: { pitch: 0.3, span: [0.9, 1.16], lift: -0.04 }, growth: { pitch: 0.3, still: 0.5, span: [1.53, 0.96], lift: 0.73 },
-  sheets: { pitch: 0.36, span: [1.07, 0.84], lift: 0.65 }, loop: { pitch: 0.42, span: [1.17, 1.13], lift: 0.44 }, empty: { pitch: 0.5, span: [1.45, 1.01], lift: 0.93 },
+  sheets: { pitch: 0.36, span: [1.07, 0.84], lift: 0.65 }, loop: { pitch: 0.42, still: 5.2, span: [1.14, 1.13], lift: 0.44 }, empty: { pitch: 0.5, span: [1.45, 1.01], lift: 0.93 },
   funnel: { pitch: 0.34, span: [1.38, 1.01], lift: -0.07 }, shells: { pitch: 0.3, still: 0.45, span: [1.33, 1.22], lift: 0.4 },
   bars: { pitch: 0.42, span: [1.05, 0.99], lift: 0.47 }, gear: { pitch: 0.25, still: 0.4, span: [1.01, 0.99], lift: 0.02 },
 };
