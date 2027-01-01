@@ -60,7 +60,7 @@ void build() {
   if (how == 6 || how == 10) {
     // On its foot, or around its middle. Without any height left it is gone.
     float tall = 1.0 + travel.y * there;
-    whole = (1.0 + travel.x * there) * min(1.0, 8.0 * tall);
+    whole = (1.0 + travel.x * there) * min(1.0, 20.0 * tall);
     at += (1.0 - travel.z) * rotate(spin, vec3(0.0, half3.y * (whole * tall - 1.0), 0.0));
     half3.y *= tall;
     b = min(b, half3.y);
@@ -252,10 +252,10 @@ uniform float day, glows;
 uniform vec2 canvas;
 out vec4 color;
 void main() {
-  // It fades out before the picture ends, or it would end in a line. On the dark page the lower edge is covered by the block below.
+  // It fades out before the picture ends, or it would end in a line.
   vec2 away = min(gl_FragCoord.xy, canvas - gl_FragCoord.xy) / canvas.y;
   float r = max(0.0, 1.0 - length(at));
-  color = mix(vec4(vec3(0.235, 0.019, 0.052) * r * smoothstep(0.0, 0.16, away.x), 0.0), vec4(0.72, 0.22, 0.34, 1.0) * 0.2 * smoothstep(0.0, 0.16, min(away.x, away.y)), day) * r * r * glows;
+  color = mix(vec4(vec3(0.235, 0.019, 0.052) * r * smoothstep(0.0, 0.16, away.x) * smoothstep(0.0, 0.08, away.y), 0.0), vec4(0.72, 0.22, 0.34, 1.0) * 0.2 * smoothstep(0.0, 0.16, min(away.x, away.y)), day) * r * r * glows;
 }`],
   dust: [`${head}${camera}
 layout(location = 0) in vec4 from;
@@ -341,7 +341,7 @@ const state = (p: Piece, time: number) => {
   const [x, y, z] = p.slice(16, 19), how = Math.floor(p[19] + 0.5), stay = p[15], rounds = time / 8 - 0.625, now = (rounds - Math.floor(rounds)) * 8, own = now - (p[19] - how) * 20;
   const share = (v: number) => Math.max(0, Math.min(1, v)), soft = (from: number, to: number, v = own) => { const k = share((v - from) / (to - from)); return k * k * (3 - 2 * k); };
   const go = how === ways.cut || how === ways.grow ? 0.5 : 0.3 + 0.7 * Math.hypot(x, y, z), there = soft(0, go) * (1 - soft(go + stay, 2 * go + stay));
-  if (how === ways.cut || how === ways.grow) return [0, 0, 0, (1 + Math.min(0, x) * there) * Math.min(1, 8 * (1 + y * there))];
+  if (how === ways.cut || how === ways.grow) return [0, 0, 0, (1 + Math.min(0, x) * there) * Math.min(1, 20 * (1 + y * there))];
   if (how === ways.held) {
     const back = soft(0, 0.7, now), fall = share(own / go), row = back * (1 - soft(0, 1, fall));
     return [x * row, y > 0 ? y * back * (1 - fall * fall) + Math.hypot(x, z) * row * (1 - row) : y * row, z * row, 1 - row];

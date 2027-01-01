@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** One simulated qubit. Turning it sets the odds, and each measurement returns only a 0 or a 1. */
 export default function Qubit() {
   const [angle, setAngle] = useState(70);
+  const slider = useRef<HTMLInputElement>(null);
+  // On a slow line somebody may have moved it before this was ready.
+  useEffect(() => { setAngle(Number(slider.current!.value)); }, []);
   const [seen, setSeen] = useState({ ones: 0, runs: 0 });
 
   const chance = Math.sin((angle * Math.PI) / 360) ** 2;
@@ -34,6 +37,7 @@ export default function Qubit() {
       <div className="max-w-[40rem]">
         <label className="block font-medium" htmlFor="angle">Turn the qubit from 0 towards 1</label>
         <input
+          ref={slider}
           id="angle"
           type="range"
           min="0"
