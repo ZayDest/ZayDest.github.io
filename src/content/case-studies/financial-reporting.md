@@ -1,6 +1,6 @@
 ---
 title: Intelligent financial reporting and KPI automation
-hook: "Month-end without the all-nighter"
+hook: "Month-end figures in time to act"
 summary: A month-end pack where KPIs come from agreed definitions, rules find the variances, and a language model drafts commentary for a controller to approve.
 industry: Finance teams in project and services businesses
 status: proposed
@@ -20,19 +20,19 @@ diagram:
     sign: { label: Controller signs off, col: 5, row: 0, person: true }
     hold: { label: Pack on hold, col: 2, row: 1 }
     gap: { label: Difference report, col: 3, row: 1 }
-    fix: { label: Controller investigates, col: 4, row: 1, person: true }
+    fix: { label: Controller investigates, col: 5, row: 1, person: true }
   routes:
     - name: Month-end, and the totals agree
       steps:
         - { at: gl, text: "Postings for the period are loaded with their entity, project and currency." }
-        - { at: prep, text: "Loaded totals are compared with the ledger's own control totals." }
+        - { at: prep, text: "Loaded totals are compared with the ledger’s own control totals." }
         - { at: kpi, text: "Margin, utilization and realized rate are calculated from one agreed formula each." }
         - { at: variance, text: "Movements against budget and prior period are ranked by size and cause." }
         - { at: draft, text: "A language model turns the ranked table into sentences. It does no arithmetic." }
         - { at: sign, text: "The controller edits and approves. Nothing is distributed before that." }
-    - name: Month-end, and they don't
+    - name: Month-end, and the totals differ
       steps:
-        - { at: time, text: "One region's timesheets arrive a day late." }
+        - { at: time, text: "One region’s timesheets arrive a day late." }
         - { at: prep, text: "Hours no longer match the cost posted in the ledger." }
         - { at: hold, text: "The pack stops here, and readers see that it is on hold and why." }
         - { at: gap, text: "The mismatch is broken down by entity, project and posting date." }

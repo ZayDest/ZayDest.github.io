@@ -1,6 +1,6 @@
 ---
 title: Enterprise knowledge assistant with RAG and LLMs
-hook: "The policy everyone quotes and nobody can find"
+hook: "Policies that staff quote from memory"
 summary: An assistant that answers from company documents, shows the passage behind each answer, respects permissions, and passes the question to a person when the evidence is thin.
 industry: Regulated and document-heavy organizations
 status: proposed
@@ -25,16 +25,16 @@ diagram:
         - { at: docs, text: "Current versions only. Superseded documents are kept but marked as expired." }
         - { at: parse, text: "Clauses, tables and headings are split where the document splits them." }
         - { at: index, text: "Passages are searchable by exact wording and by meaning." }
-        - { at: access, text: "Anything this person couldn't open in SharePoint is removed first." }
+        - { at: access, text: "Anything this person could not open in SharePoint is removed first." }
         - { at: answer, text: "The model writes from the remaining passages and cites each one." }
         - { at: reader, text: "They can open the source clause next to the sentence that uses it." }
-    - name: The documents don't cover it
+    - name: The documents do not cover it
       steps:
         - { at: docs, text: "Nobody has written this policy down yet." }
         - { at: parse, text: "The nearest documents mention the subject only in passing." }
         - { at: index, text: "Search returns passages, but their relevance scores are low." }
         - { at: access, text: "The permission filter applies in the same way." }
-        - { at: thin, text: "An evidence check fails, so the model isn't asked to write an answer." }
+        - { at: thin, text: "An evidence check fails, so the model is not asked to write an answer." }
         - { at: expert, text: "A named expert replies, and the gap goes on the documentation list." }
 ---
 
@@ -44,7 +44,7 @@ Insurance, banking, engineering and public bodies run on documents: policies, co
 
 ## Business challenge
 
-Staff know an answer exists and can't find it. Keyword search returns every version of the same policy, so people ask a colleague, who answers from memory. A general chatbot makes this worse, because it answers fluently without having read any of it.
+Staff know an answer exists and cannot find it. Keyword search returns every version of the same policy, so people ask a colleague, who answers from memory. A general chatbot makes this worse, because it answers fluently without having read any of it.
 
 ## Existing process
 
@@ -67,7 +67,7 @@ People lose less time searching and make fewer decisions from an outdated versio
 
 ## Security and governance
 
-Access is checked against the reader's identity on every query, so the model never receives a passage that person couldn't open. Text inside documents is treated as content and cannot trigger actions, which limits prompt injection. Logs are kept for a set period with personal data masked.
+Access is checked against the reader's identity on every query, so the model never receives a passage that person could not open. Text inside documents is treated as content and cannot trigger actions, which limits prompt injection. Logs are kept for a set period with personal data masked.
 
 ## Lessons learned
 

@@ -1,7 +1,7 @@
 ---
 title: Retail computer vision and product validation
-hook: "Nobody can look at every shelf photo"
-summary: Checking shelf and display photos automatically. Is the photo usable, is it new, which products are on the shelf, and does the display match what was agreed?
+hook: "Proof of the shelf space you pay for"
+summary: The system checks each shelf photo, rejects unusable or repeated images and compares the products with the agreed display. A reviewer decides the uncertain cases.
 industry: Consumer goods brands and retailers
 status: proposed
 order: 6
@@ -23,12 +23,12 @@ diagram:
     - name: A clear photo
       steps:
         - { at: photo, text: "A field rep photographs a promotional display." }
-        - { at: gate, text: "The photo is sharp enough and hasn't been submitted before." }
+        - { at: gate, text: "The photo is sharp enough and has not been submitted before." }
         - { at: detect, text: "Every pack on the shelf is outlined, whatever the brand." }
         - { at: match, text: "Each outline is compared with a library of product images." }
         - { at: rules, text: "Products, facings and position are checked against the agreed display." }
         - { at: field, text: "The rep gets the result while still in the store and can fix it." }
-    - name: A photo the model isn't sure about
+    - name: A photo the model is unsure about
       steps:
         - { at: photo, text: "The same display, photographed at an angle under bright lights." }
         - { at: gate, text: "It passes, but only just." }
@@ -56,7 +56,7 @@ A quality gate rejects unusable or repeated photos while the person is still in 
 
 ## Technical implementation
 
-- **Finding and naming are separate.** New packaging needs a few reference images, and the detector doesn't have to be retrained.
+- **Finding and naming are separate.** New packaging needs a few reference images, and the detector does not have to be retrained.
 - **Near-duplicate search.** Image fingerprints catch a photo that was resized or saved again before being resubmitted.
 - **Splits by store.** Photos from one store never appear in both training and test data.
 - **Thresholds by product.** A variant with a lookalike needs a stricter cut-off than a distinctive pack.
@@ -71,6 +71,6 @@ Faces and number plates are blurred before storage. Location is kept at store le
 
 ## Lessons learned
 
-- Fix the photo at the moment it's taken. A prompt to step back costs less than any improvement to the model.
+- Fix the photo at the moment it is taken. A prompt to step back costs less than any improvement to the model.
 - Report accuracy for each product. An average hides the small variants the brand cares about.
 - Reviewers disagree with each other too. Measure that first, because it limits how well the model can score.

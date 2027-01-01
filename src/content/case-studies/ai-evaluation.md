@@ -1,6 +1,6 @@
 ---
 title: AI application evaluation and continuous learning
-hook: "The prompt fix that broke something else"
+hook: "The correction that caused new errors"
 summary: A release process for AI features. Each change is scored against real cases, blocked if it makes something worse, and watched after launch, with failures turned into new tests.
 industry: Software and platform teams with AI in production
 status: proposed
@@ -25,14 +25,14 @@ diagram:
         - { at: change, text: "Someone proposes a shorter prompt and a cheaper model." }
         - { at: cases, text: "The change runs on real, anonymized cases grouped by task." }
         - { at: score, text: "Code checks format, figures and citations. A judge model scores the rest." }
-        - { at: gate, text: "Every group has to hold its score. An average isn't enough." }
+        - { at: gate, text: "Every group has to hold its score. An average is not enough." }
         - { at: small, text: "A small share of traffic gets the new version first." }
         - { at: live, text: "The same scores are tracked on live samples, with cost and speed." }
     - name: A change that breaks something
       steps:
         - { at: change, text: "A prompt edit fixes one complaint." }
         - { at: cases, text: "The same cases run against the edited version." }
-        - { at: score, text: "Refund questions now leave out the time limit." }
+        - { at: score, text: "Answers about refunds now leave out the time limit." }
         - { at: gate, text: "The overall score rises, but one critical group falls." }
         - { at: block, text: "The release stops, and the failing cases are listed." }
         - { at: review, text: "A reviewer confirms the failure and adds it to the permanent test set." }
@@ -40,7 +40,7 @@ diagram:
 
 ## Industry context
 
-Teams are putting language models into support, finance and operations. The code around the model is tested. The model's behaviour often isn't.
+Teams are putting language models into support, finance and operations. The code around the model is tested. The model's behaviour often is not.
 
 ## Business challenge
 
@@ -57,9 +57,9 @@ Live traffic is sampled, anonymized and labelled to build an evaluation set. Eve
 ## Technical implementation
 
 - **Cases from production.** They are grouped by task and by known type of failure, so a score can be read at that level.
-- **Cheap checks first.** Format, citations and figures are verified in code. A judge model handles only what rules can't.
+- **Cheap checks first.** Format, citations and figures are verified in code. A judge model handles only what rules cannot.
 - **Judges are tested as well.** A judge is compared with human labels and used only where the two agree often enough.
-- **A gate for each group.** A gain overall can't hide a loss in a critical group.
+- **A gate for each group.** A gain overall cannot hide a loss in a critical group.
 
 ## Business value
 
@@ -73,4 +73,4 @@ Production samples are masked before they enter the test set, and access to raw 
 
 - A small set of well-chosen cases is worth more than a large generated one.
 - Write the failing test before the fix. The test stays useful long after the fix is forgotten.
-- Hold back some cases that nobody tunes against. Otherwise the score improves and the product doesn't.
+- Hold back some cases that nobody tunes against. Otherwise the score improves and the product does not.
