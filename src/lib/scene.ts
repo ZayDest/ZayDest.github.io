@@ -336,15 +336,15 @@ const grind = (made: Piece[], name: ShapeName, n: number) => {
   return placed;
 };
 
-/** How far a maroon piece is from its place, and how maroon it is, so that its glow and its label go with it. The same sums as in the shader. */
+/** How far a maroon piece is from its place, and how maroon it is, so that its glow and its label go with it. The same sums as in the shader, without the bounce. */
 const state = (p: Piece, time: number) => {
   const [x, y, z] = p.slice(16, 19), how = Math.floor(p[19] + 0.5), stay = p[15], rounds = time / 8 - 0.625, now = (rounds - Math.floor(rounds)) * 8, own = now - (p[19] - how) * 20;
   const share = (v: number) => Math.max(0, Math.min(1, v)), soft = (from: number, to: number, v = own) => { const k = share((v - from) / (to - from)); return k * k * (3 - 2 * k); };
   const go = how === ways.cut || how === ways.grow ? 0.5 : 0.3 + 0.7 * Math.hypot(x, y, z), there = soft(0, go) * (1 - soft(go + stay, 2 * go + stay));
   if (how === ways.cut || how === ways.grow) return [0, 0, 0, (1 + Math.min(0, x) * there) * Math.min(1, 8 * (1 + y * there))];
   if (how === ways.held) {
-    const back = soft(0, 0.7, now), fall = share(own / go), land = share((own - go) / 0.3), row = back * (1 - soft(0, 1, fall));
-    return [x * row, y > 0 ? y * (back * (1 - fall * fall) + 0.36 * land * (1 - land)) + Math.hypot(x, z) * row * (1 - row) : y * row, z * row, 1 - row];
+    const back = soft(0, 0.7, now), fall = share(own / go), row = back * (1 - soft(0, 1, fall));
+    return [x * row, y > 0 ? y * back * (1 - fall * fall) + Math.hypot(x, z) * row * (1 - row) : y * row, z * row, 1 - row];
   }
   const way = how === ways.visit ? there : how === ways.waver ? 2 * soft(1.3, 2.7) - soft(0, 0.7) - soft(3.3, 4.1) : 0;
   return [x * way, y * way, z * way, 1];
