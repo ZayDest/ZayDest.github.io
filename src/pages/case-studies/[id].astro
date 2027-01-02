@@ -20,7 +20,7 @@ const { Content, headings } = await render(entry);
 ---
 
 <Base title={`${title} | Abdul Zaid`} description={`${label}: ${summary}`}>
-  <PageHead shape={shape} name={`${label}: ${title}`} title={hook} lead={summary} text={caption} />
+  <PageHead shape={shape} name={label} title={hook} subject={title} lead={summary} text={caption} label={entry.data.label} />
 
   <section class="wrap" aria-label="At a glance">
     <dl class="panel grid gap-x-10 gap-y-6 p-6 sm:p-8 wide:grid-cols-[1.5fr_1fr_1.5fr] [&_dt]:text-sm [&_dt]:text-faint">
