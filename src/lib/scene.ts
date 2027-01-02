@@ -527,18 +527,28 @@ export async function darkroom(canvas: HTMLCanvasElement, { small = false, keep 
 }
 
 /** Puts the labels of the picture on show where their pieces are. */
-export function pinTags(viewer: HTMLElement, yaw: number, pitch: number, pixels: number, lift: number, { rise, lit } = { rise: 0, lit: 1 }) {
+function pinTags(viewer: HTMLElement, yaw: number, pitch: number, pixels: number, lift: number, { rise, lit } = { rise: 0, lit: 1 }) {
   const { clientWidth: width, clientHeight: height } = viewer.querySelector('canvas')!;
   const inside = (at: number, size: number, own: number) => Math.max(own / 2 + 8, Math.min(size - own / 2 - 8, at));
   const spread = room(viewer.dataset.viewer as ShapeName, width, height);
   const tags = [...viewer.querySelectorAll<HTMLElement>('[data-tags][data-on] > *')];
+  // They stay inside their layer. It can be narrower than the picture, and begin above it, so that a label fits over a piece at the upper edge.
+  const { clientWidth: across, clientHeight: up } = tags[0]?.parentElement ?? { clientWidth: width, clientHeight: height };
   // Every label is measured before any of them moves, so the browser lays the page out once per frame.
   const sizes = tags.map((tag) => [tag.offsetWidth, tag.offsetHeight]);
   tags.forEach((tag, i) => {
     if (tag.dataset.person !== undefined) tag.style.opacity = String(Math.max(0, lit * 2 - 1));
-    const [x, y, z] = tag.dataset.at!.split(',').map(Number), [left, top] = project([x * spread, y + (tag.dataset.person === undefined ? 0 : rise), z], yaw, pitch);
-    tag.style.transform = `translate(-50%, -50%) translate(${inside(width / 2 + left * pixels, width, sizes[i][0])}px, ${inside(height / 2 - (top + lift) * pixels, height, sizes[i][1])}px)`;
+    const [x, y, z] = tag.dataset.at!.split(',').map(Number), [left, top] = project([x * spread, y + (tag.dataset.person === undefined ? 0 : rise), z], tag.dataset.front === undefined ? yaw : 0, pitch);
+    tag.style.transform = `translate(-50%, -50%) translate(${inside(across / 2 + left * pixels, across, sizes[i][0])}px, ${inside(up - height / 2 - (top + lift) * pixels, up, sizes[i][1])}px)`;
   });
+}
+
+/** Until the 3D runs, and on devices without it, the labels sit on the still picture. */
+export function settle(viewer: HTMLElement) {
+  if (viewer.dataset.live !== undefined) return;
+  const shape = viewer.dataset.viewer as ShapeName, { still = 0.5, pitch, lift } = pose(shape), { clientWidth, clientHeight } = viewer.querySelector('canvas')!;
+  pinTags(viewer, still, pitch, reach(shape, clientWidth, clientHeight), lift);
+  viewer.dataset.ready = '';
 }
 
 /** Brings a viewer to life. Without hardware graphics the still picture underneath simply stays. */
@@ -660,7 +670,7 @@ export function startScene(viewer: HTMLElement) {
       prepare(name);
       idle(next);
     };
-    idle(next);
+    if (ahead.length > 1) idle(next);
   };
   // A device can take its graphics away, for example while the page is in the background. Until they return, the still pictures stand in.
   canvas.addEventListener('webglcontextlost', (event) => {

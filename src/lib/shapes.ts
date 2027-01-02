@@ -372,24 +372,36 @@ const orbits8: Shape = () => [
 /** An electron orbital. Each ball is one place a measurement could find it, and the brightness shows the sign of the wave. */
 const orbital: Shape = () => {
   const r = dice(2), made: Piece[] = [];
-  for (let tries = 0; made.length < 250 && tries < 90000; tries++) {
+  for (let tries = 0; made.length < 170 && tries < 90000; tries++) {
     const at: Vec = [r.around(0.85), r.around(1.25), r.around(0.85)], far = hypot(...at);
     const wave = far * far * exp(-far * 4.4) * (3 * (at[1] / far) ** 2 - 1);
-    if (wave * wave > 0.0003 + r() * 0.0024 && made.every(([x, y, z]) => hypot(x - at[0], y - at[1], z - at[2]) > 0.125)) made.push(ball(at, 0.058, { shade: wave > 0 ? 0.95 : 0.25 }));
+    if (wave * wave > 0.0003 + r() * 0.0024 && made.every(([x, y, z]) => hypot(x - at[0], y - at[1], z - at[2]) > 0.16)) made.push(ball(at, 0.075, { shade: wave > 0 ? 0.95 : 0.25 }));
   }
   // A measurement finds the electron in one place. For a moment only that ball is left.
   const from = ([x, y, z]: Piece) => hypot(x - 0.1, y - 0.62, z - 0.2), found = made.reduce((a, b) => (from(b) < from(a) ? b : a));
-  return made.map((p) => ball([p[0], p[1], p[2]], 0.058, { shade: p[12], how: 'grow', ...(p === found ? { start: after(1.9), move: [1.2, 0, 1], stay: 0.7 } : { start: after(1.5 - hypot(p[0] - found[0], p[1] - found[1], p[2] - found[2]) * 0.3), move: [-1, 0, 1], stay: 1.4 }) }));
+  return made.map((p) => ball([p[0], p[1], p[2]], 0.075, { shade: p[12], how: 'grow', ...(p === found ? { start: after(1.9), move: [1.2, 0, 1], stay: 0.7 } : { start: after(1.5 - hypot(p[0] - found[0], p[1] - found[1], p[2] - found[2]) * 0.3), move: [-1, 0, 1], stay: 1.4 }) }));
 };
 
 /** One column for every quarter since August 2021. Each step up is the start of a role, and the ball stands where I am now. */
-const steps = [[6, 2, 0.4], [11, 4, 0.62], [5, 7, 0.95]];
+const steps = [[6, 2, 0.5], [11, 5, 0.84], [5, 9, 1.25]];
 const growth: Shape = () => [
   ...steps.flatMap(([n, high, shade], role) => count(n, (i) => steps.slice(0, role).reduce((sum, [before]) => sum + before, i)).flatMap((i) => [-1, 0, 1].flatMap((z) => count(high, (k) => piece([(i - 10.5) * 0.132, ground + 0.05 + k * 0.1, z * 0.132], [0.061, 0.046, 0.061], { R: 0.012, b: 0.01, shade, how: 'visit', start: after(0.7 + i * 0.1), move: [0, k * 0.011, 0] }))))),
-  ball([10 * 0.132 - 0.13, ground + 0.86, 0], 0.15, { person: true, rough: 0.18, ...decides(2.58) }),
+  ball([10 * 0.132 - 0.13, ground + 1.06, 0], 0.15, { person: true, rough: 0.18, ...decides(2.58) }),
 ];
 
-/** Documents stand around the decision they support. */
+/** Noise flies in, and a handwritten digit stands there. Somebody looks at it and says whether it will pass for one. */
+const digit: Shape = () => {
+  const r = dice(23), p = 0.245, rows = ['.###.', '#...#', '....#', '..##.', '....#', '#...#', '.###.'];
+  const spots = rows.flatMap((row, j) => [...row].flatMap((dot, i) => (dot === '#' ? [{ x: 0.08 + i * p, y: ground + 0.13 + (6 - j) * p, j }] : [])));
+  return [
+    // One cube is lifted for a closer look. The others step forward, row by row.
+    ...spots.map(({ x, y, j }, i) => cube([x, y, 0], 0.112, i === 2 ? { person: true, rough: 0.18, ...decides(3.4) } : { shade: 0.94 - 0.1 * r(), rough: 0.28, how: 'visit', start: after(0.9 + j * 0.28), move: [0, 0, 0.16] })),
+    ...count(30, (i) => { const from: Vec = [-1.5 + r() * 0.5, r.around(0.78) - 0.1, r.around(0.6)]; return cube(from, 0.045 + r() * 0.05, { shade: 0.4 + r() * 0.5, how: 'tumble', move: [-0.16 - from[0], (spots[i % spots.length].y - from[1]) * 0.8, -from[2]] }); }),
+    ...count(44, () => cube([-1.5 + r() * 0.95, r.around(0.8) - 0.1, r.around(0.66)], 0.035 + r() * 0.07, { q: turned(r.around(3), r.around(3)), shade: 0.25 + r() * 0.45, drift: 1 })),
+  ];
+};
+
+/** Photos stand around the decision they are about. */
 const sheets: Shape = () => [
   ...circle(11, 1.02, (x, z, angle, i) => card([x, ground + 0.32, z], [0.2, 0.27], { q: times(about(1, PI / 2 - angle), times(turned(-0.16), upright)), shade: 0.5 + (i % 3) * 0.22, rough: 0.5, how: 'visit', start: after(0.7 + i * 0.2), move: [0, 0.16, 0] })),
   ...circle(11, 0.9, (x, z, _, i) => ball([x, ground + 0.5, z], 0.035, { shade: 1, start: after(1.05 + i * 0.2), move: [x * -0.66, 0.22, z * -0.66] })),
@@ -435,7 +447,7 @@ const shells: Shape = () => count(6, (i) => i).flatMap((i) => {
 
 /** The figures of a closed month, side by side. One of them needs an explanation. */
 const bars: Shape = () => [
-  ...circle(24, 0.92, (x, z, angle, i) => { const high = (0.26 + 0.86 * abs(sin(i * 1.7) * cos(i * 0.55))) / 2; return piece([x, ground + high, z], [0.085, high, 0.085], { R: 0.02, b: 0.016, q: about(1, -angle), shade: 0.35 + high, person: i === 5, rough: 0.28, how: 'grow', start: after(0.8), move: [0, -0.94, 0], stay: i === 5 ? 3 : 0.3 + ((i + 18) % 24) * 0.1 }); }),
+  ...circle(24, 0.92, (x, z, angle, i) => { const high = (0.26 + 0.86 * abs(sin(i * 1.7) * cos(i * 0.55))) / 2; return piece([x, ground + high, z], [0.085, high, 0.085], { R: 0.02, b: 0.016, q: about(1, -angle), shade: 0.35 + high, person: i === 5, rough: 0.28, ...(i === 5 ? decides(4) : { how: 'grow', start: after(0.8), move: [0, -0.94, 0], stay: 0.3 + ((i + 18) % 24) * 0.1 }) }); }),
   drum([0, ground + 0.02, 0], 0.66, 0.02, { shade: 0.14 }),
 ];
 
@@ -454,7 +466,7 @@ const gear: Shape = () => {
 
 export const shapes = {
   gate, dust, layers, months, split, cone, shelf, answer, relay, band, decision, store, ask, crew, gems, helmets, voice,
-  web, orbits4, orbits8, orbital, growth, sheets, loop, empty, funnel, shells, bars, gear,
+  web, orbits4, orbits8, orbital, growth, digit, sheets, loop, empty, funnel, shells, bars, gear,
 };
 export type ShapeName = keyof typeof shapes;
 
@@ -462,21 +474,22 @@ export type ShapeName = keyof typeof shapes;
   How each picture is seen. Pictures with a front hold still and swing, the others turn. The span is half the width and height a
   picture needs in every pose and through its whole scene, and the lift moves it to the middle.
 */
-type View = { pitch?: number; still?: number; span: [number, number]; lift?: number; /** Its groups stand closer together in a narrow frame. */ loose?: true };
+type View = { pitch?: number; still?: number; span: [number, number]; lift?: number; /** Its groups stand closer together in a narrow frame. */ loose?: true; /** Where the label of a page head stands, seen from the front, if it has no room above the maroon piece. */ tag?: Vec };
 export const views: Record<ShapeName, View> = {
   gate: { pitch: 0.18, still: 0.42, span: [1.91, 1.36], lift: 0.33 }, dust: { pitch: 0.2, still: 0.08, span: [1.68, 1.05], lift: 0.04, loose: true }, layers: { pitch: 0.38, still: 0.62, span: [1.64, 1.23], lift: 0.32 },
   months: { pitch: 0.24, still: 0.34, span: [1.57, 1.13], lift: 0.32 }, split: { pitch: 0.26, still: 0.14, span: [1.39, 0.83], lift: 0.57 },
   cone: { pitch: 0.16, still: 0.42, span: [1.55, 1.11], lift: 0.01 }, shelf: { pitch: 0.16, still: -0.35, span: [1.25, 1.34], lift: 0.02 },
-  answer: { pitch: 0.12, still: 0.16, span: [1.15, 1.13], lift: 0.19 }, relay: { pitch: 0.42, still: 0.1, span: [1.27, 1.08], lift: 0.67 },
+  answer: { pitch: 0.12, still: 0.16, span: [1.15, 1.13], lift: 0.19, tag: [0, 0.5, 0] }, relay: { pitch: 0.42, still: 0.1, span: [1.27, 1.08], lift: 0.67 },
   band: { pitch: 0.3, still: 0.32, span: [1.7, 0.86], lift: 0.66 }, decision: { pitch: 0.46, still: 0.5, span: [1.33, 1.26], lift: 0.49 },
   store: { pitch: 0.3, still: 0.1, span: [1.5, 1.35], lift: 0.07 }, ask: { pitch: 0.14, still: 0.14, span: [1.23, 1.22] },
   crew: { pitch: 0.18, still: 0.25, span: [1.1, 1.33], lift: 0.09 }, gems: { pitch: 0.2, still: 0.25, span: [1.55, 1.28], lift: 0.14 },
   helmets: { pitch: 0.12, still: 0.2, span: [1.28, 0.98], lift: 0.22 }, voice: { pitch: 0.16, still: 0.25, span: [1.33, 0.93], lift: 0.17 },
   web: { span: [1.27, 0.93], lift: 0.05 }, orbits4: { pitch: 0.44, span: [1.43, 1], lift: 0.87 }, orbits8: { pitch: 0.4, span: [1.17, 0.94], lift: 0.64 },
-  orbital: { pitch: 0.3, span: [0.9, 1.16], lift: -0.04 }, growth: { pitch: 0.3, still: 0.5, span: [1.53, 0.96], lift: 0.73 },
+  orbital: { pitch: 0.3, span: [0.92, 1.18], lift: -0.04, tag: [0.86, 0.66, 0] }, growth: { pitch: 0.28, still: -0.5, span: [1.5, 1.17], lift: 0.51 },
+  digit: { pitch: 0.14, still: 0.3, span: [1.81, 1.17], lift: 0.1 },
   sheets: { pitch: 0.36, span: [1.07, 0.84], lift: 0.65 }, loop: { pitch: 0.42, still: 5.2, span: [1.14, 1.13], lift: 0.44 }, empty: { pitch: 0.5, span: [1.45, 1.01], lift: 0.93 },
-  funnel: { pitch: 0.34, span: [1.38, 1.01], lift: -0.07 }, shells: { pitch: 0.3, still: 0.45, span: [1.33, 1.22], lift: 0.4 },
-  bars: { pitch: 0.42, span: [1.05, 0.99], lift: 0.47 }, gear: { pitch: 0.25, still: 0.4, span: [1.01, 0.99], lift: 0.02 },
+  funnel: { pitch: 0.34, span: [1.38, 1.01], lift: -0.07, tag: [0.68, -0.72, 0] }, shells: { pitch: 0.3, still: 0.45, span: [1.33, 1.22], lift: 0.4 },
+  bars: { pitch: 0.42, span: [1.05, 0.99], lift: 0.47 }, gear: { pitch: 0.25, still: 0.4, span: [1.01, 0.99], lift: 0.02, tag: [0, 0.55, 0] },
 };
 
 /** How a picture is seen, with the usual values for what the list above leaves out. */
