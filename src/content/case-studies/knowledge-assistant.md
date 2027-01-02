@@ -5,8 +5,9 @@ summary: An assistant that answers from company documents, shows the passage beh
 industry: Regulated and document-heavy organizations
 status: proposed
 order: 3
-shape: sheets
-caption: "Company documents around the answer somebody will act on."
+shape: answer
+caption: "Company documents, the one passage that matters, and the answer that cites it."
+label: The cited passage
 stack: [Azure AI Foundry, Azure AI Search, Python, SharePoint, Microsoft Entra ID]
 diagram:
   columns: [Content, Preparation, Index, Access, Response, Who gets it]

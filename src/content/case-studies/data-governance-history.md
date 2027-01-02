@@ -7,6 +7,7 @@ status: proposed
 order: 8
 shape: shells
 caption: "Every version of a record is kept. The maroon tab marks the one a person decides on."
+label: A person decides
 stack: [Microsoft Fabric, Delta Lake, PySpark, SQL, Microsoft Purview, Power BI]
 diagram:
   columns: [Source change, Detection, Validation, History, Use, Who gets it]

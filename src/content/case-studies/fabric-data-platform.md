@@ -7,6 +7,7 @@ status: proposed
 order: 1
 shape: layers
 caption: "Records as received, cleaned and ready to report. The maroon one waits for its owner."
+label: Data owner decides
 stack: [Microsoft Fabric, OneLake, Data Factory pipelines, PySpark, Delta Lake, Direct Lake, Power BI, Microsoft Purview]
 diagram:
   columns: [Sources, Ingestion, Raw layer, Checks, Outcome, Who acts]

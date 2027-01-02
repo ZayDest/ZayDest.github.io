@@ -47,7 +47,7 @@ You can make any of these edits on github.com with the pencil button. Every chan
 
 ### Publish an experiment
 
-Add a Markdown file to `src/content/research/`, using the three there as a pattern. Include the method, results and limitations. `order` sets its place in the AI Lab, `shape` is the 3D picture at the top, and `caption` says in one sentence what that picture shows. If the test set has 400 samples or fewer, add `tested: { right: 7, total: 9 }` to draw one dot per sample.
+Add a Markdown file to `src/content/research/`, using the three there as a pattern. Include the method, results and limitations. `order` sets its place in the AI Lab, `shape` is the 3D picture at the top, `caption` says in one sentence what that picture shows, and `label` names its maroon piece in 22 characters at most. If the test set has 400 samples or fewer, add `tested: { right: 7, total: 9 }` to draw one dot per sample.
 
 ### Add a use case
 
@@ -57,16 +57,17 @@ The texts give the number in words, so search `src/` for "eight" and change the 
 
 ### Add a design
 
-Designs are the detailed proposals in `src/content/case-studies/`. Copy a file there. Four fields need care:
+Designs are the detailed proposals in `src/content/case-studies/`. Copy a file there. Five fields need care:
 
 - `status` is `implemented`, `prototype`, `concept` or `proposed`. The page explains to readers what the choice means.
 - `diagram` describes the interactive drawing. Give each node a column and a row, and mark the points where someone decides with `person: true`. Routes must move right at every step. The build stops with a message if one doesn't.
 - `shape` is the 3D picture. The options are at the end of `src/lib/shapes.ts`.
 - `caption` says in one sentence what the picture shows, and what its maroon piece stands for.
+- `label` names the maroon piece in a few words, 22 characters at most. On a phone or an upright tablet it stands in for the caption.
 
 ### Change a 3D picture
 
-Each picture is a short list of solid pieces in `src/lib/shapes.ts`, and `views` in the same file says how it is seen. The field `shape` decides which one stands beside a use case, a chapter of the story, a service, a field of expertise, a design or an experiment. After a change to a picture, run `npm run stills` and open the address it prints. Your browser draws every picture once, and the stills in `src/assets/forms/` are replaced. The home page has nine steps and the use cases eight, and their labels are pinned to points in the pictures, so look at those as well.
+Each picture is a short list of solid pieces in `src/lib/shapes.ts`, and `views` in the same file says how it is seen. The field `shape` decides which one stands beside a use case, a chapter of the story, a service, a field of expertise, a design or an experiment. After a change to a picture, run `npm run stills` and open the address it prints. Your browser draws every picture once, and the stills in `src/assets/forms/` are replaced. The home page has nine steps and the use cases eight, and their labels are pinned to points in the pictures, so look at those as well. The label at the top of the other pages finds the maroon piece by itself, unless `views` gives it a place with `tag`.
 
 ## Deploy, and undo a deployment
 

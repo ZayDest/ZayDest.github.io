@@ -7,6 +7,7 @@ status: proposed
 order: 4
 shape: gear
 caption: "A machine part as it is quoted. The price goes out once an estimator has signed it off."
+label: Estimator signs off
 stack: [Python, Azure AI Foundry, Azure AI Document Intelligence, SQL, Vector search, ERP integration]
 diagram:
   columns: [Enquiry, Reading, History, Pricing, Drafting, Who acts]

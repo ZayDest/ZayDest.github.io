@@ -7,6 +7,7 @@ status: proposed
 order: 2
 shape: bars
 caption: "The figures of a closed month. One needs an explanation, and the controller signs it off."
+label: Needs an explanation
 stack: [Microsoft Fabric, PySpark, SQL, DAX, Power BI, Azure AI Foundry, Python]
 diagram:
   columns: [Records, Preparation, KPI layer, Analysis, Draft, Who acts]
