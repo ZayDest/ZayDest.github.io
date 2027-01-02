@@ -23,14 +23,15 @@ import Base from '../layouts/Base.astro';
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-label="Timeline">
     <ol>
       {
-        journey.map(({ from, to, title, text, link }, i) => (
-          <li class:list={['grid gap-x-14 gap-y-2 md:grid-cols-[1fr_1.9fr]', i === 0 ? 'panel p-6 sm:p-9 wide:p-12' : 'border-b border-line py-7 sm:px-9 wide:px-12 wide:py-9']}>
-            <p class:list={['text-muted', i === 0 ? 'text-[1.0625rem] wide:pt-2' : 'text-[0.9375rem] leading-7']}>{to ? `${from} to ${to}` : from}</p>
-            <div>
-              <h2 class:list={[i === 0 ? 'text-[clamp(1.75rem,1.4rem+1.6vw,2.6rem)]!' : 'text-[1.3125rem]! leading-7!']}>{title}</h2>
-              {text && <p class:list={['max-w-[60ch] text-muted', i === 0 ? 'mt-3 text-[1.0625rem] leading-relaxed' : 'mt-1.5']}>{text}</p>}
-              {link && <a class="more" href={link[1]}>{link[0]}<ArrowRight size={16} aria-hidden="true" /></a>}
-            </div>
+        journey.map(({ title, text, link }, i) => (
+          <li class:list={['grid gap-x-14 md:grid-cols-[1fr_1.35fr]', i === 0 ? 'panel items-center gap-y-3 p-6 sm:p-9 wide:p-12' : 'gap-y-1.5 border-b border-line py-7 sm:px-9 wide:px-12 wide:py-9']}>
+            <h2 class:list={[i === 0 ? 'text-[clamp(1.75rem,1.4rem+1.6vw,2.6rem)]!' : 'text-[1.3125rem]! leading-7!']}>{title}</h2>
+            {text && (
+              <div>
+                <p class:list={['max-w-[60ch] text-muted', i === 0 && 'text-[1.0625rem] leading-relaxed text-balance']}>{text}</p>
+                {link && <a class="more" href={link[1]}>{link[0]}<ArrowRight size={16} aria-hidden="true" /></a>}
+              </div>
+            )}
           </li>
         ))
       }
