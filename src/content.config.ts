@@ -43,6 +43,8 @@ export const collections = {
       shape,
       // One sentence about what the picture shows.
       caption: z.string(),
+      // A few words for its maroon piece. On a phone they stand in for the caption.
+      label: z.string().max(22),
       diagram,
     }),
   }),
@@ -74,6 +76,8 @@ export const collections = {
       // The 3D picture at the top, and one sentence about what it shows.
       shape,
       caption: z.string(),
+      // A few words for its maroon piece. On a phone they stand in for the caption.
+      label: z.string().max(22),
       date: z.coerce.date(),
       repo: z.url(),
       data: z.string(),
