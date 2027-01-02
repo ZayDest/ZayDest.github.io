@@ -7,6 +7,7 @@ status: proposed
 order: 7
 shape: loop
 caption: "Each change goes round through the same tests. A person reviews what fails."
+label: A person reviews
 stack: [Python, Azure AI Foundry, GitHub Actions, SQL, Power BI]
 diagram:
   columns: [Change, Test set, Scoring, Gate, Release, Follow-up]

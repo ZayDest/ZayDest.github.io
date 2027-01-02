@@ -7,6 +7,7 @@ status: proposed
 order: 6
 shape: shelf
 caption: "Every product on the shelf is recognized, except one. A reviewer names it."
+label: A reviewer decides
 stack: [Python, TensorFlow, OpenCV, Vector search, Azure]
 diagram:
   columns: [Photo, Quality gate, Detection, Recognition, Decision, Who gets it]
