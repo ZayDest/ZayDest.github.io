@@ -1,19 +1,21 @@
 ---
 import type { ShapeName } from '../lib/shapes.ts';
 import Viewer from './Viewer.astro';
-/** The name stands above a title that doesn't say by itself what the page is about. The text explains the picture. */
-interface Props { title: string; lead: string; shape: ShapeName; text: string; name?: string }
-const { title, lead, shape, text, name } = Astro.props;
+/** The name stands above a title that doesn't say by itself what the page is about, and the subject of a design below it. The text and the label explain the picture. */
+interface Props { title: string; lead: string; shape: ShapeName; text: string; label: string; name?: string; subject?: string }
+const { title, lead, shape, text, label, name, subject } = Astro.props;
 ---
 
 <section>
-  <div class="wrap grid items-center gap-y-6 pt-10 pb-12 wide:grid-cols-[1fr_1.15fr] wide:gap-x-14 wide:pt-0">
-    <div class="wide:py-10">
+  <div class="wrap grid gap-y-6 pt-3 pb-12 print:pt-10 side:grid-cols-[1fr_1.15fr] side:gap-x-14 side:pt-0 wide:items-center">
+    <div class="side:py-10">
       {name && <p class="mb-4 text-[0.9375rem] font-medium text-muted">{name}</p>}
-      <h1 class="wide:text-[clamp(2.75rem,0.4rem+3.85vw,3.9rem)]">{title}</h1>
-      <p class="lead mt-5">{lead}</p>
+      {/* Beside the picture, the column grows to the longest word, so enlarged text doesn't cut a word in two. */}
+      <h1 class="max-[24rem]:text-[2.25rem] side:max-w-[58vw] side:wrap-break-word side:text-[clamp(2rem,0.4rem+3.85vw,3.9rem)]">{title}</h1>
+      {subject && <p class="mt-4 text-[0.9375rem] font-medium text-balance text-muted">{subject}</p>}
+      <p class:list={['lead', subject ? 'mt-3' : 'mt-5']}>{lead}</p>
       <slot />
     </div>
-    <Viewer shape={shape} text={text} />
+    <Viewer shape={shape} text={text} label={label} />
   </div>
 </section>

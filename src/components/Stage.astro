@@ -23,9 +23,9 @@ const { scenes, chapters, label } = Astro.props;
           <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
           {
             scenes.map(({ shape, tags }, i) => (
-              <div data-tags={shape} data-on={i === 0 ? '' : undefined} aria-hidden="true" class="pointer-events-none absolute inset-0 text-[clamp(0.8125rem,0.55rem+0.35vw,1.0625rem)] leading-none whitespace-nowrap">
+              <div data-tags={shape} data-on={i === 0 ? '' : undefined} aria-hidden="true">
                 {tags.map(({ text, at, person }) => (
-                  <span data-at={at.join()} data-person={person} class:list={['absolute top-0 left-0 rounded-md px-2 py-1.5 will-change-transform', person ? 'bg-solid font-semibold text-on-solid' : 'bg-[#0e0809]/85 text-[#e6dcde] in-[[data-theme=light]]:bg-bg/80 in-[[data-theme=light]]:text-text']}>{text}</span>
+                  <span data-at={at.join()} data-person={person}>{text}</span>
                 ))}
               </div>
             ))
@@ -47,8 +47,7 @@ const { scenes, chapters, label } = Astro.props;
 </section>
 
 <script>
-  import { pinTags } from '../lib/scene.ts';
-  import { pose, reach, type ShapeName } from '../lib/shapes.ts';
+  import { settle } from '../lib/scene.ts';
 
   const story = document.querySelector<HTMLElement>('[data-story]')!;
   const viewer = story.querySelector<HTMLElement>('[data-viewer]')!;
@@ -60,14 +59,6 @@ const { scenes, chapters, label } = Astro.props;
   // The same condition as the "side" variant in global.css.
   const side = matchMedia('(width >= 64rem) or ((width >= 40rem) and (height < 30rem))');
 
-  // Until the 3D runs, and on devices without it, the labels sit on the still pictures.
-  const settle = () => {
-    if (viewer.dataset.live !== undefined) return;
-    const shape = viewer.dataset.viewer as ShapeName;
-    const { still = 0.5, pitch, lift } = pose(shape);
-    pinTags(viewer, still, pitch, reach(shape, canvas.clientWidth, canvas.clientHeight), lift);
-    viewer.dataset.ready = '';
-  };
   let current = -1;
   const show = (index: number) => {
     if (index === current) return;
@@ -78,9 +69,9 @@ const { scenes, chapters, label } = Astro.props;
     steps.forEach((step, i) => (i === index - (tags.length - steps.length) ? step.setAttribute('aria-current', 'step') : step.removeAttribute('aria-current')));
     if (viewer.dataset.live === undefined) stills.forEach((still, i) => { still.hidden = i !== index; });
     delete viewer.dataset.ready;
-    settle();
+    settle(viewer);
   };
-  new ResizeObserver(settle).observe(canvas);
+  new ResizeObserver(() => settle(viewer)).observe(canvas);
   // The device took its graphics away: the still picture of this chapter stands in.
   viewer.addEventListener('still', () => {
     const index = current;
