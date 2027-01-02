@@ -382,7 +382,7 @@ const orbital: Shape = () => {
   return made.map((p) => ball([p[0], p[1], p[2]], 0.075, { shade: p[12], how: 'grow', ...(p === found ? { start: after(1.9), move: [1.2, 0, 1], stay: 0.7 } : { start: after(1.5 - hypot(p[0] - found[0], p[1] - found[1], p[2] - found[2]) * 0.3), move: [-1, 0, 1], stay: 1.4 }) }));
 };
 
-/** One column for every quarter since August 2021. Each step up is the start of a role, and the ball stands where I am now. */
+/** One column for every quarter. Each step up is the start of a role, and the ball stands where I am now. */
 const steps = [[6, 2, 0.5], [11, 5, 0.84], [5, 9, 1.25]];
 const growth: Shape = () => [
   ...steps.flatMap(([n, high, shade], role) => count(n, (i) => steps.slice(0, role).reduce((sum, [before]) => sum + before, i)).flatMap((i) => [-1, 0, 1].flatMap((z) => count(high, (k) => piece([(i - 10.5) * 0.132, ground + 0.05 + k * 0.1, z * 0.132], [0.061, 0.046, 0.061], { R: 0.012, b: 0.01, shade, how: 'visit', start: after(0.7 + i * 0.1), move: [0, k * 0.011, 0] }))))),
