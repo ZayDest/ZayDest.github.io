@@ -12,12 +12,12 @@ export async function getStaticPaths() {
   return (await experiments()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { title, summary, field, shape, caption, date, repo, data, result, tested, diagram } = entry.data;
+const { title, summary, field, shape, caption, label, date, repo, data, result, tested, diagram } = entry.data;
 const { Content, headings } = await render(entry);
 ---
 
 <Base title={`${title} | AI Lab | Abdul Zaid`} description={summary}>
-  <PageHead shape={shape} name={`${field}, ${formatDate(date)}`} title={title} lead={summary} text={caption}>
+  <PageHead shape={shape} name={`${field}, ${formatDate(date)}`} title={title} lead={summary} text={caption} label={label}>
     <p class="mt-7"><a class="btn btn-quiet" href={repo} rel="noopener" target="_blank">Notebook on GitHub<ArrowUpRight size={17} aria-hidden="true" /></a></p>
   </PageHead>
 
