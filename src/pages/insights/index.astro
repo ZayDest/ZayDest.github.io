@@ -24,10 +24,11 @@ const topics = [
     : "Abdul Zaid on machine learning, data engineering and quantum AI: a research overview, an experiment whose result deserves some doubt, and why last year’s report can change overnight."}
 >
   <PageHead
-    shape="sheets"
+    shape="months"
     name="Research and insights" title="What to check before you trust a number"
     lead={`Short pieces on machine learning, data engineering and quantum AI. ${all.length > 0 ? 'Every claim links to its source, and every opinion is marked as mine.' : 'Each one states what is proven and what is still open.'}`}
-    text="Documents around the decision they support."
+    text="Each column is a month, and the line is the target. Ask about the one that falls short."
+    label="Ask why"
   />
   <section class="wrap pb-[clamp(3.25rem,2rem+5vw,6rem)]" aria-labelledby="articles">
     <h2 id="articles" class:list={[all.length > 0 && 'sr-only']}>Start here</h2>
